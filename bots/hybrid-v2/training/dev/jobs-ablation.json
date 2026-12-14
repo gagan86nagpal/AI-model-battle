@@ -1,0 +1,9 @@
+[
+  {"label": "v2-default", "config": {}},
+  {"label": "dodge-only", "config": {"mateSearch": false}},
+  {"label": "mate-only", "config": {"exactDodge": false}},
+  {"label": "neither (= hybrid)", "config": {"mateSearch": false, "exactDodge": false}},
+  {"label": "mate-continue", "config": {"mateFreeFirstTick": false}},
+  {"label": "deep-dodge", "config": {"dodgeHorizon": 96, "dodgeBudget": 6000}},
+  {"label": "wide-mate", "config": {"mateCandidates": 12, "mateTotalBudget": 12000, "mateHorizon": 108}}
+]

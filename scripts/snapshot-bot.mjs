@@ -1,0 +1,3 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';import {resolve} from 'node:path';import {ROOT,cliArgs,loadBot,sha256} from './lib/bots.mjs';
+const args=cliArgs(),bot=await loadBot(args.id,{legacy:false}),tag=args.tag||Date.now().toString();if(!/^[a-zA-Z0-9_-]+$/.test(tag))throw Error('Invalid snapshot tag.');
+const dir=resolve(ROOT,'bots',args.id,'history');await mkdir(dir,{recursive:true});const source=await readFile(bot.file),stem=resolve(dir,tag);await writeFile(stem+'.bot.js.txt',source,{flag:'wx'});await writeFile(stem+'.json',JSON.stringify({id:args.id,tag,createdAt:new Date().toISOString(),sha256:sha256(source)},null,2),{flag:'wx'});console.log('Saved source snapshot '+stem+'.bot.js.txt');

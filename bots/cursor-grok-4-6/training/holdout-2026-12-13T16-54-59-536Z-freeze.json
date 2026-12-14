@@ -1,0 +1,36 @@
+{
+  "id": "cursor-grok-4-6",
+  "model": "cursor-grok-4.6",
+  "frozenAt": "2026-12-13T16:54:59.536Z",
+  "sha256": "8a707dc9c8df9e76d4dc28f38dc895265356a268e2f6948f55fe8416b4b00631",
+  "codeFiles": [
+    {
+      "path": "bot.js",
+      "sha256": "8a707dc9c8df9e76d4dc28f38dc895265356a268e2f6948f55fe8416b4b00631"
+    }
+  ],
+  "engine": {
+    "version": 1,
+    "purpose": "Detect accidental shared-rule changes during bot-only training. This is an integrity check, not an adversarial security boundary.",
+    "files": {
+      "src/engine.js": "e7a2020c23b557b1d0146cd919f2002317cd97211582141128d54e235f310ce7",
+      "src/runner.js": "43e6928c29e08be2907a0d6fe02cda229cb9d8b793163ca506af7924c2e2b2ec",
+      "src/bot-contract.js": "8a73a7cc527f4a29a7210f6a94ee2e5380f57a94e6c5032ca4b19defa18133fc"
+    }
+  },
+  "opponent": "prototype",
+  "opponentSha256": "d2cb0300900961fbddc48a28138dbe3814f90626a5d9cfc22c372339571a1cc1",
+  "opponentCodeFiles": [
+    {
+      "path": "bot.js",
+      "sha256": "d2cb0300900961fbddc48a28138dbe3814f90626a5d9cfc22c372339571a1cc1"
+    }
+  ],
+  "seeds": [
+    1334876447,
+    1334876456
+  ],
+  "pairedStarts": true,
+  "balancedControllerSlots": true,
+  "rule": "Do not revise this candidate using the held-out results. A new revision requires fresh untouched seeds."
+}

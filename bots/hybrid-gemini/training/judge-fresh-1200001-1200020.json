@@ -1,0 +1,126 @@
+{
+  "createdAt": "2026-12-14T01:45:03.075Z",
+  "seeds": [
+    1200001,
+    1200020
+  ],
+  "maps": [
+    "foundry",
+    "crossfire",
+    "pillars"
+  ],
+  "duration": 60,
+  "entrants": [
+    "hybrid-gemini",
+    "hybrid-opus",
+    "opus-5-5",
+    "gemini-4-neon"
+  ],
+  "sha256": {
+    "hybrid-gemini": "971be102d1d4af8d1597c1d5efed02c101e8564bf80bc97550f230529e128b91",
+    "hybrid-opus": "cd0e15730a0ca13af701784447c63d8ac4824a80e75f295bbe8f8c2294697c28",
+    "opus-5-5": "98e56625dc304a856b02aca723331c4c0c6a99d67acda14debcd7208b7609319",
+    "gemini-4-neon": "5bcb4c9135000861bcce496c9987f0583809c0a5dd02f9f09010fa99ffcc51fb"
+  },
+  "pairs": [
+    {
+      "a": "hybrid-gemini",
+      "b": "hybrid-opus",
+      "matches": 240,
+      "winsA": 34,
+      "winsB": 26,
+      "draws": 180,
+      "scoreRateA": 0.5166666666666667,
+      "errors": 0
+    },
+    {
+      "a": "hybrid-gemini",
+      "b": "opus-5-5",
+      "matches": 240,
+      "winsA": 92,
+      "winsB": 27,
+      "draws": 121,
+      "scoreRateA": 0.6354166666666666,
+      "errors": 0
+    },
+    {
+      "a": "hybrid-gemini",
+      "b": "gemini-4-neon",
+      "matches": 240,
+      "winsA": 59,
+      "winsB": 45,
+      "draws": 136,
+      "scoreRateA": 0.5291666666666667,
+      "errors": 0
+    },
+    {
+      "a": "hybrid-opus",
+      "b": "opus-5-5",
+      "matches": 240,
+      "winsA": 27,
+      "winsB": 7,
+      "draws": 206,
+      "scoreRateA": 0.5416666666666666,
+      "errors": 0
+    },
+    {
+      "a": "hybrid-opus",
+      "b": "gemini-4-neon",
+      "matches": 240,
+      "winsA": 52,
+      "winsB": 39,
+      "draws": 149,
+      "scoreRateA": 0.5270833333333333,
+      "errors": 0
+    },
+    {
+      "a": "opus-5-5",
+      "b": "gemini-4-neon",
+      "matches": 240,
+      "winsA": 28,
+      "winsB": 61,
+      "draws": 151,
+      "scoreRateA": 0.43125,
+      "errors": 0
+    }
+  ],
+  "standings": [
+    {
+      "id": "hybrid-gemini",
+      "played": 720,
+      "wins": 185,
+      "losses": 98,
+      "draws": 437,
+      "points": 403.5,
+      "scoreRate": 0.5604
+    },
+    {
+      "id": "hybrid-opus",
+      "played": 720,
+      "wins": 105,
+      "losses": 80,
+      "draws": 535,
+      "points": 372.5,
+      "scoreRate": 0.5174
+    },
+    {
+      "id": "gemini-4-neon",
+      "played": 720,
+      "wins": 145,
+      "losses": 139,
+      "draws": 436,
+      "points": 363,
+      "scoreRate": 0.5042
+    },
+    {
+      "id": "opus-5-5",
+      "played": 720,
+      "wins": 62,
+      "losses": 180,
+      "draws": 478,
+      "points": 301,
+      "scoreRate": 0.4181
+    }
+  ],
+  "elapsedMs": 191370
+}

@@ -1,0 +1,84 @@
+{
+  "checkedAt": "2026-12-13T16:57:39.123Z",
+  "roster": "Practice only: Astra, Prototype, Guard, Baseline. Future seven-model ZIP not yet imported.",
+  "checks": [
+    "Only ready model bots selected by default; Sol excluded",
+    "References require explicit practice selection",
+    "Winners/losers/finals brackets render",
+    "First-to-three scores recorded",
+    "Two actual sequential and parallel tournaments have identical full states",
+    "Browser and CLI aggregate outcomes agree for the same seed",
+    "Every round of a completed grand-final set replays to its exact winner and frame count",
+    "Replay returns to tournament view",
+    "Results export downloads valid JSON",
+    "Cancellation excludes unfinished tournaments from championships",
+    "Desktop and 390px layouts have no horizontal overflow",
+    "No JavaScript runtime exceptions"
+  ],
+  "grandFinalResets": 1,
+  "summary": {
+    "completed": 2,
+    "failed": 0,
+    "cancelled": 0,
+    "rows": [
+      {
+        "id": "astra",
+        "name": "Astra / Pursuit",
+        "entries": 2,
+        "titles": 2,
+        "podiums": 2,
+        "placeTotal": 2,
+        "setWins": 6,
+        "setLosses": 1,
+        "roundWins": 18,
+        "roundLosses": 5,
+        "titleRate": 1,
+        "averagePlace": 1
+      },
+      {
+        "id": "prototype",
+        "name": "Prototype / v2",
+        "entries": 2,
+        "titles": 0,
+        "podiums": 2,
+        "placeTotal": 4,
+        "setWins": 5,
+        "setLosses": 4,
+        "roundWins": 17,
+        "roundLosses": 12,
+        "titleRate": 0,
+        "averagePlace": 2
+      },
+      {
+        "id": "guard",
+        "name": "Guard",
+        "entries": 2,
+        "titles": 0,
+        "podiums": 2,
+        "placeTotal": 6,
+        "setWins": 2,
+        "setLosses": 4,
+        "roundWins": 6,
+        "roundLosses": 12,
+        "titleRate": 0,
+        "averagePlace": 3
+      },
+      {
+        "id": "baseline",
+        "name": "Baseline",
+        "entries": 2,
+        "titles": 0,
+        "podiums": 0,
+        "placeTotal": 8,
+        "setWins": 0,
+        "setLosses": 4,
+        "roundWins": 0,
+        "roundLosses": 12,
+        "titleRate": 0,
+        "averagePlace": 4
+      }
+    ]
+  },
+  "fullSetReplayRounds": 4,
+  "runtimeErrors": 0
+}

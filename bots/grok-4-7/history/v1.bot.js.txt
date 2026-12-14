@@ -1,0 +1,476 @@
+import {lineClear, validPosition, rayRect, rayCircle, circleRect, wrap, clamp} from '../../src/engine.js';
+
+export const metadata = {name: 'Grok 4.7', model: 'grok-4.7', version: '0.1.0'};
+
+const HIT = 20;
+const TRACE_TIME = 1.55;
+
+function route(o) {
+  const s = o.self, e = o.opponent, pad = o.rules.tankRadius + 9;
+  const nodes = [{x: s.x, y: s.y}, {x: e.x, y: e.y}];
+  for (const w of o.walls) {
+    for (const x of [w.x - pad, w.x + w.w + pad]) {
+      for (const y of [w.y - pad, w.y + w.h + pad]) {
+        if (validPosition(x, y, o.walls)) nodes.push({x, y});
+      }
+    }
+  }
+  const n = nodes.length;
+  const dist = Array(n).fill(Infinity);
+  const prev = Array(n).fill(-1);
+  const done = Array(n).fill(false);
+  dist[0] = 0;
+  for (let k = 0; k < n; k++) {
+    let u = -1;
+    for (let i = 0; i < n; i++) if (!done[i] && (u < 0 || dist[i] < dist[u])) u = i;
+    if (u < 0 || !Number.isFinite(dist[u]) || u === 1) break;
+    done[u] = true;
+    for (let v = 0; v < n; v++) {
+      if (done[v] || v === u) continue;
+      const a = nodes[u], b = nodes[v];
+      if (!lineClear(a.x, a.y, b.x, b.y, o.walls, o.rules.tankRadius + 2)) continue;
+      const d = dist[u] + Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < dist[v]) { dist[v] = d; prev[v] = u; }
+    }
+  }
+  if (prev[1] < 0) return null;
+  let u = 1;
+  while (prev[u] > 0) u = prev[u];
+  return nodes[u];
+}
+
+function muzzlePoint(tank, angle, rules) {
+  return {
+    x: tank.x + Math.cos(angle) * (rules.tankRadius + 8),
+    y: tank.y + Math.sin(angle) * (rules.tankRadius + 8)
+  };
+}
+
+function muzzleClear(x, y, o) {
+  if (x < 14 || y < 14 || x > o.width - 14 || y > o.height - 14) return false;
+  for (const w of o.walls) if (circleRect(x, y, 4, w)) return false;
+  return true;
+}
+
+function stepVelocity(x, y, vx, vy, walls, dt, radius) {
+  const nx = x + vx * dt;
+  const ny = y + vy * dt;
+  let px = nx;
+  if (!validPosition(px, y, walls, radius)) px = x;
+  let py = ny;
+  if (!validPosition(px, py, walls, radius)) py = y;
+  return {x: px, y: py};
+}
+
+function traceBullet(x, y, vx, vy, o, maxTime, bounce0, timeOffset) {
+  const segs = [];
+  const radius = o.rules.bulletRadius;
+  let bounces = bounce0 || 0;
+  let t = 0;
+  for (let iter = 0; iter < 8 && t < maxTime && bounces <= o.rules.maxBounces; iter++) {
+    const remain = maxTime - t;
+    const dx = vx * remain, dy = vy * remain;
+    let hit = null;
+    const add = h => { if (h && h.t >= -1e-8 && h.t <= 1 && (!hit || h.t < hit.t)) hit = h; };
+    if (dx < 0) add({t: (8 + radius - x) / dx, nx: 1, ny: 0});
+    if (dx > 0) add({t: (o.width - 8 - radius - x) / dx, nx: -1, ny: 0});
+    if (dy < 0) add({t: (8 + radius - y) / dy, nx: 0, ny: 1});
+    if (dy > 0) add({t: (o.height - 8 - radius - y) / dy, nx: 0, ny: -1});
+    for (const w of o.walls) {
+      const h = rayRect(x, y, dx, dy, {x: w.x - radius, y: w.y - radius, w: w.w + 2 * radius, h: w.h + 2 * radius});
+      if (h) add(h);
+    }
+    const finish = hit ? t + remain * Math.max(0, hit.t) : maxTime;
+    segs.push({x, y, vx, vy, t0: t + timeOffset, t1: finish + timeOffset, bounce: bounces});
+    if (!hit || hit.t <= 1e-5) break;
+    const dt = remain * hit.t;
+    x += vx * dt;
+    y += vy * dt;
+    const dot = vx * hit.nx + vy * hit.ny;
+    vx -= 2 * dot * hit.nx;
+    vy -= 2 * dot * hit.ny;
+    x += hit.nx * 0.02;
+    y += hit.ny * 0.02;
+    t = finish;
+    bounces += 1;
+  }
+  return segs;
+}
+
+function minSeparation(segs, path, radius) {
+  let min = Infinity;
+  for (let i = 0; i < path.length; i++) {
+    const p = path[i];
+    const tEnd = i + 1 < path.length ? path[i + 1].t : p.t + 0.05;
+    for (let s = 0; s < segs.length; s++) {
+      const seg = segs[s];
+      const a = p.t > seg.t0 ? p.t : seg.t0;
+      const b = tEnd < seg.t1 ? tEnd : seg.t1;
+      if (b < a - 1e-9) continue;
+      const bx = seg.x + seg.vx * (a - seg.t0);
+      const by = seg.y + seg.vy * (a - seg.t0);
+      const d0 = Math.hypot(bx - p.x, by - p.y);
+      if (d0 < min) min = d0;
+      if (d0 <= radius) return d0;
+      const dt = b - a;
+      if (dt > 1e-6 && d0 < radius + 96) {
+        const hit = rayCircle(bx, by, seg.vx * dt, seg.vy * dt, p.x, p.y, radius);
+        if (hit !== null) return 0;
+      }
+    }
+  }
+  return min;
+}
+
+function interceptAngle(o) {
+  const s = o.self, e = o.opponent, r = o.rules;
+  const dx = e.x - s.x, dy = e.y - s.y;
+  const vx = e.vx, vy = e.vy;
+  const a = vx * vx + vy * vy - r.bulletSpeed * r.bulletSpeed;
+  const b = 2 * (dx * vx + dy * vy);
+  const c = dx * dx + dy * dy;
+  let t = Math.hypot(dx, dy) / r.bulletSpeed;
+  const disc = b * b - 4 * a * c;
+  if (disc >= 0 && Math.abs(a) > 1e-8) {
+    const root = Math.sqrt(disc);
+    const r1 = (-b - root) / (2 * a);
+    const r2 = (-b + root) / (2 * a);
+    let best = null;
+    if (r1 > 0.02 && r1 < 2.6) best = r1;
+    if (r2 > 0.02 && r2 < 2.6 && (best === null || r2 < best)) best = r2;
+    if (best !== null) t = best;
+  }
+  return Math.atan2(dy + vy * t, dx + vx * t);
+}
+
+function buildEscapePaths(o) {
+  const e = o.opponent, r = o.rules, walls = o.walls, radius = r.tankRadius, speed = r.tankSpeed;
+  const dt = 0.05, steps = 30, delay = 0.1;
+  const dirs = [[0, 0]];
+  for (let k = 0; k < 12; k++) dirs.push([Math.cos(k * Math.PI / 6), Math.sin(k * Math.PI / 6)]);
+  const paths = [];
+  for (const [mx, my] of dirs) {
+    let x = e.x, y = e.y;
+    const path = [{t: 0, x, y}];
+    for (let i = 1; i <= steps; i++) {
+      const t = i * dt;
+      if (t <= delay || (mx === 0 && my === 0 && t <= delay)) {
+        const next = stepVelocity(x, y, e.vx, e.vy, walls, dt, radius);
+        x = next.x; y = next.y;
+      } else if (mx === 0 && my === 0) {
+        // remain after the reaction delay
+      } else {
+        const next = stepVelocity(x, y, mx * speed, my * speed, walls, dt, radius);
+        x = next.x; y = next.y;
+      }
+      path.push({t, x, y});
+    }
+    paths.push(path);
+  }
+  let x = e.x, y = e.y;
+  const coast = [{t: 0, x, y}];
+  for (let i = 1; i <= steps; i++) {
+    const next = stepVelocity(x, y, e.vx, e.vy, walls, dt, radius);
+    x = next.x; y = next.y;
+    coast.push({t: i * dt, x, y});
+  }
+  paths.push(coast);
+  return paths;
+}
+
+function greedyEscape(o, segs) {
+  const e = o.opponent, r = o.rules, walls = o.walls, radius = r.tankRadius, speed = r.tankSpeed;
+  const dt = 0.1, steps = 14, delay = 0.1;
+  let x = e.x, y = e.y;
+  const path = [{t: 0, x, y}];
+  for (let i = 1; i <= steps; i++) {
+    const t = i * dt;
+    if (t <= delay) {
+      const next = stepVelocity(x, y, e.vx, e.vy, walls, dt, radius);
+      x = next.x; y = next.y;
+    } else {
+      let best = null;
+      for (let k = 0; k < 8; k++) {
+        const a = k * Math.PI / 4;
+        const mx = Math.cos(a), my = Math.sin(a);
+        let lx = x, ly = y, score = 0;
+        for (let h = 0; h < 3; h++) {
+          const n = stepVelocity(lx, ly, mx * speed, my * speed, walls, dt, radius);
+          lx = n.x; ly = n.y;
+          const tt = t + h * dt;
+          let nearest = 220;
+          for (let s = 0; s < segs.length; s++) {
+            const seg = segs[s];
+            if (tt < seg.t0 || tt > seg.t1) continue;
+            const bx = seg.x + seg.vx * (tt - seg.t0);
+            const by = seg.y + seg.vy * (tt - seg.t0);
+            const d = Math.hypot(bx - lx, by - ly);
+            if (d < nearest) nearest = d;
+          }
+          score += nearest;
+        }
+        if (!best || score > best.score) best = {score, mx, my};
+      }
+      const next = stepVelocity(x, y, best.mx * speed, best.my * speed, walls, dt, radius);
+      x = next.x; y = next.y;
+    }
+    path.push({t, x, y});
+  }
+  return path;
+}
+
+function ownBulletSegments(o) {
+  const segs = [];
+  for (const b of o.bullets) {
+    if (b.owner !== o.self.id) continue;
+    const traced = traceBullet(b.x, b.y, b.vx, b.vy, o, TRACE_TIME, b.bounces, 0);
+    for (const seg of traced) segs.push(seg);
+  }
+  return segs;
+}
+
+function solveShot(o, move, paths) {
+  const s = o.self, r = o.rules;
+  const existing = ownBulletSegments(o);
+  const aim = interceptAngle(o);
+  const angles = [];
+  for (let k = -8; k <= 8; k++) angles.push(wrap(aim + k * 0.085));
+  for (let k = 0; k < 16; k++) angles.push(wrap((k * Math.PI) / 8));
+  const self = [];
+  {
+    let x = s.x, y = s.y;
+    self.push({t: 0, x, y});
+    for (let i = 1; i <= 24; i++) {
+      const next = stepVelocity(x, y, move.x * r.tankSpeed, move.y * r.tankSpeed, o.walls, 0.06, r.tankRadius);
+      x = next.x; y = next.y;
+      self.push({t: i * 0.06, x, y});
+    }
+  }
+  let ranked = [];
+  for (let i = 0; i < angles.length; i++) {
+    const angle = angles[i];
+    const m = muzzlePoint(s, angle, r);
+    if (!muzzleClear(m.x, m.y, o)) continue;
+    const shot = traceBullet(m.x, m.y, Math.cos(angle) * r.bulletSpeed, Math.sin(angle) * r.bulletSpeed, o, TRACE_TIME, 0, 0);
+    const segs = existing.length ? existing.concat(shot) : shot;
+    let bestEscape = 0;
+    for (let p = 0; p < paths.length; p++) {
+      const sep = minSeparation(segs, paths[p], HIT);
+      if (sep > bestEscape) bestEscape = sep;
+    }
+    const bounced = [];
+    for (let g = 0; g < shot.length; g++) if (shot[g].bounce > 0) bounced.push(shot[g]);
+    const selfSep = bounced.length ? minSeparation(bounced, self, HIT) : Infinity;
+    ranked.push({angle, escape: bestEscape, selfSep, segs, shot});
+  }
+  if (!ranked.length) return {angle: aim, escape: Infinity, selfDanger: false};
+  ranked.sort((a, b) => a.escape - b.escape || a.selfSep - b.selfSep);
+  const keep = ranked.slice(0, 3);
+  let best = keep[0];
+  for (let i = 0; i < keep.length; i++) {
+    const gpath = greedyEscape(o, keep[i].segs);
+    const gsep = minSeparation(keep[i].segs, gpath, HIT);
+    const escape = gsep > keep[i].escape ? gsep : keep[i].escape;
+    const selfDanger = keep[i].selfSep < 26 && escape > HIT;
+    const penalty = selfDanger ? 50 : 0;
+    if (!best.final || escape + penalty < best.final) best = {...keep[i], escape, selfDanger, final: escape + penalty};
+  }
+  return {angle: best.angle, escape: best.escape, selfDanger: !!best.selfDanger};
+}
+
+function dangerSegments(o) {
+  const segs = [];
+  const s = o.self, e = o.opponent, r = o.rules;
+  for (const b of o.bullets) {
+    const traced = traceBullet(b.x, b.y, b.vx, b.vy, o, 1.4, b.bounces, 0);
+    for (const seg of traced) {
+      if (b.owner === s.id && seg.bounce === 0) continue;
+      segs.push(seg);
+    }
+  }
+  if (e.cooldown <= 0.24 && e.hp > 0 && lineClear(e.x, e.y, s.x, s.y, o.walls, 4)) {
+    const dx = s.x - e.x, dy = s.y - e.y;
+    const dist = Math.hypot(dx, dy) || 1;
+    const leadT = Math.min(0.4, dist / r.bulletSpeed);
+    const toward = Math.atan2(dy, dx);
+    const lead = Math.atan2(dy + s.vy * leadT, dx + s.vx * leadT);
+    if (Math.abs(wrap(e.angle - toward)) < 0.34 || Math.abs(wrap(e.angle - lead)) < 0.34) {
+      const m = muzzlePoint(e, e.angle, r);
+      if (muzzleClear(m.x, m.y, o)) {
+        const traced = traceBullet(m.x, m.y, Math.cos(e.angle) * r.bulletSpeed, Math.sin(e.angle) * r.bulletSpeed, o, 1.35, 0, Math.max(0, e.cooldown));
+        for (const seg of traced) segs.push(seg);
+      }
+    }
+  }
+  return segs;
+}
+
+function freeSpace(x, y, dx, dy, walls) {
+  let dist = 0;
+  for (let s = 18; s <= 160; s += 18) {
+    if (!validPosition(x + dx * s, y + dy * s, walls)) break;
+    dist = s;
+  }
+  return dist;
+}
+
+function findCover(o, ux, uy) {
+  const s = o.self, e = o.opponent;
+  let best = null;
+  for (let k = 0; k < 16; k++) {
+    const a = (k * Math.PI) / 8;
+    const mx = Math.cos(a), my = Math.sin(a);
+    const x = s.x + mx * 84, y = s.y + my * 84;
+    if (!validPosition(x, y, o.walls)) continue;
+    if (lineClear(x, y, e.x, e.y, o.walls, 4)) continue;
+    const away = -(mx * ux + my * uy);
+    const closeness = Math.hypot(x - e.x, y - e.y);
+    const score = away * 24 - Math.abs(closeness - 190) * 0.03;
+    if (!best || score > best.score) best = {score, x: mx, y: my};
+  }
+  return best;
+}
+
+function desiredMove(o, memory) {
+  const s = o.self, e = o.opponent;
+  const dx = e.x - s.x, dy = e.y - s.y;
+  const d = Math.hypot(dx, dy) || 1;
+  const ux = dx / d, uy = dy / d;
+  const px = -uy, py = ux;
+  const visible = lineClear(s.x, s.y, e.x, e.y, o.walls, 4);
+  const ahead = s.hp > e.hp;
+  const behind = s.hp < e.hp;
+  const lateLead = ahead && (o.timeRemaining < 16 || (s.hp - e.hp >= 2 && o.timeRemaining < 26));
+  if (lateLead) {
+    const cover = findCover(o, ux, uy);
+    if (cover) return {x: cover.x, y: cover.y, mode: 'kite', visible, d};
+    return {x: -ux, y: -uy, mode: 'kite', visible, d};
+  }
+  if (!visible) {
+    const hiddenFor = o.time - memory.seenAt;
+    const hunting = hiddenFor > 3.4 || behind || o.timeRemaining < 12;
+    const wp = memory.waypoint || e;
+    let wx = wp.x - s.x, wy = wp.y - s.y;
+    const wl = Math.hypot(wx, wy) || 1;
+    wx /= wl; wy /= wl;
+    const reveal = lineClear(s.x + wx * 48, s.y + wy * 48, e.x, e.y, o.walls, 4);
+    if (!hunting && reveal && d < 360) {
+      const j = Math.sin(o.time * 6.2 + memory.phase) > 0 ? 1 : -1;
+      return {x: -wy * j, y: wx * j, mode: 'ambush', visible, d};
+    }
+    return {x: wx, y: wy, mode: 'path', visible, d};
+  }
+  if (d > 250 && !behind) {
+    const cover = findCover(o, ux, uy);
+    if (cover) return {x: cover.x, y: cover.y, mode: 'cover', visible, d};
+  }
+  const juke = Math.sin(o.time * 7.4 + memory.phase) > 0 ? 1 : -1;
+  let radial = 1;
+  if (d <= 90) radial = behind ? 0.25 : 0;
+  else if (d <= 130) radial = 0.25;
+  else if (d <= 190) radial = 0.7;
+  const mx = ux * radial + px * juke * 0.9;
+  const my = uy * radial + py * juke * 0.9;
+  const ml = Math.hypot(mx, my) || 1;
+  return {x: mx / ml, y: my / ml, mode: 'fight', visible, d};
+}
+
+function chooseMove(o, dangers, desired, stuck) {
+  const s = o.self, e = o.opponent, r = o.rules;
+  const samples = [[desired.x, desired.y], [0, 0]];
+  for (let k = 0; k < 20; k++) samples.push([Math.cos(k * Math.PI / 10), Math.sin(k * Math.PI / 10)]);
+  let best = {score: -Infinity, x: 0, y: 0};
+  const spin = stuck > 5 ? stuck : 0;
+  for (let i = 0; i < samples.length; i++) {
+    const mx = samples[i][0], my = samples[i][1];
+    if ((mx !== 0 || my !== 0) && !validPosition(s.x + mx * 26, s.y + my * 26, o.walls, r.tankRadius)) continue;
+    let score = (mx * desired.x + my * desired.y) * 58;
+    let x = s.x, y = s.y;
+    for (let step = 1; step <= 8; step++) {
+      const next = stepVelocity(x, y, mx * r.tankSpeed, my * r.tankSpeed, o.walls, 0.15, r.tankRadius);
+      x = next.x; y = next.y;
+      const t = step * 0.15;
+      for (let g = 0; g < dangers.length; g++) {
+        const seg = dangers[g];
+        if (t < seg.t0 || t > seg.t1) continue;
+        const bx = seg.x + seg.vx * (t - seg.t0);
+        const by = seg.y + seg.vy * (t - seg.t0);
+        const dist = Math.hypot(bx - x, by - y);
+        if (dist < 74) {
+          const closeness = (74 - dist) / 74;
+          score -= 1700 * closeness * closeness * Math.exp(-t * 1.12);
+        }
+      }
+    }
+    if (desired.mode === 'kite' || desired.mode === 'cover' || desired.mode === 'ambush') {
+      if (!lineClear(x, y, e.x, e.y, o.walls, 4)) score += 32;
+      if (desired.mode === 'kite') score += Math.hypot(x - e.x, y - e.y) * 0.045;
+    } else if (desired.mode === 'fight') {
+      if (lineClear(x, y, e.x, e.y, o.walls, 4)) score += 12;
+      score -= Math.abs(Math.hypot(x - e.x, y - e.y) - 112) * 0.07;
+    }
+    if (spin) score += (mx * Math.cos(o.time * 4.1 + spin) + my * Math.sin(o.time * 4.1 + spin)) * (16 + spin);
+    const ahead = freeSpace(s.x, s.y, mx || 1, my || 0, o.walls);
+    if (mx !== 0 || my !== 0) score += Math.min(ahead, 80) * 0.08;
+    if (score > best.score) best = {score, x: mx, y: my};
+  }
+  const len = Math.hypot(best.x, best.y);
+  if (len > 1) return {x: best.x / len, y: best.y / len};
+  return best;
+}
+
+function fireLimit(desired, o) {
+  const s = o.self, e = o.opponent;
+  if (desired.mode === 'kite') return 16;
+  if (s.hp < e.hp && o.timeRemaining < 18) return 48;
+  if (desired.d < 150) return 40;
+  if (desired.d < 230) return 32;
+  if (desired.mode === 'ambush') return 36;
+  if (desired.d < 340) return 26;
+  return 20;
+}
+
+export function createController({id = 0, seed = 1} = {}) {
+  const memory = {
+    waypoint: null,
+    nextPath: 0,
+    lastPos: null,
+    stuck: 0,
+    seenAt: 0,
+    plan: null,
+    phase: (id * 1.7) + ((seed % 97) * 0.013)
+  };
+  return o => {
+    const s = o.self, e = o.opponent;
+    const moved = memory.lastPos ? Math.hypot(s.x - memory.lastPos.x, s.y - memory.lastPos.y) : 10;
+    memory.stuck = moved < 2.4 ? memory.stuck + 1 : 0;
+    memory.lastPos = {x: s.x, y: s.y};
+    const visible = lineClear(s.x, s.y, e.x, e.y, o.walls, 4);
+    if (visible) memory.seenAt = o.time;
+    if (!visible && (o.time >= memory.nextPath || !memory.waypoint || memory.stuck > 4 || Math.hypot(s.x - memory.waypoint.x, s.y - memory.waypoint.y) < 30)) {
+      memory.waypoint = route(o);
+      memory.nextPath = o.time + 0.35;
+    }
+    const desired = desiredMove(o, memory);
+    const dangers = dangerSegments(o);
+    const move = chooseMove(o, dangers, desired, memory.stuck);
+    let aim = interceptAngle(o);
+    let wantFire = false;
+    if (s.cooldown <= 0.2) {
+      if (!memory.plan || o.time - memory.plan.at > 0.48) {
+        const paths = buildEscapePaths(o);
+        const solved = solveShot(o, move, paths);
+        memory.plan = {at: o.time, angle: solved.angle, escape: solved.escape, selfDanger: solved.selfDanger};
+      }
+      const plan = memory.plan;
+      aim = plan.escape > 78 ? aim : plan.angle;
+      wantFire = !plan.selfDanger && plan.escape <= fireLimit(desired, o);
+    } else {
+      memory.plan = null;
+    }
+    const aligned = Math.abs(wrap(aim - s.angle)) < 0.11;
+    const mouth = muzzlePoint(s, s.angle, o.rules);
+    const canShoot = aligned && muzzleClear(mouth.x, mouth.y, o);
+    return {moveX: move.x, moveY: move.y, aimAngle: aim, fire: wantFire && canShoot};
+  };
+}

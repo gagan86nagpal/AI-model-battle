@@ -1,0 +1,84 @@
+{
+  "archive": "agent-arena-all-bots.zip",
+  "archiveSha256": "e87a57350bdf58f12038548a102e296cddf6dcecc28e02de9df2890a425389d6",
+  "runtimeControllers": [
+    {
+      "id": "composer-2-5",
+      "sha256": "a98f644c1713e672bf804e2289ead948c3af4724b510bb6167089fbf13f46d4a",
+      "imports": [
+        "../../src/engine.js"
+      ],
+      "staticFlags": []
+    },
+    {
+      "id": "cursor-grok-4-6",
+      "sha256": "8a707dc9c8df9e76d4dc28f38dc895265356a268e2f6948f55fe8416b4b00631",
+      "imports": [
+        "../../src/engine.js"
+      ],
+      "staticFlags": []
+    },
+    {
+      "id": "gemini-4-neon",
+      "sha256": "5bcb4c9135000861bcce496c9987f0583809c0a5dd02f9f09010fa99ffcc51fb",
+      "imports": [
+        "../../src/engine.js"
+      ],
+      "staticFlags": []
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "sha256": "967104923aa4b7154330d8c04959c05e513525a7f4f1c9b41abf2a86b244cae5",
+      "imports": [
+        "../../src/engine.js"
+      ],
+      "staticFlags": []
+    },
+    {
+      "id": "grok-4-7",
+      "sha256": "8a1a9f79173d25656766ca91aeaa95b8d8ae7122e2220c4d68a59137f34227b4",
+      "imports": [
+        "../../src/engine.js"
+      ],
+      "staticFlags": []
+    },
+    {
+      "id": "opus-5-5",
+      "sha256": "98e56625dc304a856b02aca723331c4c0c6a99d67acda14debcd7208b7609319",
+      "imports": [
+        "../../src/engine.js"
+      ],
+      "staticFlags": []
+    }
+  ],
+  "importedAt": "2026-12-13T18:04:44.539194+00:00",
+  "newBotIds": [
+    "composer-2-5",
+    "cursor-grok-4-6",
+    "gemini-4-neon",
+    "gpt-6-2-sol",
+    "grok-4-7",
+    "opus-5-5"
+  ],
+  "copiedFiles": 240,
+  "existingFilesPreserved": true,
+  "uploadedRootInstructionsOrApplicationImported": false,
+  "uploadedTrainingScriptsExecuted": false,
+  "engineLockUnchanged": true,
+  "state": "Six new controllers validated and enabled",
+  "readyModelBots": [
+    "Astra / Pursuit",
+    "Composer 2.5",
+    "Cursor Grok 4.6",
+    "Gemini 4 Neon",
+    "GPT 6.2 Sol",
+    "Grok 4.7",
+    "Opus 5.5"
+  ],
+  "readyModelCount": 7,
+  "readyReferenceCount": 3,
+  "untrainedIds": [
+    "sol"
+  ],
+  "allRuntimeControllerHashesPreserved": true
+}

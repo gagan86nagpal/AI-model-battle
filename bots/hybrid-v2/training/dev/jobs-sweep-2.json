@@ -1,0 +1,14 @@
+[
+  {"label": "base", "config": {}},
+  {"label": "closer", "config": {"rangeBase": 122, "minSepBase": 102, "minSepReady": 124}},
+  {"label": "allow-1", "config": {"allowedEven": 2, "allowedEvenUrgent": 3, "allowedBehind": 2, "allowedBehindUrgent": 4}},
+  {"label": "virtLow", "config": {"virtBase": 1300, "virtUrgent": 750, "virtAhead": 2600, "virtDis": 2200}},
+  {"label": "C+A", "config": {"rangeBase": 122, "minSepBase": 102, "minSepReady": 124, "allowedEven": 2, "allowedEvenUrgent": 3, "allowedBehind": 2, "allowedBehindUrgent": 4}},
+  {"label": "C+A+S", "config": {"rangeBase": 122, "minSepBase": 102, "minSepReady": 124, "allowedEven": 2, "allowedEvenUrgent": 3, "allowedBehind": 2, "allowedBehindUrgent": 4, "safeCountWeight": 32}},
+  {"label": "C+A+V", "config": {"rangeBase": 122, "minSepBase": 102, "minSepReady": 124, "allowedEven": 2, "allowedEvenUrgent": 3, "allowedBehind": 2, "allowedBehindUrgent": 4, "virtBase": 1300, "virtUrgent": 750, "virtAhead": 2600, "virtDis": 2200}},
+  {"label": "C+V", "config": {"rangeBase": 122, "minSepBase": 102, "minSepReady": 124, "virtBase": 1300, "virtUrgent": 750, "virtAhead": 2600, "virtDis": 2200}},
+  {"label": "A+V", "config": {"allowedEven": 2, "allowedEvenUrgent": 3, "allowedBehind": 2, "allowedBehindUrgent": 4, "virtBase": 1300, "virtUrgent": 750, "virtAhead": 2600, "virtDis": 2200}},
+  {"label": "A+S", "config": {"allowedEven": 2, "allowedEvenUrgent": 3, "allowedBehind": 2, "allowedBehindUrgent": 4, "safeCountWeight": 32}},
+  {"label": "C+A+V+S", "config": {"rangeBase": 122, "minSepBase": 102, "minSepReady": 124, "allowedEven": 2, "allowedEvenUrgent": 3, "allowedBehind": 2, "allowedBehindUrgent": 4, "virtBase": 1300, "virtUrgent": 750, "virtAhead": 2600, "virtDis": 2200, "safeCountWeight": 32}},
+  {"label": "C2+A+V", "config": {"rangeBase": 112, "rangeUrgent": 104, "minSepBase": 96, "minSepReady": 116, "minSepUrgent": 92, "allowedEven": 2, "allowedEvenUrgent": 3, "allowedBehind": 2, "allowedBehindUrgent": 4, "virtBase": 1300, "virtUrgent": 750, "virtAhead": 2600, "virtDis": 2200}}
+]

@@ -1,0 +1,1075 @@
+import {
+  WIDTH,
+  HEIGHT,
+  DT,
+  lineClear,
+  validPosition,
+  circleRect,
+  rayRect,
+  wrap,
+  clamp,
+  rng,
+} from '../../src/engine.js';
+
+export const metadata = {
+  name: 'Gemini 4 Neon',
+  author: 'Gemini 4 Neon',
+  model: 'gemini-4-neon',
+  version: '0.2.0',
+};
+
+const COMPASS_16 = Array.from({ length: 16 }, (_, i) => {
+  const a = (i * Math.PI) / 8;
+  return { mx: Math.cos(a), my: Math.sin(a) };
+});
+const MOVE_CANDIDATES = [...COMPASS_16, { mx: 0, my: 0 }];
+
+const CONT_DIRS = [
+  ...Array.from({ length: 8 }, (_, i) => {
+    const a = (i * Math.PI) / 4;
+    return { mx: Math.cos(a), my: Math.sin(a) };
+  }),
+  { mx: 0, my: 0 },
+];
+
+const FAN_24 = Array.from({ length: 24 }, (_, i) => (i * Math.PI) / 12);
+
+function dist2(ax, ay, bx, by) {
+  const dx = ax - bx;
+  const dy = ay - by;
+  return dx * dx + dy * dy;
+}
+
+function hypot2(dx, dy) {
+  return Math.sqrt(dx * dx + dy * dy);
+}
+
+function simTankStep(x, y, mx, my, dt, walls, r, speed) {
+  const m2 = mx * mx + my * my;
+  if (m2 > 1) {
+    const inv = 1 / Math.sqrt(m2);
+    mx *= inv;
+    my *= inv;
+  }
+  const dx = mx * speed * dt;
+  const dy = my * speed * dt;
+  const lo = r + 8;
+  const hiX = WIDTH - lo;
+  const hiY = HEIGHT - lo;
+  let nx = x + dx;
+  if (nx < lo) nx = lo;
+  else if (nx > hiX) nx = hiX;
+  for (let i = 0; i < walls.length; i++) {
+    const w = walls[i];
+    if (nx + r > w.x && nx - r < w.x + w.w && y + r > w.y && y - r < w.y + w.h) {
+      if (circleRect(nx, y, r, w)) {
+        nx = x;
+        break;
+      }
+    }
+  }
+  let ny = y + dy;
+  if (ny < lo) ny = lo;
+  else if (ny > hiY) ny = hiY;
+  for (let i = 0; i < walls.length; i++) {
+    const w = walls[i];
+    if (nx + r > w.x && nx - r < w.x + w.w && ny + r > w.y && ny - r < w.y + w.h) {
+      if (circleRect(nx, ny, r, w)) {
+        ny = y;
+        break;
+      }
+    }
+  }
+  return { x: nx, y: ny };
+}
+
+function localClearance(x, y, walls, r) {
+  const pad = r + 8;
+  let minD = Math.min(x - pad, WIDTH - pad - x, y - pad, HEIGHT - pad - y);
+  for (let i = 0; i < walls.length; i++) {
+    const w = walls[i];
+    const cx = x < w.x ? w.x : x > w.x + w.w ? w.x + w.w : x;
+    const cy = y < w.y ? w.y : y > w.y + w.h ? w.y + w.h : y;
+    const d = Math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy)) - r;
+    if (d < minD) minD = d;
+  }
+  return minD;
+}
+
+function buildMapCache(walls, rules) {
+  const br = rules.bulletRadius;
+  const tr = rules.tankRadius;
+  const expandedBullet = walls.map((w) => ({
+    x: w.x - br,
+    y: w.y - br,
+    w: w.w + 2 * br,
+    h: w.h + 2 * br,
+  }));
+
+  const surfaces = [
+    { type: 'v', pos: 8 + br, min: 8 + br, max: HEIGHT - 8 - br, nx: 1, ny: 0 },
+    { type: 'v', pos: WIDTH - 8 - br, min: 8 + br, max: HEIGHT - 8 - br, nx: -1, ny: 0 },
+    { type: 'h', pos: 8 + br, min: 8 + br, max: WIDTH - 8 - br, nx: 0, ny: 1 },
+    { type: 'h', pos: HEIGHT - 8 - br, min: 8 + br, max: WIDTH - 8 - br, nx: 0, ny: -1 },
+  ];
+  for (const w of expandedBullet) {
+    surfaces.push({ type: 'v', pos: w.x, min: w.y, max: w.y + w.h, nx: -1, ny: 0 });
+    surfaces.push({ type: 'v', pos: w.x + w.w, min: w.y, max: w.y + w.h, nx: 1, ny: 0 });
+    surfaces.push({ type: 'h', pos: w.y, min: w.x, max: w.x + w.w, nx: 0, ny: -1 });
+    surfaces.push({ type: 'h', pos: w.y + w.h, min: w.x, max: w.x + w.w, nx: 0, ny: 1 });
+  }
+
+  const pad = tr + 11;
+  const nodes = [];
+  for (const w of walls) {
+    for (const x of [w.x - pad, w.x + w.w + pad]) {
+      for (const y of [w.y - pad, w.y + w.h + pad]) {
+        if (validPosition(x, y, walls, tr)) {
+          nodes.push({ x, y });
+        }
+      }
+    }
+  }
+  const n = nodes.length;
+  const adj = Array.from({ length: n }, () => []);
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 1; j < n; j++) {
+      if (lineClear(nodes[i].x, nodes[i].y, nodes[j].x, nodes[j].y, walls, tr + 1.5)) {
+        const d = hypot2(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+        adj[i].push({ to: j, d });
+        adj[j].push({ to: i, d });
+      }
+    }
+  }
+
+  return { expandedBullet, surfaces, nodes, adj };
+}
+
+function findNextWaypoint(sx, sy, tx, ty, walls, rules, cache) {
+  const tr = rules.tankRadius;
+  if (lineClear(sx, sy, tx, ty, walls, tr + 1.5)) {
+    return { x: tx, y: ty, dist: hypot2(tx - sx, ty - sy) };
+  }
+  const nodes = cache.nodes;
+  const n = nodes.length;
+  const total = n + 2;
+  const dist = new Float64Array(total).fill(Infinity);
+  const prev = new Int32Array(total).fill(-1);
+  const done = new Uint8Array(total);
+  dist[n] = 0;
+
+  const startEdges = [];
+  const goalVis = new Uint8Array(n);
+  const goalDist = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    const nd = nodes[i];
+    if (lineClear(sx, sy, nd.x, nd.y, walls, tr + 1.5)) {
+      startEdges.push({ to: i, d: hypot2(nd.x - sx, nd.y - sy) });
+    }
+    if (lineClear(tx, ty, nd.x, nd.y, walls, tr + 1.5)) {
+      goalVis[i] = 1;
+      goalDist[i] = hypot2(nd.x - tx, nd.y - ty);
+    }
+  }
+
+  for (let k = 0; k < total; k++) {
+    let u = -1;
+    let bestD = Infinity;
+    for (let i = 0; i < total; i++) {
+      if (!done[i] && dist[i] < bestD) {
+        bestD = dist[i];
+        u = i;
+      }
+    }
+    if (u < 0 || u === n + 1) break;
+    done[u] = 1;
+
+    if (u === n) {
+      for (let j = 0; j < startEdges.length; j++) {
+        const e = startEdges[j];
+        const nd = bestD + e.d;
+        if (nd < dist[e.to]) {
+          dist[e.to] = nd;
+          prev[e.to] = u;
+        }
+      }
+    } else if (u < n) {
+      const edges = cache.adj[u];
+      for (let j = 0; j < edges.length; j++) {
+        const e = edges[j];
+        if (done[e.to]) continue;
+        const nd = bestD + e.d;
+        if (nd < dist[e.to]) {
+          dist[e.to] = nd;
+          prev[e.to] = u;
+        }
+      }
+      if (goalVis[u]) {
+        const nd = bestD + goalDist[u];
+        if (nd < dist[n + 1]) {
+          dist[n + 1] = nd;
+          prev[n + 1] = u;
+        }
+      }
+    }
+  }
+
+  if (prev[n + 1] < 0) {
+    return { x: tx, y: ty, dist: hypot2(tx - sx, ty - sy) };
+  }
+  let cur = n + 1;
+  while (prev[cur] !== n && prev[cur] >= 0) {
+    cur = prev[cur];
+  }
+  if (cur < n) {
+    return { x: nodes[cur].x, y: nodes[cur].y, dist: dist[n + 1] };
+  }
+  return { x: tx, y: ty, dist: dist[n + 1] };
+}
+
+function traceRaySegments(x0, y0, vx0, vy0, startBounces, maxTime, maxBounces, rules, expWalls) {
+  const segs = [];
+  const br = rules.bulletRadius;
+  let x = x0;
+  let y = y0;
+  let vx = vx0;
+  let vy = vy0;
+  let start = 0;
+  let bounces = startBounces;
+  const xMin = 8 + br;
+  const xMax = WIDTH - 8 - br;
+  const yMin = 8 + br;
+  const yMax = HEIGHT - 8 - br;
+
+  for (let k = 0; k <= maxBounces - startBounces + 1 && start < maxTime - 1e-6; k++) {
+    const len = maxTime - start;
+    const dx = vx * len;
+    const dy = vy * len;
+    let bestT = 2;
+    let nx = 0;
+    let ny = 0;
+
+    if (dx < -1e-9) {
+      const t = (xMin - x) / dx;
+      if (t >= -1e-7 && t < bestT) {
+        bestT = t;
+        nx = 1;
+        ny = 0;
+      }
+    } else if (dx > 1e-9) {
+      const t = (xMax - x) / dx;
+      if (t >= -1e-7 && t < bestT) {
+        bestT = t;
+        nx = -1;
+        ny = 0;
+      }
+    }
+    if (dy < -1e-9) {
+      const t = (yMin - y) / dy;
+      if (t >= -1e-7 && t < bestT) {
+        bestT = t;
+        nx = 0;
+        ny = 1;
+      }
+    } else if (dy > 1e-9) {
+      const t = (yMax - y) / dy;
+      if (t >= -1e-7 && t < bestT) {
+        bestT = t;
+        nx = 0;
+        ny = -1;
+      }
+    }
+    for (let i = 0; i < expWalls.length; i++) {
+      const h = rayRect(x, y, dx, dy, expWalls[i]);
+      if (h && h.t < bestT) {
+        bestT = h.t;
+        nx = h.nx;
+        ny = h.ny;
+      }
+    }
+
+    const hit = bestT <= 1;
+    const clampedT = hit ? (bestT < 0 ? 0 : bestT) : 1;
+    const finish = hit ? start + len * clampedT : maxTime;
+    segs.push({ x, y, vx, vy, start, end: finish, bounces });
+    if (!hit) break;
+    x += dx * clampedT;
+    y += dy * clampedT;
+    const dot = vx * nx + vy * ny;
+    vx -= 2 * dot * nx;
+    vy -= 2 * dot * ny;
+    x += nx * 0.02;
+    y += ny * 0.02;
+    start = finish;
+    bounces++;
+    if (bounces > maxBounces) break;
+  }
+  return segs;
+}
+
+function forecastAllBullets(o, horizon, expWalls) {
+  const dangers = [];
+  const ownThreat = [];
+  const r = o.rules;
+  const sid = o.self.id;
+  for (let i = 0; i < o.bullets.length; i++) {
+    const b = o.bullets[i];
+    const maxT = Math.min(horizon, r.bulletLifetime - b.age);
+    if (maxT <= 0.005) continue;
+    const segs = traceRaySegments(b.x, b.y, b.vx, b.vy, b.bounces, maxT, r.maxBounces, r, expWalls);
+    for (let j = 0; j < segs.length; j++) {
+      const seg = segs[j];
+      const isDanger = b.owner !== sid || seg.bounces > 0;
+      if (isDanger) {
+        dangers.push({
+          ...seg,
+          owner: b.owner,
+          soft: 0,
+        });
+      }
+      if (b.owner === sid) {
+        ownThreat.push(seg);
+      }
+    }
+  }
+  return { dangers, ownThreat };
+}
+
+function segMinDistSq(seg, tx, ty, tvx, tvy, tStart, tEnd) {
+  const lo = seg.start > tStart ? seg.start : tStart;
+  const hi = seg.end < tEnd ? seg.end : tEnd;
+  if (hi < lo) return null;
+  const dtB = lo - seg.start;
+  const dtT = lo - tStart;
+  const rx = seg.x + seg.vx * dtB - (tx + tvx * dtT);
+  const ry = seg.y + seg.vy * dtB - (ty + tvy * dtT);
+  const rvx = seg.vx - tvx;
+  const rvy = seg.vy - tvy;
+  const vv = rvx * rvx + rvy * rvy;
+  let dt = 0;
+  if (vv > 1e-6) {
+    dt = -(rx * rvx + ry * rvy) / vv;
+    if (dt < 0) dt = 0;
+    else if (dt > hi - lo) dt = hi - lo;
+  }
+  const ex = rx + rvx * dt;
+  const ey = ry + rvy * dt;
+  return { d2: ex * ex + ey * ey, t: lo + dt };
+}
+
+function penaltyForDistSq(d2, t, softWeight) {
+  if (softWeight > 0) {
+    if (d2 >= 2916) return 0; // 54^2
+    const d = Math.sqrt(d2);
+    const f = (54 - d) / 54;
+    return softWeight * f * f * Math.exp(-t * 1.2);
+  }
+  if (d2 >= 3364) return 0; // 58^2
+  const d = Math.sqrt(d2);
+  if (d < 23.5) {
+    return (120000 + (23.5 - d) * 4000) * Math.exp(-t * 0.72);
+  }
+  if (d < 34) {
+    const f = (34 - d) / 10.5;
+    return 6800 * f * f * Math.exp(-t * 0.85);
+  }
+  const f = (58 - d) / 24;
+  return 540 * f * f * Math.exp(-t * 1.15);
+}
+
+function evalPathDanger(x0, y0, mx, my, t0, t1, segments, walls, r, speed) {
+  // Fast 2-step piecewise-linear wall-clamped continuation over [t0, t1]
+  const midT = 0.42 * (t1 - t0);
+  const remT = t1 - t0 - midT;
+  let cx = x0;
+  let cy = y0;
+  let pen = 0;
+  let hit = false;
+
+  const durations = [midT, remT];
+  let st = t0;
+  for (let s = 0; s < 2; s++) {
+    const dt = durations[s];
+    const en = st + dt;
+    // Two sub-steps only if moving and near a wall, otherwise single step
+    const mid = simTankStep(cx, cy, mx, my, dt * 0.5, walls, r, speed);
+    const nxt = simTankStep(mid.x, mid.y, mx, my, dt * 0.5, walls, r, speed);
+    const vx = (nxt.x - cx) / dt;
+    const vy = (nxt.y - cy) / dt;
+
+    for (let i = 0; i < segments.length; i++) {
+      const seg = segments[i];
+      if (seg.end < st || seg.start > en) continue;
+      const res = segMinDistSq(seg, cx, cy, vx, vy, st, en);
+      if (res) {
+        if (seg.soft === 0 && res.d2 < 552.25) hit = true; // 23.5^2
+        pen += penaltyForDistSq(res.d2, res.t, seg.soft);
+      }
+    }
+    cx = nxt.x;
+    cy = nxt.y;
+    st = en;
+  }
+  return { pen, hit };
+}
+
+function buildEnemyPredTable(e, walls, r, leadScale) {
+  // 22 points for t = 0.0, 0.1, ..., 2.1s
+  const pts = new Array(22);
+  let x = e.x;
+  let y = e.y;
+  const vx = e.vx * leadScale;
+  const vy = e.vy * leadScale;
+  const spd = hypot2(vx, vy);
+  pts[0] = { x, y };
+  if (spd < 1) {
+    for (let i = 1; i < 22; i++) pts[i] = { x, y };
+    return pts;
+  }
+  const ux = vx / spd;
+  const uy = vy / spd;
+  for (let i = 1; i < 22; i++) {
+    const p = simTankStep(x, y, ux, uy, 0.1, walls, r, spd);
+    x = p.x;
+    y = p.y;
+    pts[i] = { x, y };
+  }
+  return pts;
+}
+
+function samplePredTable(table, t) {
+  if (t <= 0) return table[0];
+  const idx = t * 10;
+  if (idx >= 21) return table[21];
+  const i0 = idx | 0;
+  const frac = idx - i0;
+  const a = table[i0];
+  const b = table[i0 + 1];
+  return { x: a.x + (b.x - a.x) * frac, y: a.y + (b.y - a.y) * frac };
+}
+
+function muzzleValid(sx, sy, angle, walls, r) {
+  const mx = sx + Math.cos(angle) * (r + 8);
+  const my = sy + Math.sin(angle) * (r + 8);
+  if (mx <= 12 || mx >= WIDTH - 12 || my <= 12 || my >= HEIGHT - 12) return null;
+  for (let i = 0; i < walls.length; i++) {
+    if (circleRect(mx, my, 4, walls[i])) return null;
+  }
+  return { x: mx, y: my };
+}
+
+function checkShotSelfSafe(segs, sx, sy, svx, svy) {
+  for (let i = 0; i < segs.length; i++) {
+    const seg = segs[i];
+    if (seg.bounces >= 1 && seg.start < 2.2) {
+      const r0 = segMinDistSq(seg, sx, sy, 0, 0, 0, 2.2);
+      const r1 = segMinDistSq(seg, sx, sy, svx * 0.65, svy * 0.65, 0, 2.2);
+      const d0 = r0 ? Math.sqrt(r0.d2) : 999;
+      const d1 = r1 ? Math.sqrt(r1.d2) : 999;
+      const minD = d0 < d1 ? d0 : d1;
+      const minT = Math.min(r0 ? r0.t : 99, r1 ? r1.t : 99);
+      if ((minD < 36 && minT < 1.15) || (minD < 25 && minT < 2.05)) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+function evaluateShotTable(sx, sy, svx, svy, angle, predTable, walls, rules, expWalls, maxBouncesAllowed, maxFlight) {
+  const muz = muzzleValid(sx, sy, angle, walls, rules.tankRadius);
+  if (!muz) return null;
+  const bvx = Math.cos(angle) * rules.bulletSpeed;
+  const bvy = Math.sin(angle) * rules.bulletSpeed;
+  const safetyHorizon = maxFlight > 2.2 ? maxFlight : 2.2;
+  const segs = traceRaySegments(muz.x, muz.y, bvx, bvy, 0, safetyHorizon, rules.maxBounces, rules, expWalls);
+
+  if (!checkShotSelfSafe(segs, sx, sy, svx, svy)) return null;
+
+  let bestHit = null;
+  for (let i = 0; i < segs.length; i++) {
+    const seg = segs[i];
+    if (seg.bounces > maxBouncesAllowed || seg.start > maxFlight) continue;
+    const segEnd = seg.end < maxFlight ? seg.end : maxFlight;
+    if (segEnd <= seg.start) continue;
+
+    const eStart = samplePredTable(predTable, seg.start);
+    const eEnd = samplePredTable(predTable, segEnd);
+    const segDur = segEnd - seg.start;
+    const invDur = segDur > 1e-4 ? 1 / segDur : 0;
+    const evx = (eEnd.x - eStart.x) * invDur;
+    const evy = (eEnd.y - eStart.y) * invDur;
+
+    const hitRes = segMinDistSq(seg, eStart.x, eStart.y, evx, evy, seg.start, segEnd);
+    if (hitRes && hitRes.d2 < 324) {
+      // 18^2
+      const eExact = samplePredTable(predTable, hitRes.t);
+      const bx = seg.x + seg.vx * (hitRes.t - seg.start);
+      const by = seg.y + seg.vy * (hitRes.t - seg.start);
+      const exactErr = hypot2(bx - eExact.x, by - eExact.y);
+      if (exactErr < 15.5 && (!bestHit || hitRes.t < bestHit.t)) {
+        bestHit = {
+          t: hitRes.t,
+          bounces: seg.bounces,
+          err: exactErr,
+          impactAngle: Math.atan2(seg.vy, seg.vx),
+        };
+      }
+    }
+  }
+
+  if (!bestHit) return null;
+  return { angle, ...bestHit };
+}
+
+function predictEnemyForcedDodge(e, ownThreat, walls, rules) {
+  // Check if any own active bullet threatens enemy in [0.10s, 0.95s]
+  const threatening = [];
+  for (let i = 0; i < ownThreat.length; i++) {
+    const seg = ownThreat[i];
+    if (seg.start > 0.95 || seg.end < 0.08) continue;
+    const res = segMinDistSq(seg, e.x, e.y, e.vx * 0.55, e.vy * 0.55, seg.start, Math.min(seg.end, 1.0));
+    if (res && res.d2 < 1764) {
+      // < 42u
+      threatening.push({ seg, t: res.t, d2: res.d2 });
+    }
+  }
+  if (!threatening.length) return null;
+
+  // Simulate which direction enemy is forced to dodge over horizon = min(0.55, earliestThreat + 0.15)
+  let earliest = 1.0;
+  for (let i = 0; i < threatening.length; i++) {
+    if (threatening[i].t < earliest) earliest = threatening[i].t;
+  }
+  const simT = clamp(earliest + 0.12, 0.25, 0.65);
+
+  let bestScore = -Infinity;
+  let bestPos = null;
+  const eSpd = hypot2(e.vx, e.vy);
+  const eux = eSpd > 10 ? e.vx / eSpd : 0;
+  const euy = eSpd > 10 ? e.vy / eSpd : 0;
+
+  for (let i = 0; i < CONT_DIRS.length; i++) {
+    const d = CONT_DIRS[i];
+    const pMid = simTankStep(e.x, e.y, d.mx, d.my, simT * 0.5, walls, rules.tankRadius, rules.tankSpeed);
+    const pEnd = simTankStep(pMid.x, pMid.y, d.mx, d.my, simT * 0.5, walls, rules.tankRadius, rules.tankSpeed);
+    const vx = (pEnd.x - e.x) / simT;
+    const vy = (pEnd.y - e.y) / simT;
+
+    let pen = 0;
+    for (let j = 0; j < threatening.length; j++) {
+      const seg = threatening[j].seg;
+      const res = segMinDistSq(seg, e.x, e.y, vx, vy, 0, simT);
+      if (res) {
+        pen += penaltyForDistSq(res.d2, res.t, 0);
+      }
+    }
+    const clr = localClearance(pEnd.x, pEnd.y, walls, rules.tankRadius);
+    const momentumBonus = (d.mx * eux + d.my * euy) * 35;
+    const wallBonus = Math.min(clr, 55) * 1.1;
+    const score = -pen + momentumBonus + wallBonus;
+    if (score > bestScore) {
+      bestScore = score;
+      bestPos = { x: pEnd.x, y: pEnd.y, t: simT, earliest };
+    }
+  }
+  return bestPos;
+}
+
+export function createController({ id = 0, seed = 1 } = {}) {
+  const random = rng((seed ^ (id * 0x9e3779b9)) >>> 0);
+  let cache = null;
+  let orbit = random() < 0.5 ? 1 : -1;
+  let lastFlipTime = 0;
+  let prevEnemyCooldown = 0;
+  let prevEnemyVx = 0;
+  let prevEnemyVy = 0;
+  let enemyStability = 0.7;
+  let lastMoveX = 0;
+  let lastMoveY = 0;
+
+  return (o) => {
+    const s = o.self;
+    const e = o.opponent;
+    const r = o.rules;
+    if (!cache) cache = buildMapCache(o.walls, r);
+
+    const dx = e.x - s.x;
+    const dy = e.y - s.y;
+    const dist = hypot2(dx, dy) || 1;
+    const visible = lineClear(s.x, s.y, e.x, e.y, o.walls, 4);
+    const directAngle = Math.atan2(dy, dx);
+
+    // Track enemy velocity stability
+    const eSpd = hypot2(e.vx, e.vy);
+    const pSpd = hypot2(prevEnemyVx, prevEnemyVy);
+    if (eSpd > 25 && pSpd > 25) {
+      const cosA = (e.vx * prevEnemyVx + e.vy * prevEnemyVy) / (eSpd * pSpd);
+      enemyStability = clamp(enemyStability * 0.62 + clamp((cosA + 0.2) / 1.2, 0.2, 1.0) * 0.38, 0.25, 0.98);
+    } else if (eSpd < 15) {
+      enemyStability = clamp(enemyStability * 0.7 + 0.3, 0.3, 0.95);
+    }
+    prevEnemyVx = e.vx;
+    prevEnemyVy = e.vy;
+
+    // Reactive anti-lead juking on enemy fire / cooldown ready
+    const enemyJustFired = e.cooldown > prevEnemyCooldown + 0.2;
+    const enemyAboutToFire = visible && e.cooldown <= 0.12 && prevEnemyCooldown > 0.12;
+    if ((enemyJustFired || enemyAboutToFire) && o.time - lastFlipTime > 0.4) {
+      orbit = -orbit;
+      lastFlipTime = o.time;
+    } else if (o.time - lastFlipTime > 2.2 + (id === 0 ? 0.35 : 0.0)) {
+      orbit = -orbit;
+      lastFlipTime = o.time;
+    }
+    prevEnemyCooldown = e.cooldown;
+
+    // 1. Forecast all bullets up to 1.5s
+    const { dangers, ownThreat } = forecastAllBullets(o, 1.5, cache.expandedBullet);
+
+    // Strong imminent-shot threat when enemy is ready and aimed near us (prevents point-blank deaths!)
+    const enemyReady = e.cooldown <= 0.20;
+    if (visible && enemyReady && dist < 520) {
+      const angleToUs = Math.atan2(s.y - e.y, s.x - e.x);
+      const aimOff = Math.abs(wrap(angleToUs - e.angle));
+      if (aimOff < 0.42) {
+        const emx = e.x + Math.cos(e.angle) * (r.tankRadius + 8);
+        const emy = e.y + Math.sin(e.angle) * (r.tankRadius + 8);
+        const delay = Math.max(0, e.cooldown);
+        // Much stronger weight at close range where post-fire dodging is physically impossible!
+        const softWeight = dist < 165 ? 2600 : dist < 240 ? 600 : 220;
+        dangers.push({
+          x: emx,
+          y: emy,
+          vx: Math.cos(e.angle) * r.bulletSpeed,
+          vy: Math.sin(e.angle) * r.bulletSpeed,
+          start: delay,
+          end: delay + Math.min(0.95, (dist + 70) / r.bulletSpeed),
+          bounces: 0,
+          owner: e.id,
+          soft: softWeight,
+        });
+      }
+    }
+
+    // Filter relevant bullet segments near our reachable radius
+    const maxReach = r.tankSpeed * 1.25 + 85;
+    const nearbyDangers = [];
+    for (let i = 0; i < dangers.length; i++) {
+      const seg = dangers[i];
+      const segDt = seg.end - seg.start;
+      const ex = seg.x + seg.vx * segDt;
+      const ey = seg.y + seg.vy * segDt;
+      const minX = (seg.x < ex ? seg.x : ex) - maxReach;
+      const maxX = (seg.x > ex ? seg.x : ex) + maxReach;
+      const minY = (seg.y < ey ? seg.y : ey) - maxReach;
+      const maxY = (seg.y > ey ? seg.y : ey) + maxReach;
+      if (s.x >= minX && s.x <= maxX && s.y >= minY && s.y <= maxY) {
+        nearbyDangers.push(seg);
+      }
+    }
+
+    // 2. Tactical movement desire (HP-aware, Tempo-aware, Corner-safe, Wall-herding)
+    const hpDiff = s.hp - e.hp;
+    const urgent = hpDiff < 0 && o.timeRemaining < 22;
+    const tempoAdvantage = e.cooldown > 0.25 && s.cooldown <= 0.20;
+    const tempoDisadvantage = e.cooldown <= 0.20 && s.cooldown > 0.16;
+    const enemyClr = localClearance(e.x, e.y, o.walls, r.tankRadius);
+
+    let desiredRange = 175;
+    if (hpDiff > 0) {
+      desiredRange = tempoAdvantage ? 235 : 295;
+    } else if (hpDiff < 0) {
+      desiredRange = urgent ? 128 : tempoAdvantage ? 138 : 165;
+    } else {
+      // Equal HP: Hit-and-fade tempo exploitation!
+      if (tempoAdvantage) desiredRange = enemyClr < 55 ? 128 : 142;
+      else if (tempoDisadvantage) desiredRange = 210;
+      else desiredRange = enemyClr < 50 ? 152 : 178;
+    }
+
+    let goalX = 0;
+    let goalY = 0;
+    if (visible) {
+      const ux = dx / dist;
+      const uy = dy / dist;
+      const radial = clamp((dist - desiredRange) / 80, -1, 1);
+      // When surging on tempo advantage, lean more radially; when defending, strafe harder
+      const strafeW = tempoAdvantage && dist > desiredRange ? 0.65 : 0.92;
+      goalX = ux * radial - uy * orbit * strafeW;
+      goalY = uy * radial + ux * orbit * strafeW;
+    } else {
+      // Corner face-check protection!
+      // Don't blindly sprint around a tight corner straight into an enemy sitting at d < 170 with cd = 0!
+      const closeBehindCorner = dist < 195 && enemyReady && (tempoDisadvantage || hpDiff >= 0) && !urgent;
+      if (closeBehindCorner && dist < 168) {
+        // Hold wide / back off slightly around corner so we don't face-check into point-blank trade
+        const ux = dx / dist;
+        const uy = dy / dist;
+        goalX = -ux * 0.65 - uy * orbit * 0.75;
+        goalY = -uy * 0.65 + ux * orbit * 0.75;
+      } else {
+        const wp = findNextWaypoint(s.x, s.y, e.x, e.y, o.walls, r, cache);
+        goalX = wp.x - s.x;
+        goalY = wp.y - s.y;
+      }
+    }
+    const gLen = hypot2(goalX, goalY) || 1;
+    goalX /= gLen;
+    goalY /= gLen;
+
+    // Wall-herding bias: slightly prefer holding the center-side of the enemy
+    const toCenterX = WIDTH * 0.5 - e.x;
+    const toCenterY = HEIGHT * 0.5 - e.y;
+    const tcLen = hypot2(toCenterX, toCenterY) || 1;
+    const herdX = toCenterX / tcLen;
+    const herdY = toCenterY / tcLen;
+
+    // 3. Evaluate 17 candidate moves with 2-stage survival lookahead
+    const hasDanger = nearbyDangers.length > 0;
+    const tickDt = 6 * DT; // 0.1s
+    let bestMove = { score: -Infinity, mx: 0, my: 0, nextX: s.x, nextY: s.y, vx: 0, vy: 0 };
+
+    // Dynamic minimum safe separation from enemy (prevents point-blank coin-flip deaths!)
+    let minSep = 122;
+    if (hpDiff > 0) minSep = 175;
+    else if (enemyReady && tempoDisadvantage && !urgent) minSep = 168;
+    else if (enemyReady && !urgent) minSep = 152;
+    else if (tempoAdvantage) minSep = 108;
+    if (urgent) minSep = Math.min(minSep, 95);
+
+    for (let i = 0; i < MOVE_CANDIDATES.length; i++) {
+      const c = MOVE_CANDIDATES[i];
+      // Exact phase 1 (2 substeps of 0.05s)
+      const mid1 = simTankStep(s.x, s.y, c.mx, c.my, tickDt * 0.5, o.walls, r.tankRadius, r.tankSpeed);
+      const p1 = simTankStep(mid1.x, mid1.y, c.mx, c.my, tickDt * 0.5, o.walls, r.tankRadius, r.tankSpeed);
+      const vx1 = (p1.x - s.x) / tickDt;
+      const vy1 = (p1.y - s.y) / tickDt;
+
+      let pen1 = 0;
+      for (let j = 0; j < nearbyDangers.length; j++) {
+        const seg = nearbyDangers[j];
+        if (seg.start > tickDt) continue;
+        const res = segMinDistSq(seg, s.x, s.y, vx1, vy1, 0, tickDt);
+        if (res) {
+          pen1 += penaltyForDistSq(res.d2, res.t, seg.soft);
+        }
+      }
+
+      // Phase 2 lookahead (0.1s -> 1.15s) across 9 escape continuations
+      let bestContPen = 0;
+      let safeCount = CONT_DIRS.length;
+      if (hasDanger) {
+        bestContPen = Infinity;
+        safeCount = 0;
+        for (let k = 0; k < CONT_DIRS.length; k++) {
+          const cd = CONT_DIRS[k];
+          const res2 = evalPathDanger(
+            p1.x,
+            p1.y,
+            cd.mx,
+            cd.my,
+            tickDt,
+            1.15,
+            nearbyDangers,
+            o.walls,
+            r.tankRadius,
+            r.tankSpeed
+          );
+          if (!res2.hit && res2.pen < 260) safeCount++;
+          if (res2.pen < bestContPen) bestContPen = res2.pen;
+        }
+      }
+
+      let score = -pen1 - bestContPen;
+      if (hasDanger) score += safeCount * 18;
+
+      const actualSpeed = hypot2(vx1, vy1);
+      if (actualSpeed > 1) {
+        score += ((vx1 * goalX + vy1 * goalY) / r.tankSpeed) * 68;
+        // Mild wall-herding positioning bonus when visible
+        if (visible) {
+          score += ((vx1 * herdX + vy1 * herdY) / r.tankSpeed) * 9;
+        }
+      } else if (c.mx !== 0 || c.my !== 0) {
+        score -= 22;
+      }
+
+      const clr = localClearance(p1.x, p1.y, o.walls, r.tankRadius);
+      if (clr < 30) score -= (30 - clr) * 1.8;
+
+      const centerD = hypot2(p1.x - WIDTH * 0.5, p1.y - HEIGHT * 0.5);
+      score -= centerD * 0.025;
+
+      const nextEnemyDist = hypot2(p1.x - e.x, p1.y - e.y);
+      if (nextEnemyDist < minSep) {
+        score -= (minSep - nextEnemyDist) * 6.5;
+      }
+
+      if (!hasDanger) {
+        score += (c.mx * lastMoveX + c.my * lastMoveY) * 6;
+      }
+
+      if (score > bestMove.score) {
+        bestMove = { score, mx: c.mx, my: c.my, nextX: p1.x, nextY: p1.y, vx: vx1, vy: vy1 };
+      }
+    }
+
+    lastMoveX = bestMove.mx;
+    lastMoveY = bestMove.my;
+
+    // 4. Offensive Targeting: Direct + Forced-Dodge Trap + Active 1-Bounce & 2-Bounce Bank Shots
+    let ownBulletCount = 0;
+    for (let i = 0; i < o.bullets.length; i++) {
+      if (o.bullets[i].owner === s.id) ownBulletCount++;
+    }
+    const canFireWindow = s.cooldown <= 6 * DT + 1e-8 && ownBulletCount < r.maxBullets;
+    const fireFrames = canFireWindow ? Math.max(1, Math.ceil((s.cooldown - 1e-8) / DT)) : 1;
+    let firePos = { x: s.x, y: s.y };
+    for (let f = 0; f < fireFrames; f++) {
+      firePos = simTankStep(firePos.x, firePos.y, bestMove.mx, bestMove.my, DT, o.walls, r.tankRadius, r.tankSpeed);
+    }
+    const maxTurnBeforeFire = fireFrames * r.turretSpeed * DT;
+
+    const baseLead = clamp(0.45 + 0.5 * enemyStability, 0.42, 0.94);
+    const predTableMain = buildEnemyPredTable(e, o.walls, r.tankRadius, baseLead);
+    const predTableMid = buildEnemyPredTable(e, o.walls, r.tankRadius, baseLead * 0.55);
+    const predTableBank = buildEnemyPredTable(e, o.walls, r.tankRadius, clamp(baseLead * 0.72, 0.3, 0.75));
+
+    // Predict enemy's forced dodge position if one of our bullets is already threatening them!
+    const forcedDodge = predictEnemyForcedDodge(e, ownThreat, o.walls, r);
+
+    let bestShot = null;
+    const considerShot = (shot, bonus) => {
+      if (!shot) return;
+      const turnErr = Math.abs(wrap(shot.angle - s.angle));
+      const score = bonus - shot.t * 44 - shot.err * 3.0 - turnErr * 9;
+      if (!bestShot || score > bestShot.score) {
+        bestShot = { ...shot, score };
+      }
+    };
+
+    // 4a. Direct shots (main lead & half lead & static)
+    const directTables = [
+      { tbl: predTableMain, bonus: dist < 175 ? 128 : 112 },
+      { tbl: predTableMid, bonus: dist < 175 ? 120 : 105 },
+    ];
+    for (let i = 0; i < directTables.length; i++) {
+      const { tbl, bonus } = directTables[i];
+      let tEst = Math.max(0.04, (dist - 25) / r.bulletSpeed);
+      let pred = samplePredTable(tbl, tEst);
+      tEst = Math.max(0.04, (hypot2(pred.x - firePos.x, pred.y - firePos.y) - 25) / r.bulletSpeed);
+      pred = samplePredTable(tbl, tEst);
+      const aimAngle = Math.atan2(pred.y - firePos.y, pred.x - firePos.x);
+      const shot = evaluateShotTable(
+        firePos.x,
+        firePos.y,
+        bestMove.vx,
+        bestMove.vy,
+        aimAngle,
+        tbl,
+        o.walls,
+        r,
+        cache.expandedBullet,
+        0,
+        1.65
+      );
+      considerShot(shot, bonus);
+    }
+
+    // 4b. Forced-Dodge Trap Shot (aim straight where enemy MUST dodge to survive our active bullet!)
+    if (forcedDodge) {
+      const tx = forcedDodge.x;
+      const ty = forcedDodge.y;
+      const tFlight = Math.max(0.04, (hypot2(tx - firePos.x, ty - firePos.y) - 25) / r.bulletSpeed);
+      if (tFlight < 1.35 && lineClear(firePos.x, firePos.y, tx, ty, o.walls, 4)) {
+        const aimAngle = Math.atan2(ty - firePos.y, tx - firePos.x);
+        const muz = muzzleValid(firePos.x, firePos.y, aimAngle, o.walls, r.tankRadius);
+        if (muz) {
+          const segs = traceRaySegments(
+            muz.x,
+            muz.y,
+            Math.cos(aimAngle) * r.bulletSpeed,
+            Math.sin(aimAngle) * r.bulletSpeed,
+            0,
+            2.2,
+            r.maxBounces,
+            r,
+            cache.expandedBullet
+          );
+          if (checkShotSelfSafe(segs, firePos.x, firePos.y, bestMove.vx, bestMove.vy)) {
+            // Higher bonus than a plain long-range direct shot so we genuinely fork the opponent!
+            considerShot({ angle: aimAngle, t: tFlight, bounces: 0, err: 4 }, dist > 165 ? 126 : 122);
+          }
+        }
+      }
+    }
+
+    // 4c. Active 1-Bounce Bank Shots (both behind cover AND crossfire while visible!)
+    const maxBankTime = visible ? 1.35 : 2.0;
+    const bankTargetBase = forcedDodge && dist > 160 ? { x: forcedDodge.x, y: forcedDodge.y } : null;
+    for (let i = 0; i < cache.surfaces.length; i++) {
+      const sf = cache.surfaces[i];
+      if (sf.type === 'v') {
+        if ((firePos.x - sf.pos) * sf.nx <= 6 || (e.x - sf.pos) * sf.nx <= 6) continue;
+      } else {
+        if ((firePos.y - sf.pos) * sf.ny <= 6 || (e.y - sf.pos) * sf.ny <= 6) continue;
+      }
+
+      let target = bankTargetBase || { x: e.x, y: e.y };
+      let rx = 0;
+      let ry = 0;
+      let bx = 0;
+      let by = 0;
+      let ok = false;
+      for (let it = 0; it < 2; it++) {
+        if (sf.type === 'v') {
+          rx = 2 * sf.pos - target.x;
+          ry = target.y;
+          const denom = rx - firePos.x;
+          if (Math.abs(denom) < 1e-3) {
+            ok = false;
+            break;
+          }
+          const frac = (sf.pos - firePos.x) / denom;
+          by = firePos.y + (ry - firePos.y) * frac;
+          bx = sf.pos + sf.nx * 0.5;
+          ok = frac > 0.02 && frac < 0.98 && by >= sf.min && by <= sf.max;
+        } else {
+          rx = target.x;
+          ry = 2 * sf.pos - target.y;
+          const denom = ry - firePos.y;
+          if (Math.abs(denom) < 1e-3) {
+            ok = false;
+            break;
+          }
+          const frac = (sf.pos - firePos.y) / denom;
+          bx = firePos.x + (rx - firePos.x) * frac;
+          by = sf.pos + sf.ny * 0.5;
+          ok = frac > 0.02 && frac < 0.98 && bx >= sf.min && bx <= sf.max;
+        }
+        if (!ok) break;
+        const travelT = Math.max(0.05, (hypot2(rx - firePos.x, ry - firePos.y) - 25) / r.bulletSpeed);
+        if (travelT > maxBankTime) {
+          ok = false;
+          break;
+        }
+        if (!bankTargetBase) {
+          target = samplePredTable(predTableBank, travelT);
+        }
+      }
+      if (!ok) continue;
+      // Fast pre-check before expensive ray tracing
+      if (!lineClear(firePos.x, firePos.y, bx, by, o.walls, 2.5)) continue;
+      if (!lineClear(bx, by, target.x, target.y, o.walls, 2.5)) continue;
+
+      const aimAngle = Math.atan2(ry - firePos.y, rx - firePos.x);
+      const shot = evaluateShotTable(
+        firePos.x,
+        firePos.y,
+        bestMove.vx,
+        bestMove.vy,
+        aimAngle,
+        predTableBank,
+        o.walls,
+        r,
+        cache.expandedBullet,
+        1,
+        maxBankTime
+      );
+      if (shot) {
+        // Cross-angle bonus: bank shots arriving from a perpendicular angle create real crossfire!
+        const crossAngle = Math.abs(wrap((shot.impactAngle ?? aimAngle) - directAngle));
+        let bankBonus = visible ? 102 : 118;
+        if (visible && dist > 185 && crossAngle > 0.55) {
+          // If we already have a bullet out or direct shot is long-range, actively mix in bank shots!
+          bankBonus = forcedDodge ? 132 : ownBulletCount > 0 ? 124 : 114;
+        }
+        considerShot(shot, bankBonus);
+      }
+    }
+
+    // 4d. 2-Bounce Fan Discovery when behind cover and no fast 1-bounce shot exists!
+    if (!visible && (!bestShot || bestShot.t > 1.35)) {
+      let bestFanAngle = null;
+      let bestFanErr = 34;
+      for (let i = 0; i < FAN_24.length; i++) {
+        const a = FAN_24[i];
+        const muz = muzzleValid(firePos.x, firePos.y, a, o.walls, r.tankRadius);
+        if (!muz) continue;
+        const segs = traceRaySegments(
+          muz.x,
+          muz.y,
+          Math.cos(a) * r.bulletSpeed,
+          Math.sin(a) * r.bulletSpeed,
+          0,
+          1.95,
+          2,
+          r,
+          cache.expandedBullet
+        );
+        for (let j = 0; j < segs.length; j++) {
+          const seg = segs[j];
+          if (seg.bounces === 0) continue;
+          const ePt = samplePredTable(predTableBank, 0.5 * (seg.start + seg.end));
+          const res = segMinDistSq(seg, ePt.x, ePt.y, 0, 0, seg.start, seg.end);
+          if (res) {
+            const d = Math.sqrt(res.d2);
+            if (d < bestFanErr) {
+              bestFanErr = d;
+              bestFanAngle = a;
+            }
+          }
+        }
+      }
+      if (bestFanAngle !== null) {
+        // Local refinement (+/- 0.14 rad in 7 steps)
+        for (let k = -3; k <= 3; k++) {
+          const a = wrap(bestFanAngle + k * 0.04);
+          const shot = evaluateShotTable(
+            firePos.x,
+            firePos.y,
+            bestMove.vx,
+            bestMove.vy,
+            a,
+            predTableBank,
+            o.walls,
+            r,
+            cache.expandedBullet,
+            2,
+            1.95
+          );
+          considerShot(shot, 106);
+        }
+      }
+    }
+
+    // 5. Final aimAngle & Fire Decision
+    let aimAngle;
+    let shouldFire = false;
+
+    if (bestShot) {
+      aimAngle = bestShot.angle;
+      if (canFireWindow) {
+        const diff = Math.abs(wrap(aimAngle - s.angle));
+        if (diff <= maxTurnBeforeFire + 0.025) {
+          const actualFireAngle = wrap(s.angle + clamp(wrap(aimAngle - s.angle), -maxTurnBeforeFire, maxTurnBeforeFire));
+          if (Math.abs(wrap(actualFireAngle - aimAngle)) <= 0.03) {
+            shouldFire = true;
+          }
+        }
+      }
+    } else {
+      const tPre = Math.min(1.1, dist / r.bulletSpeed);
+      const pre = samplePredTable(predTableMid, tPre);
+      aimAngle = Math.atan2(pre.y - s.y, pre.x - s.x);
+    }
+
+    return {
+      moveX: Number.isFinite(bestMove.mx) ? bestMove.mx : 0,
+      moveY: Number.isFinite(bestMove.my) ? bestMove.my : 0,
+      aimAngle: Number.isFinite(aimAngle) ? wrap(aimAngle) : s.angle,
+      fire: shouldFire === true,
+    };
+  };
+}

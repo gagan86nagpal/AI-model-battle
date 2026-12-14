@@ -1,0 +1,336 @@
+import {lineClear, validPosition, rayRect, circleRect, wrap, clamp} from '../../src/engine.js';
+
+export const metadata = {name: 'Opus 5.5', author: 'Claude Opus 5.5 coding agent (agent-declared)', model: 'claude-opus-5.5', version: '1.0.0'};
+
+export const CONFIG = Object.freeze({
+  horizonFrames: 48,
+  sampleStep: 2,
+  hitRadius: 20,
+  safety: 3,
+  nearMiss: 18,
+  hitCost: 1000,
+  nearMissCost: 80,
+  flexCost: 40,
+  navWeight: 45,
+  range: 240,
+  minDistance: 110,
+  closePenalty: 200,
+  lead: 1,
+  fireThreshold: 0.34,
+  selfRiskRadius: 60,
+  selfRiskWindow: 1.5,
+  maxShotTime: 1.6,
+  reactFrames: 6
+});
+
+const FRAME = 1 / 60;
+const TICK = 6;
+const BORDER = 8;
+const MUZZLE = 8;
+
+const ring = count => Array.from({length: count}, (_, i) => [Math.cos(i * 2 * Math.PI / count), Math.sin(i * 2 * Math.PI / count)]);
+const FIRST_MOVES = [...ring(16), [0, 0]];
+const SECOND_MOVES = [...ring(8), [0, 0]];
+const ESCAPES = [...ring(8), [0, 0]];
+
+function buildWorld(o) {
+  const rules = o.rules, walls = o.walls.map(w => ({...w}));
+  const br = rules.bulletRadius, tr = rules.tankRadius, lo = tr + BORDER;
+  const bulletWalls = walls.map(w => ({x: w.x - br, y: w.y - br, w: w.w + 2 * br, h: w.h + 2 * br}));
+  const pad = tr + 10, nodes = [];
+  for (const w of walls) for (const x of [w.x - pad, w.x + w.w + pad]) for (const y of [w.y - pad, w.y + w.h + pad]) if (validPosition(x, y, walls)) nodes.push({x, y});
+  const visible = nodes.map(a => nodes.map(b => a !== b && lineClear(a.x, a.y, b.x, b.y, walls, tr + 2)));
+  return {
+    rules, walls, bulletWalls, nodes, visible, width: o.width, height: o.height,
+    lo, hiX: o.width - lo, hiY: o.height - lo,
+    bulletLo: BORDER + br, bulletHiX: o.width - BORDER - br, bulletHiY: o.height - BORDER - br,
+    step: rules.tankSpeed * FRAME
+  };
+}
+
+function blocked(world, x, y) {
+  for (const w of world.walls) if (circleRect(x, y, world.rules.tankRadius, w)) return true;
+  return false;
+}
+
+// Mirrors the engine's per-frame tank movement (axis-separated, revert on wall overlap).
+function advance(world, pos, mx, my) {
+  const ox = pos.x;
+  pos.x = clamp(pos.x + mx * world.step, world.lo, world.hiX);
+  if (blocked(world, pos.x, pos.y)) pos.x = ox;
+  const oy = pos.y;
+  pos.y = clamp(pos.y + my * world.step, world.lo, world.hiY);
+  if (blocked(world, pos.x, pos.y)) pos.y = oy;
+}
+
+// Piecewise-linear bullet path with the engine's reflection rules.
+function traceBullet(world, x, y, vx, vy, age, bounces, horizon, startTime = 0) {
+  const rules = world.rules, segments = [];
+  const end = startTime + Math.min(horizon, rules.bulletLifetime - age);
+  let t = startTime;
+  for (let k = 0; k < 12 && t < end - 1e-9; k++) {
+    const length = end - t, dx = vx * length, dy = vy * length;
+    let hit = null;
+    const consider = (ht, nx, ny) => { if (ht >= -1e-9 && ht <= 1 && (!hit || ht < hit.t)) hit = {t: ht, nx, ny}; };
+    if (dx < 0) consider((world.bulletLo - x) / dx, 1, 0);
+    if (dx > 0) consider((world.bulletHiX - x) / dx, -1, 0);
+    if (dy < 0) consider((world.bulletLo - y) / dy, 0, 1);
+    if (dy > 0) consider((world.bulletHiY - y) / dy, 0, -1);
+    for (const w of world.bulletWalls) {
+      const h = rayRect(x, y, dx, dy, w);
+      if (h) consider(h.t, h.nx, h.ny);
+    }
+    const finish = hit ? t + length * Math.max(0, hit.t) : end;
+    segments.push({x, y, vx, vy, t0: t, t1: finish, bounces});
+    if (!hit) break;
+    x += dx * Math.max(0, hit.t);
+    y += dy * Math.max(0, hit.t);
+    const dot = vx * hit.nx + vy * hit.ny;
+    vx -= 2 * dot * hit.nx;
+    vy -= 2 * dot * hit.ny;
+    x += hit.nx * 0.02;
+    y += hit.ny * 0.02;
+    bounces++;
+    t = finish;
+    if (bounces > rules.maxBounces) break;
+  }
+  return segments;
+}
+
+function sampleSegments(segments, times, skipOwnerUnbounced) {
+  const xs = new Float64Array(times.length), ys = new Float64Array(times.length), live = new Uint8Array(times.length);
+  let si = 0;
+  for (let j = 0; j < times.length; j++) {
+    const t = times[j];
+    while (si < segments.length && segments[si].t1 < t) si++;
+    if (si >= segments.length) break;
+    const s = segments[si];
+    if (t < s.t0 || (skipOwnerUnbounced && s.bounces === 0)) continue;
+    xs[j] = s.x + s.vx * (t - s.t0);
+    ys[j] = s.y + s.vy * (t - s.t0);
+    live[j] = 1;
+  }
+  return {xs, ys, live};
+}
+
+function route(world, from, to) {
+  const {nodes, visible, walls, rules} = world, pad = rules.tankRadius + 2;
+  if (lineClear(from.x, from.y, to.x, to.y, walls, pad)) return to;
+  const n = nodes.length, dist = new Float64Array(n + 1).fill(Infinity), prev = new Int32Array(n + 1).fill(-1), done = new Uint8Array(n + 1);
+  const fromVisible = nodes.map(p => lineClear(from.x, from.y, p.x, p.y, walls, pad));
+  const toVisible = nodes.map(p => lineClear(p.x, p.y, to.x, to.y, walls, pad));
+  for (let i = 0; i < n; i++) if (fromVisible[i]) dist[i] = Math.hypot(nodes[i].x - from.x, nodes[i].y - from.y);
+  for (;;) {
+    let u = -1;
+    for (let i = 0; i <= n; i++) if (!done[i] && dist[i] < Infinity && (u < 0 || dist[i] < dist[u])) u = i;
+    if (u < 0 || u === n) break;
+    done[u] = 1;
+    const a = nodes[u];
+    for (let v = 0; v < n; v++) {
+      if (done[v] || !visible[u][v]) continue;
+      const d = dist[u] + Math.hypot(a.x - nodes[v].x, a.y - nodes[v].y);
+      if (d < dist[v]) { dist[v] = d; prev[v] = u; }
+    }
+    if (toVisible[u]) {
+      const d = dist[u] + Math.hypot(a.x - to.x, a.y - to.y);
+      if (d < dist[n]) { dist[n] = d; prev[n] = u; }
+    }
+  }
+  if (prev[n] < 0) return to;
+  let u = prev[n];
+  while (prev[u] >= 0) u = prev[u];
+  return nodes[u];
+}
+
+function interceptAngle(from, target, speed, lead) {
+  const dx = target.x - from.x, dy = target.y - from.y, vx = target.vx * lead, vy = target.vy * lead;
+  const a = vx * vx + vy * vy - speed * speed, b = 2 * (dx * vx + dy * vy), c = dx * dx + dy * dy;
+  let t = Math.sqrt(c) / speed;
+  const disc = b * b - 4 * a * c;
+  if (disc >= 0 && Math.abs(a) > 1e-6) {
+    const r1 = (-b - Math.sqrt(disc)) / (2 * a), r2 = (-b + Math.sqrt(disc)) / (2 * a);
+    const roots = [r1, r2].filter(r => r > 0);
+    if (roots.length) t = Math.min(...roots);
+  }
+  t = Math.min(t, 2);
+  return Math.atan2(dy + vy * t, dx + vx * t);
+}
+
+function turretAfter(angle, aim, frames, turretSpeed) {
+  const limit = turretSpeed * FRAME * frames, diff = wrap(aim - angle);
+  return wrap(angle + clamp(diff, -limit, limit));
+}
+
+export function createController({id = 0, config} = {}) {
+  const cfg = {...CONFIG, ...config};
+  const samples = cfg.horizonFrames / cfg.sampleStep;
+  const sampleTimes = Array.from({length: samples}, (_, j) => (j + 1) * cfg.sampleStep * FRAME);
+  const firstSamples = Math.floor(TICK / cfg.sampleStep);
+  const shotFrames = Math.ceil(cfg.maxShotTime / FRAME);
+  const shotTimes = Array.from({length: shotFrames}, (_, k) => (k + 1) * FRAME);
+  let world = null, orbit = id ? -1 : 1, orbitTimer = 0, waypoint = null, nextRoute = 0;
+
+  function threatsFor(o) {
+    const me = o.self, horizon = cfg.horizonFrames * FRAME, reach = o.rules.tankSpeed;
+    const threats = [];
+    for (const b of o.bullets) {
+      const own = b.owner === me.id;
+      const path = traceBullet(world, b.x, b.y, b.vx, b.vy, b.age, b.bounces, horizon);
+      const s = sampleSegments(path, sampleTimes, own);
+      let relevant = false;
+      for (let j = 0; j < samples && !relevant; j++) {
+        if (s.live[j] && Math.hypot(s.xs[j] - me.x, s.ys[j] - me.y) < reach * sampleTimes[j] + cfg.hitRadius + cfg.safety + cfg.nearMiss) relevant = true;
+      }
+      if (relevant) threats.push(s);
+    }
+    return threats;
+  }
+
+  function trajectoryCost(px, py, threats) {
+    let cost = 0, hits = 0;
+    for (const th of threats) {
+      let minClear = Infinity;
+      for (let j = 0; j < samples; j++) {
+        if (!th.live[j]) continue;
+        const clear = Math.hypot(px[j] - th.xs[j], py[j] - th.ys[j]) - cfg.hitRadius;
+        if (clear < cfg.safety) {
+          cost += cfg.hitCost * (1 + (samples - j) / samples);
+          hits++;
+          minClear = Infinity;
+          break;
+        }
+        if (clear < minClear) minClear = clear;
+      }
+      if (minClear < cfg.nearMiss) cost += cfg.nearMissCost * ((cfg.nearMiss - minClear) / cfg.nearMiss) ** 2;
+    }
+    return {cost, hits};
+  }
+
+  function chooseMove(o, desired) {
+    const me = o.self, threats = threatsFor(o), px = new Float64Array(samples), py = new Float64Array(samples);
+    const enemyNext = {x: o.opponent.x + o.opponent.vx * TICK * FRAME, y: o.opponent.y + o.opponent.vy * TICK * FRAME};
+    let best = null;
+    for (const [ax, ay] of FIRST_MOVES) {
+      const pos = {x: me.x, y: me.y}, path = [];
+      for (let f = 1; f <= TICK; f++) {
+        advance(world, pos, ax, ay);
+        path.push({x: pos.x, y: pos.y});
+        if (f % cfg.sampleStep === 0) { px[f / cfg.sampleStep - 1] = pos.x; py[f / cfg.sampleStep - 1] = pos.y; }
+      }
+      let danger = Infinity, hitPlans = 0;
+      if (threats.length) {
+        for (const [bx, by] of SECOND_MOVES) {
+          const p = {x: pos.x, y: pos.y};
+          for (let f = TICK + 1; f <= cfg.horizonFrames; f++) {
+            advance(world, p, bx, by);
+            if (f % cfg.sampleStep === 0) { px[f / cfg.sampleStep - 1] = p.x; py[f / cfg.sampleStep - 1] = p.y; }
+          }
+          const result = trajectoryCost(px, py, threats);
+          if (result.hits) hitPlans++;
+          if (result.cost < danger) danger = result.cost;
+        }
+      } else danger = 0;
+      const disp = Math.hypot(pos.x - me.x, pos.y - me.y) / (world.step * TICK);
+      const along = disp > 1e-6 ? ((pos.x - me.x) * desired.x + (pos.y - me.y) * desired.y) / (world.step * TICK) : 0;
+      let score = cfg.navWeight * along - danger - cfg.flexCost * hitPlans / SECOND_MOVES.length;
+      if (Math.hypot(pos.x - enemyNext.x, pos.y - enemyNext.y) < cfg.minDistance) score -= cfg.closePenalty;
+      if (!best || score > best.score) best = {score, x: ax, y: ay, path, danger, hitPlans, threats: threats.length};
+    }
+    return best;
+  }
+
+  function escapePaths(o) {
+    const e = o.opponent, paths = [];
+    const speed = Math.hypot(e.vx, e.vy), cur = speed > 1 ? [e.vx / speed, e.vy / speed] : [0, 0];
+    const options = [cur, ...ESCAPES];
+    for (let k = 0; k < options.length; k++) {
+      const pos = {x: e.x, y: e.y}, xs = new Float64Array(shotFrames), ys = new Float64Array(shotFrames);
+      for (let f = 0; f < shotFrames; f++) {
+        const [mx, my] = f < cfg.reactFrames ? cur : options[k];
+        advance(world, pos, mx, my);
+        xs[f] = pos.x;
+        ys[f] = pos.y;
+      }
+      paths.push({xs, ys, weight: k === 0 ? 2 : 1});
+    }
+    return paths;
+  }
+
+  function evaluateShot(o, myPath, fireFrame, aim, escapes) {
+    const me = o.self, r = o.rules;
+    const angle = turretAfter(me.angle, aim, fireFrame, r.turretSpeed);
+    const origin = myPath[fireFrame - 1];
+    const sx = origin.x + Math.cos(angle) * (r.tankRadius + MUZZLE), sy = origin.y + Math.sin(angle) * (r.tankRadius + MUZZLE);
+    if (sx <= 12 || sx >= o.width - 12 || sy <= 12 || sy >= o.height - 12) return null;
+    for (const w of world.walls) if (circleRect(sx, sy, 4, w)) return null;
+    const vx = Math.cos(angle) * r.bulletSpeed, vy = Math.sin(angle) * r.bulletSpeed;
+    const start = (fireFrame - 1) * FRAME;
+    const path = traceBullet(world, sx, sy, vx, vy, 0, 0, cfg.maxShotTime, start);
+    const s = sampleSegments(path, shotTimes, false);
+    let hitWeight = 0, totalWeight = 0;
+    for (const esc of escapes) {
+      totalWeight += esc.weight;
+      for (let f = fireFrame - 1; f < shotFrames; f++) {
+        if (!s.live[f]) continue;
+        if (Math.hypot(s.xs[f] - esc.xs[f], s.ys[f] - esc.ys[f]) < cfg.hitRadius - 1) { hitWeight += esc.weight; break; }
+      }
+    }
+    let risk = 0;
+    for (const seg of path) {
+      if (seg.bounces === 0 || seg.t0 > cfg.selfRiskWindow) continue;
+      const t1 = Math.min(seg.t1, cfg.selfRiskWindow);
+      const rx = me.x - seg.x, ry = me.y - seg.y, vv = seg.vx * seg.vx + seg.vy * seg.vy;
+      const tc = clamp((rx * seg.vx + ry * seg.vy) / vv, 0, t1 - seg.t0);
+      const d = Math.hypot(seg.x + seg.vx * tc - me.x, seg.y + seg.vy * tc - me.y);
+      if (d < cfg.selfRiskRadius) risk = Math.max(risk, 1 - d / cfg.selfRiskRadius);
+    }
+    return {aim, angle, p: hitWeight / totalWeight, risk};
+  }
+
+  return function act(o) {
+    if (!world) world = buildWorld(o);
+    const me = o.self, e = o.opponent, r = o.rules;
+    const dx = e.x - me.x, dy = e.y - me.y, d = Math.hypot(dx, dy) || 1;
+    const visible = lineClear(me.x, me.y, e.x, e.y, world.walls, 4);
+
+    let desired;
+    if (visible) {
+      if (o.time >= orbitTimer) { orbitTimer = o.time + 2.4; }
+      const tx = -dy / d * orbit, ty = dx / d * orbit;
+      if (!validPosition(me.x + tx * 60, me.y + ty * 60, world.walls)) orbit = -orbit;
+      const radial = clamp((d - cfg.range) / 90, -1, 1);
+      desired = {x: dx / d * radial - dy / d * orbit * 0.75, y: dy / d * radial + dx / d * orbit * 0.75};
+    } else {
+      if (!waypoint || o.time >= nextRoute || Math.hypot(me.x - waypoint.x, me.y - waypoint.y) < 25) {
+        waypoint = route(world, me, e);
+        nextRoute = o.time + 0.3;
+      }
+      desired = {x: waypoint.x - me.x, y: waypoint.y - me.y};
+    }
+    const len = Math.hypot(desired.x, desired.y) || 1;
+    desired.x /= len;
+    desired.y /= len;
+
+    const move = chooseMove(o, desired);
+    const baseAim = interceptAngle(me, e, r.bulletSpeed, cfg.lead);
+    let aim = baseAim, fire = false;
+    const ownBullets = o.bullets.filter(b => b.owner === me.id).length;
+    const fireFrame = Math.max(1, Math.ceil(me.cooldown / FRAME - 1e-6));
+    if (fireFrame <= TICK && ownBullets < r.maxBullets) {
+      const escapes = escapePaths(o);
+      let best = null;
+      for (const offset of [0, -0.04, 0.04, -0.09, 0.09]) {
+        const shot = evaluateShot(o, move.path, fireFrame, baseAim + offset, escapes);
+        if (!shot) continue;
+        const value = shot.p - shot.risk;
+        if (!best || value > best.value) best = {...shot, value};
+      }
+      if (best && best.p >= cfg.fireThreshold && best.risk < 0.25) {
+        aim = best.aim;
+        fire = true;
+      }
+    }
+    if (cfg.debug) cfg.debug({t: +o.time.toFixed(2), move: [+move.x.toFixed(2), +move.y.toFixed(2)], danger: Math.round(move.danger), hitPlans: move.hitPlans, threats: move.threats, fire, visible, d: Math.round(d)});
+    return {moveX: move.x, moveY: move.y, aimAngle: aim, fire};
+  };
+}

@@ -1,0 +1,31 @@
+{
+  "archive": "agent-arena-all-bots.zip",
+  "archiveSha256": "f804e5cdc6a4da3bfc9bfcae723813bc4bc69012f27ccec0c9b3fb3279de4abd",
+  "importedAt": "2026-12-14T03:30:35.414411+00:00",
+  "newBotIds": [
+    "hybrid-gemini",
+    "hybrid-v2"
+  ],
+  "copiedFiles": 57,
+  "runtimeControllers": [
+    {
+      "id": "hybrid-gemini",
+      "sha256": "971be102d1d4af8d1597c1d5efed02c101e8564bf80bc97550f230529e128b91"
+    },
+    {
+      "id": "hybrid-v2",
+      "sha256": "1289ca515a416a01859f2e75b25d8622c684bf4b8cef7a3f4b4613a335caa597"
+    }
+  ],
+  "existingBotsPreserved": true,
+  "sharedApplicationPreserved": true,
+  "uploadedInstructionsFollowed": false,
+  "uploadedTrainingScriptsExecuted": false,
+  "state": "Complete: both hybrid controllers validated, all nine browser-tested, nine-entrant tournament passed",
+  "readyModelCount": 9,
+  "readyReferenceCount": 3,
+  "allRuntimeControllerHashesPreserved": true,
+  "regressionTestsPassed": 50,
+  "engineIntegrityVerified": true,
+  "browserReport": "training/nine-bots-browser-qa.json"
+}

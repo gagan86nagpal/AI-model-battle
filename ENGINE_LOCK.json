@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "purpose": "Detect accidental shared-rule changes during bot-only training. This is an integrity check, not an adversarial security boundary.",
+  "files": {
+    "src/engine.js": "e7a2020c23b557b1d0146cd919f2002317cd97211582141128d54e235f310ce7",
+    "src/runner.js": "43e6928c29e08be2907a0d6fe02cda229cb9d8b793163ca506af7924c2e2b2ec",
+    "src/bot-contract.js": "8a73a7cc527f4a29a7210f6a94ee2e5380f57a94e6c5032ca4b19defa18133fc",
+    "src/tournament.js": "dcdd9ade822ebd20da907a4d04d0de0c98eb6dbea91e940a34fc0292556e2763",
+    "src/tournament-series.js": "64418683b28d6585831b106abb37ab8b05e6070b40c198bf07837b6278d8a9a4",
+    "src/tournament-execution.js": "650a602e797c1a7859262b7f126c188a14140f11cc116594429b7a9087713fdf"
+  }
+}

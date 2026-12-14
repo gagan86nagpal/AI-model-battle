@@ -1,0 +1,2720 @@
+{
+  "version": 1,
+  "format": "double-elimination",
+  "firstTo": 3,
+  "grandFinalReset": true,
+  "config": {
+    "participants": [
+      {
+        "id": "astra",
+        "name": "Astra / Pursuit",
+        "model": "gpt-6-astra",
+        "sourceHash": "ef04af86f5f9d4147f0917b23d7068e150b83adac4f118bd0af85f799fa1794d",
+        "reference": false
+      },
+      {
+        "id": "baseline",
+        "name": "Baseline",
+        "model": null,
+        "sourceHash": "a8a2c240ac06486ca85b2461b90693a7aa41d81928faa964e19bc71d39525cf2",
+        "reference": true
+      },
+      {
+        "id": "guard",
+        "name": "Guard",
+        "model": null,
+        "sourceHash": "e6f4c4f2e91a0b2f4feee9defe3788b1961e943cd53eb08a04ea99ec1bb667ca",
+        "reference": true
+      },
+      {
+        "id": "prototype",
+        "name": "Prototype / v2",
+        "model": null,
+        "sourceHash": "08d070059001d63e448326c50883d720f761fc13538b225f7a94e4a1b16edb1a",
+        "reference": true
+      }
+    ],
+    "seed": 777,
+    "shuffle": true,
+    "count": 2,
+    "maps": [
+      "foundry",
+      "crossfire",
+      "pillars"
+    ],
+    "duration": 60
+  },
+  "states": [
+    {
+      "version": 1,
+      "index": 0,
+      "seed": 240366077,
+      "shuffle": true,
+      "firstTo": 3,
+      "maps": [
+        "foundry",
+        "crossfire",
+        "pillars"
+      ],
+      "duration": 60,
+      "size": 4,
+      "participants": [
+        {
+          "id": "astra",
+          "name": "Astra / Pursuit",
+          "model": "gpt-6-astra",
+          "sourceHash": "ef04af86f5f9d4147f0917b23d7068e150b83adac4f118bd0af85f799fa1794d",
+          "reference": false
+        },
+        {
+          "id": "baseline",
+          "name": "Baseline",
+          "model": null,
+          "sourceHash": "a8a2c240ac06486ca85b2461b90693a7aa41d81928faa964e19bc71d39525cf2",
+          "reference": true
+        },
+        {
+          "id": "guard",
+          "name": "Guard",
+          "model": null,
+          "sourceHash": "e6f4c4f2e91a0b2f4feee9defe3788b1961e943cd53eb08a04ea99ec1bb667ca",
+          "reference": true
+        },
+        {
+          "id": "prototype",
+          "name": "Prototype / v2",
+          "model": null,
+          "sourceHash": "08d070059001d63e448326c50883d720f761fc13538b225f7a94e4a1b16edb1a",
+          "reference": true
+        }
+      ],
+      "seeding": [
+        "baseline",
+        "astra",
+        "prototype",
+        "guard"
+      ],
+      "matches": [
+        {
+          "id": "W1-1",
+          "bracket": "W",
+          "round": 1,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "entrant",
+              "id": "baseline",
+              "seedRank": 1
+            },
+            {
+              "kind": "entrant",
+              "id": "guard",
+              "seedRank": 4
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "baseline",
+            "guard"
+          ],
+          "winnerId": "guard",
+          "loserId": "baseline",
+          "result": {
+            "players": [
+              "baseline",
+              "guard"
+            ],
+            "winnerId": "guard",
+            "score": [
+              0,
+              3
+            ],
+            "firstTo": 3,
+            "seed": 3729728240,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 3499311587,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "baseline",
+                  "guard"
+                ],
+                "winnerId": "guard",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  0,
+                  1
+                ],
+                "frames": 1451,
+                "seconds": 24.183333333333334,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 10,
+                    "hits": 1,
+                    "selfHits": 1,
+                    "distance": 3434,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 10,
+                    "hits": 2,
+                    "selfHits": 0,
+                    "distance": 3423,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 3499311587,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "guard",
+                  "baseline"
+                ],
+                "winnerId": "guard",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  1
+                ],
+                "scoreAfter": [
+                  0,
+                  2
+                ],
+                "frames": 595,
+                "seconds": 9.916666666666666,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 8,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 1408,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 8,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 1397,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 3482533968,
+                "map": "pillars",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "baseline",
+                  "guard"
+                ],
+                "winnerId": "guard",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  2
+                ],
+                "scoreAfter": [
+                  0,
+                  3
+                ],
+                "frames": 202,
+                "seconds": 3.3666666666666667,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 4,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 473,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 4,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 478,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 0
+          },
+          "liveScore": [
+            0,
+            3
+          ],
+          "liveRound": 3
+        },
+        {
+          "id": "W1-2",
+          "bracket": "W",
+          "round": 1,
+          "position": 1,
+          "inputs": [
+            {
+              "kind": "entrant",
+              "id": "astra",
+              "seedRank": 2
+            },
+            {
+              "kind": "entrant",
+              "id": "prototype",
+              "seedRank": 3
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "astra",
+            "prototype"
+          ],
+          "winnerId": "astra",
+          "loserId": "prototype",
+          "result": {
+            "players": [
+              "astra",
+              "prototype"
+            ],
+            "winnerId": "astra",
+            "score": [
+              3,
+              1
+            ],
+            "firstTo": 3,
+            "seed": 3780061097,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 198621722,
+                "map": "pillars",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "prototype",
+                  "astra"
+                ],
+                "winnerId": "astra",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  1,
+                  0
+                ],
+                "frames": 2041,
+                "seconds": 34.016666666666666,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 36,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 4587,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 1,
+                    "shots": 37,
+                    "hits": 3,
+                    "selfHits": 1,
+                    "distance": 4731,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 198621722,
+                "map": "pillars",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "astra",
+                  "prototype"
+                ],
+                "winnerId": "astra",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  1,
+                  0
+                ],
+                "scoreAfter": [
+                  2,
+                  0
+                ],
+                "frames": 3408,
+                "seconds": 56.8,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 65,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 8021,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 65,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 7715,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 215399341,
+                "map": "foundry",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "prototype",
+                  "astra"
+                ],
+                "winnerId": "prototype",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  2,
+                  0
+                ],
+                "scoreAfter": [
+                  2,
+                  1
+                ],
+                "frames": 3080,
+                "seconds": 51.333333333333336,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 1,
+                    "shots": 56,
+                    "hits": 3,
+                    "selfHits": 1,
+                    "distance": 6969,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 59,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 7124,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 4,
+                "seed": 215399341,
+                "map": "foundry",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "astra",
+                  "prototype"
+                ],
+                "winnerId": "astra",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  2,
+                  1
+                ],
+                "scoreAfter": [
+                  3,
+                  1
+                ],
+                "frames": 1417,
+                "seconds": 23.616666666666667,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 25,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 3279,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 24,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 3228,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 0
+          },
+          "liveScore": [
+            3,
+            1
+          ],
+          "liveRound": 4
+        },
+        {
+          "id": "W2-1",
+          "bracket": "W",
+          "round": 2,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "winner",
+              "match": "W1-1"
+            },
+            {
+              "kind": "winner",
+              "match": "W1-2"
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "guard",
+            "astra"
+          ],
+          "winnerId": "astra",
+          "loserId": "guard",
+          "result": {
+            "players": [
+              "guard",
+              "astra"
+            ],
+            "winnerId": "astra",
+            "score": [
+              0,
+              3
+            ],
+            "firstTo": 3,
+            "seed": 2239189313,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 1680877874,
+                "map": "pillars",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "astra",
+                  "guard"
+                ],
+                "winnerId": "astra",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  0,
+                  1
+                ],
+                "frames": 1677,
+                "seconds": 27.95,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 33,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 3968,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 33,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 3969,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 1680877874,
+                "map": "pillars",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "guard",
+                  "astra"
+                ],
+                "winnerId": "astra",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  1
+                ],
+                "scoreAfter": [
+                  0,
+                  2
+                ],
+                "frames": 604,
+                "seconds": 10.066666666666666,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 13,
+                    "hits": 0,
+                    "selfHits": 1,
+                    "distance": 1429,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 13,
+                    "hits": 2,
+                    "selfHits": 0,
+                    "distance": 1429,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 1697655493,
+                "map": "foundry",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "astra",
+                  "guard"
+                ],
+                "winnerId": "astra",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  2
+                ],
+                "scoreAfter": [
+                  0,
+                  3
+                ],
+                "frames": 1023,
+                "seconds": 17.05,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 19,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 2384,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 18,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 2402,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 0
+          },
+          "liveScore": [
+            0,
+            3
+          ],
+          "liveRound": 3
+        },
+        {
+          "id": "L1-1",
+          "bracket": "L",
+          "round": 1,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "loser",
+              "match": "W1-1"
+            },
+            {
+              "kind": "loser",
+              "match": "W1-2"
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "baseline",
+            "prototype"
+          ],
+          "winnerId": "prototype",
+          "loserId": "baseline",
+          "result": {
+            "players": [
+              "baseline",
+              "prototype"
+            ],
+            "winnerId": "prototype",
+            "score": [
+              0,
+              3
+            ],
+            "firstTo": 3,
+            "seed": 3169965203,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 3281139036,
+                "map": "pillars",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "prototype",
+                  "baseline"
+                ],
+                "winnerId": "prototype",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  0,
+                  1
+                ],
+                "frames": 376,
+                "seconds": 6.266666666666667,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 5,
+                    "hits": 2,
+                    "selfHits": 0,
+                    "distance": 890,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 7,
+                    "hits": 0,
+                    "selfHits": 1,
+                    "distance": 882,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 3281139036,
+                "map": "pillars",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "baseline",
+                  "prototype"
+                ],
+                "winnerId": "prototype",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  1
+                ],
+                "scoreAfter": [
+                  0,
+                  2
+                ],
+                "frames": 196,
+                "seconds": 3.2666666666666666,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 4,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 464,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 4,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 464,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 3297916655,
+                "map": "foundry",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "prototype",
+                  "baseline"
+                ],
+                "winnerId": "prototype",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  2
+                ],
+                "scoreAfter": [
+                  0,
+                  3
+                ],
+                "frames": 513,
+                "seconds": 8.55,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 5,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 1058,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 6,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 1177,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 0
+          },
+          "liveScore": [
+            0,
+            3
+          ],
+          "liveRound": 3
+        },
+        {
+          "id": "L2-1",
+          "bracket": "L",
+          "round": 2,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "winner",
+              "match": "L1-1"
+            },
+            {
+              "kind": "loser",
+              "match": "W2-1"
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "prototype",
+            "guard"
+          ],
+          "winnerId": "prototype",
+          "loserId": "guard",
+          "result": {
+            "players": [
+              "prototype",
+              "guard"
+            ],
+            "winnerId": "prototype",
+            "score": [
+              3,
+              0
+            ],
+            "firstTo": 3,
+            "seed": 2332656718,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 3016220633,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "prototype",
+                  "guard"
+                ],
+                "winnerId": "prototype",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  1,
+                  0
+                ],
+                "frames": 991,
+                "seconds": 16.516666666666666,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 10,
+                    "hits": 2,
+                    "selfHits": 0,
+                    "distance": 2164,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 10,
+                    "hits": 0,
+                    "selfHits": 1,
+                    "distance": 2300,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 3016220633,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "guard",
+                  "prototype"
+                ],
+                "winnerId": "prototype",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  1,
+                  0
+                ],
+                "scoreAfter": [
+                  2,
+                  0
+                ],
+                "frames": 439,
+                "seconds": 7.316666666666666,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 7,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 1037,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 8,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 1008,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 2999443014,
+                "map": "crossfire",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "prototype",
+                  "guard"
+                ],
+                "winnerId": "prototype",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  2,
+                  0
+                ],
+                "scoreAfter": [
+                  3,
+                  0
+                ],
+                "frames": 966,
+                "seconds": 16.1,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 15,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 2130,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 16,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 2265,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 0
+          },
+          "liveScore": [
+            3,
+            0
+          ],
+          "liveRound": 3
+        },
+        {
+          "id": "GF1",
+          "bracket": "F",
+          "round": 1,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "winner",
+              "match": "W2-1"
+            },
+            {
+              "kind": "winner",
+              "match": "L2-1"
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "astra",
+            "prototype"
+          ],
+          "winnerId": "astra",
+          "loserId": "prototype",
+          "result": {
+            "players": [
+              "astra",
+              "prototype"
+            ],
+            "winnerId": "astra",
+            "score": [
+              3,
+              1
+            ],
+            "firstTo": 3,
+            "seed": 3352563130,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 1924134669,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "astra",
+                  "prototype"
+                ],
+                "winnerId": "astra",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  1,
+                  0
+                ],
+                "frames": 1572,
+                "seconds": 26.2,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 31,
+                    "hits": 2,
+                    "selfHits": 1,
+                    "distance": 3635,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 31,
+                    "hits": 0,
+                    "selfHits": 1,
+                    "distance": 3575,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 1924134669,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "prototype",
+                  "astra"
+                ],
+                "winnerId": "astra",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  1,
+                  0
+                ],
+                "scoreAfter": [
+                  2,
+                  0
+                ],
+                "frames": 2220,
+                "seconds": 37,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 40,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 4783,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 1,
+                    "shots": 41,
+                    "hits": 3,
+                    "selfHits": 1,
+                    "distance": 5181,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 1907357050,
+                "map": "crossfire",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "astra",
+                  "prototype"
+                ],
+                "winnerId": "prototype",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  2,
+                  0
+                ],
+                "scoreAfter": [
+                  2,
+                  1
+                ],
+                "frames": 2379,
+                "seconds": 39.65,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 45,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 5630,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 44,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 5403,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 4,
+                "seed": 1907357050,
+                "map": "crossfire",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "prototype",
+                  "astra"
+                ],
+                "winnerId": "astra",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  2,
+                  1
+                ],
+                "scoreAfter": [
+                  3,
+                  1
+                ],
+                "frames": 3457,
+                "seconds": 57.61666666666667,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 67,
+                    "hits": 1,
+                    "selfHits": 1,
+                    "distance": 7823,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 66,
+                    "hits": 2,
+                    "selfHits": 0,
+                    "distance": 8042,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 0
+          },
+          "liveScore": [
+            3,
+            1
+          ],
+          "liveRound": 4
+        },
+        {
+          "id": "GF2",
+          "bracket": "F",
+          "round": 2,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "winner",
+              "match": "W2-1"
+            },
+            {
+              "kind": "winner",
+              "match": "L2-1"
+            }
+          ],
+          "status": "skipped",
+          "players": null,
+          "winnerId": null,
+          "loserId": null,
+          "result": null
+        }
+      ],
+      "losses": {
+        "astra": 0,
+        "baseline": 2,
+        "guard": 2,
+        "prototype": 2
+      },
+      "eliminations": {
+        "baseline": {
+          "matchId": "L1-1",
+          "stage": 1
+        },
+        "guard": {
+          "matchId": "L2-1",
+          "stage": 2
+        },
+        "prototype": {
+          "matchId": "GF1",
+          "stage": 101
+        }
+      },
+      "status": "complete",
+      "championId": "astra",
+      "resetRequired": false,
+      "error": null
+    },
+    {
+      "version": 1,
+      "index": 1,
+      "seed": 223588458,
+      "shuffle": true,
+      "firstTo": 3,
+      "maps": [
+        "foundry",
+        "crossfire",
+        "pillars"
+      ],
+      "duration": 60,
+      "size": 4,
+      "participants": [
+        {
+          "id": "astra",
+          "name": "Astra / Pursuit",
+          "model": "gpt-6-astra",
+          "sourceHash": "ef04af86f5f9d4147f0917b23d7068e150b83adac4f118bd0af85f799fa1794d",
+          "reference": false
+        },
+        {
+          "id": "baseline",
+          "name": "Baseline",
+          "model": null,
+          "sourceHash": "a8a2c240ac06486ca85b2461b90693a7aa41d81928faa964e19bc71d39525cf2",
+          "reference": true
+        },
+        {
+          "id": "guard",
+          "name": "Guard",
+          "model": null,
+          "sourceHash": "e6f4c4f2e91a0b2f4feee9defe3788b1961e943cd53eb08a04ea99ec1bb667ca",
+          "reference": true
+        },
+        {
+          "id": "prototype",
+          "name": "Prototype / v2",
+          "model": null,
+          "sourceHash": "08d070059001d63e448326c50883d720f761fc13538b225f7a94e4a1b16edb1a",
+          "reference": true
+        }
+      ],
+      "seeding": [
+        "baseline",
+        "guard",
+        "astra",
+        "prototype"
+      ],
+      "matches": [
+        {
+          "id": "W1-1",
+          "bracket": "W",
+          "round": 1,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "entrant",
+              "id": "baseline",
+              "seedRank": 1
+            },
+            {
+              "kind": "entrant",
+              "id": "prototype",
+              "seedRank": 4
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "baseline",
+            "prototype"
+          ],
+          "winnerId": "prototype",
+          "loserId": "baseline",
+          "result": {
+            "players": [
+              "baseline",
+              "prototype"
+            ],
+            "winnerId": "prototype",
+            "score": [
+              0,
+              3
+            ],
+            "firstTo": 3,
+            "seed": 3121046003,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 3160528956,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "prototype",
+                  "baseline"
+                ],
+                "winnerId": "prototype",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  0,
+                  1
+                ],
+                "frames": 489,
+                "seconds": 8.15,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 5,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 1141,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 6,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 1157,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 3160528956,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "baseline",
+                  "prototype"
+                ],
+                "winnerId": "prototype",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  1
+                ],
+                "scoreAfter": [
+                  0,
+                  2
+                ],
+                "frames": 638,
+                "seconds": 10.633333333333333,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 8,
+                    "hits": 0,
+                    "selfHits": 1,
+                    "distance": 1510,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 7,
+                    "hits": 2,
+                    "selfHits": 0,
+                    "distance": 1496,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 3177306575,
+                "map": "pillars",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "prototype",
+                  "baseline"
+                ],
+                "winnerId": "prototype",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  2
+                ],
+                "scoreAfter": [
+                  0,
+                  3
+                ],
+                "frames": 398,
+                "seconds": 6.633333333333333,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 6,
+                    "hits": 2,
+                    "selfHits": 0,
+                    "distance": 933,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 7,
+                    "hits": 0,
+                    "selfHits": 1,
+                    "distance": 913,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 0
+          },
+          "liveScore": [
+            0,
+            3
+          ],
+          "liveRound": 3
+        },
+        {
+          "id": "W1-2",
+          "bracket": "W",
+          "round": 1,
+          "position": 1,
+          "inputs": [
+            {
+              "kind": "entrant",
+              "id": "guard",
+              "seedRank": 2
+            },
+            {
+              "kind": "entrant",
+              "id": "astra",
+              "seedRank": 3
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "guard",
+            "astra"
+          ],
+          "winnerId": "astra",
+          "loserId": "guard",
+          "result": {
+            "players": [
+              "guard",
+              "astra"
+            ],
+            "winnerId": "astra",
+            "score": [
+              0,
+              3
+            ],
+            "firstTo": 3,
+            "seed": 3137823622,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 3971844721,
+                "map": "pillars",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "guard",
+                  "astra"
+                ],
+                "winnerId": "astra",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  0,
+                  1
+                ],
+                "frames": 605,
+                "seconds": 10.083333333333334,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 12,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 1408,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 12,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 1418,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 3971844721,
+                "map": "pillars",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "astra",
+                  "guard"
+                ],
+                "winnerId": "astra",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  1
+                ],
+                "scoreAfter": [
+                  0,
+                  2
+                ],
+                "frames": 715,
+                "seconds": 11.916666666666666,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 15,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 1692,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 14,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 1692,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 3955067102,
+                "map": "foundry",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "guard",
+                  "astra"
+                ],
+                "winnerId": "astra",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  2
+                ],
+                "scoreAfter": [
+                  0,
+                  3
+                ],
+                "frames": 885,
+                "seconds": 14.75,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 13,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 2083,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 13,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 1938,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 0
+          },
+          "liveScore": [
+            0,
+            3
+          ],
+          "liveRound": 3
+        },
+        {
+          "id": "W2-1",
+          "bracket": "W",
+          "round": 2,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "winner",
+              "match": "W1-1"
+            },
+            {
+              "kind": "winner",
+              "match": "W1-2"
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "prototype",
+            "astra"
+          ],
+          "winnerId": "astra",
+          "loserId": "prototype",
+          "result": {
+            "players": [
+              "prototype",
+              "astra"
+            ],
+            "winnerId": "astra",
+            "score": [
+              0,
+              3
+            ],
+            "firstTo": 3,
+            "seed": 115413934,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 1241851193,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "prototype",
+                  "astra"
+                ],
+                "winnerId": "astra",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  0,
+                  1
+                ],
+                "frames": 1002,
+                "seconds": 16.7,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 17,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 2272,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 19,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 2299,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 1241851193,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "astra",
+                  "prototype"
+                ],
+                "winnerId": "astra",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  1
+                ],
+                "scoreAfter": [
+                  0,
+                  2
+                ],
+                "frames": 1524,
+                "seconds": 25.4,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 29,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 3522,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 29,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 3172,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 1225073574,
+                "map": "pillars",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "prototype",
+                  "astra"
+                ],
+                "winnerId": "astra",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  2
+                ],
+                "scoreAfter": [
+                  0,
+                  3
+                ],
+                "frames": 1815,
+                "seconds": 30.25,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 33,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 3804,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 35,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 4196,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 0
+          },
+          "liveScore": [
+            0,
+            3
+          ],
+          "liveRound": 3
+        },
+        {
+          "id": "L1-1",
+          "bracket": "L",
+          "round": 1,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "loser",
+              "match": "W1-1"
+            },
+            {
+              "kind": "loser",
+              "match": "W1-2"
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "baseline",
+            "guard"
+          ],
+          "winnerId": "guard",
+          "loserId": "baseline",
+          "result": {
+            "players": [
+              "baseline",
+              "guard"
+            ],
+            "winnerId": "guard",
+            "score": [
+              0,
+              3
+            ],
+            "firstTo": 3,
+            "seed": 1300308304,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 1061506243,
+                "map": "pillars",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "baseline",
+                  "guard"
+                ],
+                "winnerId": "guard",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  0,
+                  1
+                ],
+                "frames": 202,
+                "seconds": 3.3666666666666667,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 3,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 474,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 3,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 478,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 1061506243,
+                "map": "pillars",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "guard",
+                  "baseline"
+                ],
+                "winnerId": "guard",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  1
+                ],
+                "scoreAfter": [
+                  0,
+                  2
+                ],
+                "frames": 277,
+                "seconds": 4.616666666666666,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 5,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 652,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 5,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 632,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 1044728624,
+                "map": "foundry",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "baseline",
+                  "guard"
+                ],
+                "winnerId": "guard",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  2
+                ],
+                "scoreAfter": [
+                  0,
+                  3
+                ],
+                "frames": 757,
+                "seconds": 12.616666666666667,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 6,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 1754,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 7,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 1749,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 0
+          },
+          "liveScore": [
+            0,
+            3
+          ],
+          "liveRound": 3
+        },
+        {
+          "id": "L2-1",
+          "bracket": "L",
+          "round": 2,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "winner",
+              "match": "L1-1"
+            },
+            {
+              "kind": "loser",
+              "match": "W2-1"
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "guard",
+            "prototype"
+          ],
+          "winnerId": "prototype",
+          "loserId": "guard",
+          "result": {
+            "players": [
+              "guard",
+              "prototype"
+            ],
+            "winnerId": "prototype",
+            "score": [
+              0,
+              3
+            ],
+            "firstTo": 3,
+            "seed": 4104736673,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 3127481490,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "prototype",
+                  "guard"
+                ],
+                "winnerId": "prototype",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  0,
+                  1
+                ],
+                "frames": 1060,
+                "seconds": 17.666666666666668,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 14,
+                    "hits": 2,
+                    "selfHits": 0,
+                    "distance": 2267,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 16,
+                    "hits": 0,
+                    "selfHits": 1,
+                    "distance": 2502,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 3127481490,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "guard",
+                  "prototype"
+                ],
+                "winnerId": "prototype",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  1
+                ],
+                "scoreAfter": [
+                  0,
+                  2
+                ],
+                "frames": 669,
+                "seconds": 11.15,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 12,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 1577,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 12,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 1427,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 3144259109,
+                "map": "pillars",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "prototype",
+                  "guard"
+                ],
+                "winnerId": "prototype",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  2
+                ],
+                "scoreAfter": [
+                  0,
+                  3
+                ],
+                "frames": 3432,
+                "seconds": 57.199999999999996,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 59,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 7492,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 62,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8122,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 0
+          },
+          "liveScore": [
+            0,
+            3
+          ],
+          "liveRound": 3
+        },
+        {
+          "id": "GF1",
+          "bracket": "F",
+          "round": 1,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "winner",
+              "match": "W2-1"
+            },
+            {
+              "kind": "winner",
+              "match": "L2-1"
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "astra",
+            "prototype"
+          ],
+          "winnerId": "prototype",
+          "loserId": "astra",
+          "result": {
+            "players": [
+              "astra",
+              "prototype"
+            ],
+            "winnerId": "prototype",
+            "score": [
+              0,
+              3
+            ],
+            "firstTo": 3,
+            "seed": 3653412715,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 4161559924,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "prototype",
+                  "astra"
+                ],
+                "winnerId": "prototype",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  0,
+                  1
+                ],
+                "frames": 623,
+                "seconds": 10.383333333333333,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 10,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 1446,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 10,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 1473,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 4161559924,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "astra",
+                  "prototype"
+                ],
+                "winnerId": "prototype",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  1
+                ],
+                "scoreAfter": [
+                  0,
+                  2
+                ],
+                "frames": 1349,
+                "seconds": 22.483333333333334,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 25,
+                    "hits": 2,
+                    "selfHits": 0,
+                    "distance": 3147,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 1,
+                    "shots": 27,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 2866,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 4178337543,
+                "map": "crossfire",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "prototype",
+                  "astra"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  0,
+                  2
+                ],
+                "scoreAfter": [
+                  0,
+                  2
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 1,
+                    "shots": 63,
+                    "hits": 2,
+                    "selfHits": 0,
+                    "distance": 8069,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 1,
+                    "shots": 61,
+                    "hits": 2,
+                    "selfHits": 0,
+                    "distance": 8381,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 4,
+                "seed": 4178337543,
+                "map": "crossfire",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "astra",
+                  "prototype"
+                ],
+                "winnerId": "prototype",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  2
+                ],
+                "scoreAfter": [
+                  0,
+                  3
+                ],
+                "frames": 1316,
+                "seconds": 21.933333333333334,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 25,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 3115,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 26,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 3022,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 1
+          },
+          "liveScore": [
+            0,
+            3
+          ],
+          "liveRound": 4
+        },
+        {
+          "id": "GF2",
+          "bracket": "F",
+          "round": 2,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "winner",
+              "match": "W2-1"
+            },
+            {
+              "kind": "winner",
+              "match": "L2-1"
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "astra",
+            "prototype"
+          ],
+          "winnerId": "astra",
+          "loserId": "prototype",
+          "result": {
+            "players": [
+              "astra",
+              "prototype"
+            ],
+            "winnerId": "astra",
+            "score": [
+              3,
+              0
+            ],
+            "firstTo": 3,
+            "seed": 3670190334,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 250336457,
+                "map": "pillars",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "astra",
+                  "prototype"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  0,
+                  0
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 61,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8414,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 64,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8378,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 250336457,
+                "map": "pillars",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "prototype",
+                  "astra"
+                ],
+                "winnerId": "astra",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  1,
+                  0
+                ],
+                "frames": 539,
+                "seconds": 8.983333333333333,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 9,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 1251,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 11,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 1276,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 233558838,
+                "map": "foundry",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "astra",
+                  "prototype"
+                ],
+                "winnerId": "astra",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  1,
+                  0
+                ],
+                "scoreAfter": [
+                  2,
+                  0
+                ],
+                "frames": 1847,
+                "seconds": 30.78333333333333,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 36,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 4310,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 35,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 3899,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 4,
+                "seed": 233558838,
+                "map": "foundry",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "prototype",
+                  "astra"
+                ],
+                "winnerId": "astra",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  2,
+                  0
+                ],
+                "scoreAfter": [
+                  3,
+                  0
+                ],
+                "frames": 1489,
+                "seconds": 24.816666666666666,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 29,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 3383,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 1,
+                    "shots": 28,
+                    "hits": 3,
+                    "selfHits": 1,
+                    "distance": 3467,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 1
+          },
+          "liveScore": [
+            3,
+            0
+          ],
+          "liveRound": 4
+        }
+      ],
+      "losses": {
+        "astra": 1,
+        "baseline": 2,
+        "guard": 2,
+        "prototype": 2
+      },
+      "eliminations": {
+        "baseline": {
+          "matchId": "L1-1",
+          "stage": 1
+        },
+        "guard": {
+          "matchId": "L2-1",
+          "stage": 2
+        },
+        "prototype": {
+          "matchId": "GF2",
+          "stage": 102
+        }
+      },
+      "status": "complete",
+      "championId": "astra",
+      "resetRequired": true,
+      "error": null
+    }
+  ],
+  "summary": {
+    "completed": 2,
+    "failed": 0,
+    "cancelled": 0,
+    "rows": [
+      {
+        "id": "astra",
+        "name": "Astra / Pursuit",
+        "entries": 2,
+        "titles": 2,
+        "podiums": 2,
+        "placeTotal": 2,
+        "setWins": 6,
+        "setLosses": 1,
+        "roundWins": 18,
+        "roundLosses": 5,
+        "titleRate": 1,
+        "averagePlace": 1
+      },
+      {
+        "id": "prototype",
+        "name": "Prototype / v2",
+        "entries": 2,
+        "titles": 0,
+        "podiums": 2,
+        "placeTotal": 4,
+        "setWins": 5,
+        "setLosses": 4,
+        "roundWins": 17,
+        "roundLosses": 12,
+        "titleRate": 0,
+        "averagePlace": 2
+      },
+      {
+        "id": "guard",
+        "name": "Guard",
+        "entries": 2,
+        "titles": 0,
+        "podiums": 2,
+        "placeTotal": 6,
+        "setWins": 2,
+        "setLosses": 4,
+        "roundWins": 6,
+        "roundLosses": 12,
+        "titleRate": 0,
+        "averagePlace": 3
+      },
+      {
+        "id": "baseline",
+        "name": "Baseline",
+        "entries": 2,
+        "titles": 0,
+        "podiums": 0,
+        "placeTotal": 8,
+        "setWins": 0,
+        "setLosses": 4,
+        "roundWins": 0,
+        "roundLosses": 12,
+        "titleRate": 0,
+        "averagePlace": 4
+      }
+    ]
+  },
+  "execution": {
+    "workers": 1,
+    "mode": "sequential",
+    "elapsedMs": 610
+  },
+  "createdAt": "2026-12-13T16:43:56.503Z"
+}

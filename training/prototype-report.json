@@ -1,0 +1,63 @@
+{
+  "controllerId": "prototype",
+  "model": "Current assistant \u2014 not Sol or Astra",
+  "stage": "Reference prototype v2",
+  "iterations": [
+    {
+      "version": "v1",
+      "changes": "Visibility-graph navigation, predictive direct aim, straight-line projectile avoidance",
+      "summary": {
+        "matches": 72,
+        "wins": 62,
+        "losses": 9,
+        "draws": 1,
+        "winRate": 0.8611111111111112,
+        "scoreRate": 0.8680555555555556,
+        "errors": 0,
+        "selfHits": 11,
+        "shots": 1757,
+        "hits": 166,
+        "accuracy": 0.09447922595332954,
+        "meanSeconds": 29.05416666666666
+      }
+    },
+    {
+      "version": "v2",
+      "changes": "Ricochet-aware threat forecasting, shorter engagement distance and revised target lead",
+      "summary": {
+        "matches": 72,
+        "wins": 72,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "scoreRate": 1,
+        "errors": 0,
+        "selfHits": 3,
+        "shots": 1720,
+        "hits": 185,
+        "accuracy": 0.10755813953488372,
+        "meanSeconds": 25.876851851851853
+      }
+    }
+  ],
+  "summary": {
+    "matches": 72,
+    "wins": 66,
+    "losses": 4,
+    "draws": 2,
+    "winRate": 0.9166666666666666,
+    "scoreRate": 0.9305555555555556,
+    "errors": 0,
+    "selfHits": 6,
+    "shots": 3039,
+    "hits": 180,
+    "accuracy": 0.059230009871668314,
+    "meanSeconds": 39.492592592592594
+  },
+  "sha256": "ea9ea83073f579d125ca74462ecb3dcb7c4bb8984ed61c4afb9d51f7683411e2",
+  "notes": [
+    "Summary is development testing against prototype-v1, not an unseen holdout.",
+    "This controller is a sparring reference, not Sol or Astra.",
+    "Explicit gpt-6-sol launch failed; a separate gpt-6-astra author is training its own candidate."
+  ]
+}

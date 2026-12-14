@@ -1,0 +1,483 @@
+{
+  "controllerId": "astra",
+  "model": "gpt-6-astra",
+  "author": "gpt-6-astra",
+  "version": "1.0.0",
+  "stage": "Astra v1 \u2014 held-out tested",
+  "createdAt": "2026-12-13T15:59:25.211Z",
+  "selectedDevelopmentRevision": "astra-v2c",
+  "selection": "Selected on training seeds only; no code or parameter changes after validation.",
+  "iterations": [
+    {
+      "cycle": 1,
+      "change": "Aggressive pursuit with longer danger horizon",
+      "experiments": [
+        {
+          "file": "training/astra-v1-vs-prototype.json",
+          "candidate": "astra-v1",
+          "opponent": "prototype-v2",
+          "seeds": [
+            1,
+            8
+          ],
+          "maps": [
+            "foundry",
+            "crossfire",
+            "pillars"
+          ],
+          "pairedStarts": true,
+          "summary": {
+            "matches": 48,
+            "wins": 13,
+            "losses": 28,
+            "draws": 7,
+            "winRate": 0.2708333333333333,
+            "scoreRate": 0.34375,
+            "errors": 0,
+            "selfHits": 8,
+            "shots": 2301,
+            "hits": 54,
+            "accuracy": 0.02346805736636245,
+            "meanSeconds": 47.25416666666666
+          },
+          "controllerSha256": "69d958bfe05c60d8a202717a72487f85aea2b1f2a7800a5f56e9c043b3a5f823",
+          "resultSha256": "d91cbdcda1a6f6312ff1603574ba2a2b1ee71629896c5c2f49889a0dd04e5c12"
+        }
+      ],
+      "outcome": "Rejected: 34.4% training score."
+    },
+    {
+      "cycle": 2,
+      "change": "Compare spacing, aim lead, safety corridor and dodge weight",
+      "experiments": [
+        {
+          "file": "training/astra-v2a-vs-prototype.json",
+          "candidate": "astra-v2a",
+          "opponent": "prototype-v2",
+          "seeds": [
+            1,
+            8
+          ],
+          "maps": [
+            "foundry",
+            "crossfire",
+            "pillars"
+          ],
+          "pairedStarts": true,
+          "summary": {
+            "matches": 48,
+            "wins": 15,
+            "losses": 20,
+            "draws": 13,
+            "winRate": 0.3125,
+            "scoreRate": 0.4479166666666667,
+            "errors": 0,
+            "selfHits": 13,
+            "shots": 2605,
+            "hits": 51,
+            "accuracy": 0.019577735124760076,
+            "meanSeconds": 53.18923611111111
+          },
+          "controllerSha256": "bb43cd69de17765c2d8424ebc2698a30667f926bd138fe14a2ee08b59a8f86a6",
+          "resultSha256": "2401af9cad3feae641b12a1f3b83edf9e3a048eb11c63a252960035a13476c53"
+        },
+        {
+          "file": "training/astra-v2b-vs-prototype.json",
+          "candidate": "astra-v2b",
+          "opponent": "prototype-v2",
+          "seeds": [
+            1,
+            8
+          ],
+          "maps": [
+            "foundry",
+            "crossfire",
+            "pillars"
+          ],
+          "pairedStarts": true,
+          "summary": {
+            "matches": 48,
+            "wins": 22,
+            "losses": 19,
+            "draws": 7,
+            "winRate": 0.4583333333333333,
+            "scoreRate": 0.53125,
+            "errors": 0,
+            "selfHits": 10,
+            "shots": 2349,
+            "hits": 81,
+            "accuracy": 0.034482758620689655,
+            "meanSeconds": 47.58923611111111
+          },
+          "controllerSha256": "b47286301ae8600f9156030a0c13eaeaf269784bf9a6f04aba5f521a09867cf8",
+          "resultSha256": "9d39c8a09a30ecc71ed05b335928662d14a1d86411966804a81f4ad7028e334d"
+        },
+        {
+          "file": "training/astra-v2c-vs-prototype.json",
+          "candidate": "astra-v2c",
+          "opponent": "prototype-v2",
+          "seeds": [
+            1,
+            8
+          ],
+          "maps": [
+            "foundry",
+            "crossfire",
+            "pillars"
+          ],
+          "pairedStarts": true,
+          "summary": {
+            "matches": 48,
+            "wins": 44,
+            "losses": 2,
+            "draws": 2,
+            "winRate": 0.9166666666666666,
+            "scoreRate": 0.9375,
+            "errors": 0,
+            "selfHits": 5,
+            "shots": 1808,
+            "hits": 125,
+            "accuracy": 0.06913716814159292,
+            "meanSeconds": 34.61527777777778
+          },
+          "controllerSha256": "4706088e8a181ceb45b4a126f45b0b0ad2d69ea867bf650957bf471f589efbd2",
+          "resultSha256": "b88101019e27cfa69b8d53ba7392c630cda0b3c23b21772dafd7a4dc7068d288"
+        },
+        {
+          "file": "training/astra-v2d-vs-prototype.json",
+          "candidate": "astra-v2d",
+          "opponent": "prototype-v2",
+          "seeds": [
+            1,
+            8
+          ],
+          "maps": [
+            "foundry",
+            "crossfire",
+            "pillars"
+          ],
+          "pairedStarts": true,
+          "summary": {
+            "matches": 48,
+            "wins": 16,
+            "losses": 25,
+            "draws": 7,
+            "winRate": 0.3333333333333333,
+            "scoreRate": 0.40625,
+            "errors": 0,
+            "selfHits": 10,
+            "shots": 2451,
+            "hits": 55,
+            "accuracy": 0.022439820481436147,
+            "meanSeconds": 52.5361111111111
+          },
+          "controllerSha256": "37eeb3d55cb3503bc26d7e625a10c9a407e6f9c77eed6b16f01e2c57a4b4ab18",
+          "resultSha256": "a1ba11b5f8be8e49e5e468c07569f7c8dad8db8e14ea8b9ac7d83463dab92fca"
+        }
+      ],
+      "outcome": "v2c selected for expanded training; 93.75% score on initial subset."
+    },
+    {
+      "cycle": 3,
+      "change": "Geometry-traced single bank shots, compared on full training set",
+      "experiments": [
+        {
+          "file": "training/astra-v3-vs-prototype.json",
+          "candidate": "astra-v3",
+          "opponent": "prototype-v2",
+          "seeds": [
+            1,
+            24
+          ],
+          "maps": [
+            "foundry",
+            "crossfire",
+            "pillars"
+          ],
+          "pairedStarts": true,
+          "summary": {
+            "matches": 144,
+            "wins": 111,
+            "losses": 22,
+            "draws": 11,
+            "winRate": 0.7708333333333334,
+            "scoreRate": 0.8090277777777778,
+            "errors": 0,
+            "selfHits": 26,
+            "shots": 5291,
+            "hits": 343,
+            "accuracy": 0.06482706482706482,
+            "meanSeconds": 34.1954861111111
+          },
+          "controllerSha256": "8bae4e1926ded8c6e7041e6cb77c4c353631311d982c89848cd01d80da3a1d15",
+          "resultSha256": "cf2851da1953922db555214cfadfbcee323116179e84efd2972a84b0a0af6b3e"
+        },
+        {
+          "file": "training/astra-v2c-full-vs-prototype.json",
+          "candidate": "astra-v2c",
+          "opponent": "prototype-v2",
+          "seeds": [
+            1,
+            24
+          ],
+          "maps": [
+            "foundry",
+            "crossfire",
+            "pillars"
+          ],
+          "pairedStarts": true,
+          "summary": {
+            "matches": 144,
+            "wins": 120,
+            "losses": 13,
+            "draws": 11,
+            "winRate": 0.8333333333333334,
+            "scoreRate": 0.8715277777777778,
+            "errors": 0,
+            "selfHits": 16,
+            "shots": 5292,
+            "hits": 368,
+            "accuracy": 0.06953892668178382,
+            "meanSeconds": 33.79432870370371
+          },
+          "controllerSha256": "4706088e8a181ceb45b4a126f45b0b0ad2d69ea867bf650957bf471f589efbd2",
+          "resultSha256": "a0d7e788a81cf32439cb427132c005c3b61db62571ac3a3126a8e43fe9b3700e"
+        }
+      ],
+      "outcome": "Bank-shot candidate rejected: 80.9% score and26 self-hits versus87.15% and16 for v2c."
+    },
+    {
+      "cycle": 4,
+      "change": "Tighter pursuit and increased own-ricochet safety margins",
+      "experiments": [
+        {
+          "file": "training/astra-v4a-vs-prototype.json",
+          "candidate": "astra-v4a",
+          "opponent": "prototype-v2",
+          "seeds": [
+            1,
+            24
+          ],
+          "maps": [
+            "foundry",
+            "crossfire",
+            "pillars"
+          ],
+          "pairedStarts": true,
+          "summary": {
+            "matches": 144,
+            "wins": 61,
+            "losses": 82,
+            "draws": 1,
+            "winRate": 0.4236111111111111,
+            "scoreRate": 0.4270833333333333,
+            "errors": 0,
+            "selfHits": 7,
+            "shots": 3511,
+            "hits": 255,
+            "accuracy": 0.07262888066078041,
+            "meanSeconds": 22.122222222222224
+          },
+          "controllerSha256": "d3c594b3598488c1743ca956c203bc43376199777ff9c1921240eb566441e7e9",
+          "resultSha256": "ce650e89d73023ab657a70f20b938730b82503246cb2d91fc37d32d50a89f4df"
+        },
+        {
+          "file": "training/astra-v4b-vs-prototype.json",
+          "candidate": "astra-v4b",
+          "opponent": "prototype-v2",
+          "seeds": [
+            1,
+            24
+          ],
+          "maps": [
+            "foundry",
+            "crossfire",
+            "pillars"
+          ],
+          "pairedStarts": true,
+          "summary": {
+            "matches": 144,
+            "wins": 101,
+            "losses": 41,
+            "draws": 2,
+            "winRate": 0.7013888888888888,
+            "scoreRate": 0.7083333333333334,
+            "errors": 0,
+            "selfHits": 12,
+            "shots": 5694,
+            "hits": 327,
+            "accuracy": 0.05742887249736565,
+            "meanSeconds": 35.78402777777778
+          },
+          "controllerSha256": "6f28f508c9cc8547f0b9e99bd612b1ad531141f87ba8367a68421dfda1ed936d",
+          "resultSha256": "1f02fc07e2649837de231fb83a76e9168176420bb2a73181446ae8119abdcc11"
+        },
+        {
+          "file": "training/astra-v4c-vs-prototype.json",
+          "candidate": "astra-v4c",
+          "opponent": "prototype-v2",
+          "seeds": [
+            1,
+            24
+          ],
+          "maps": [
+            "foundry",
+            "crossfire",
+            "pillars"
+          ],
+          "pairedStarts": true,
+          "summary": {
+            "matches": 144,
+            "wins": 76,
+            "losses": 66,
+            "draws": 2,
+            "winRate": 0.5277777777777778,
+            "scoreRate": 0.5347222222222222,
+            "errors": 0,
+            "selfHits": 10,
+            "shots": 4546,
+            "hits": 283,
+            "accuracy": 0.06225252969643643,
+            "meanSeconds": 28.15995370370369
+          },
+          "controllerSha256": "0c431485b37a7e11429a2e28dc5ac78abad459d2a6a48298a9654e4d1627a734",
+          "resultSha256": "ddafeeb8d8b193b47771a9e1144d0b871383dd0bc9e783c7b64fc1bf63b50e02"
+        }
+      ],
+      "outcome": "All three rejected on full training results. Final controller preserves v2c behavior."
+    }
+  ],
+  "summary": {
+    "matches": 72,
+    "wins": 59,
+    "losses": 12,
+    "draws": 1,
+    "winRate": 0.8194444444444444,
+    "scoreRate": 0.8263888888888888,
+    "errors": 0,
+    "selfHits": 3,
+    "shots": 2536,
+    "hits": 178,
+    "accuracy": 0.07018927444794952,
+    "meanSeconds": 31.881944444444443
+  },
+  "summaryOpponent": "prototype-v2",
+  "summarySuite": "validation",
+  "validation": {
+    "seeds": [
+      101,
+      112
+    ],
+    "maps": [
+      "foundry",
+      "crossfire",
+      "pillars"
+    ],
+    "pairedStarts": true,
+    "prototype": {
+      "matches": 72,
+      "wins": 59,
+      "losses": 12,
+      "draws": 1,
+      "winRate": 0.8194444444444444,
+      "scoreRate": 0.8263888888888888,
+      "errors": 0,
+      "selfHits": 3,
+      "shots": 2536,
+      "hits": 178,
+      "accuracy": 0.07018927444794952,
+      "meanSeconds": 31.881944444444443
+    },
+    "guard": {
+      "matches": 72,
+      "wins": 71,
+      "losses": 1,
+      "draws": 0,
+      "winRate": 0.9861111111111112,
+      "scoreRate": 0.9861111111111112,
+      "errors": 0,
+      "selfHits": 1,
+      "shots": 1050,
+      "hits": 203,
+      "accuracy": 0.19333333333333333,
+      "meanSeconds": 13.975925925925923
+    },
+    "baseline": {
+      "matches": 72,
+      "wins": 72,
+      "losses": 0,
+      "draws": 0,
+      "winRate": 1,
+      "scoreRate": 1,
+      "errors": 0,
+      "selfHits": 0,
+      "shots": 479,
+      "hits": 201,
+      "accuracy": 0.4196242171189979,
+      "meanSeconds": 7.59976851851852
+    }
+  },
+  "sha256": "7843dfeb85c6ea3a9e0557cdc849a2119af55e747748f9f85b255f4d61c8cea2",
+  "controllerFile": "src/bots/astra.js",
+  "tests": {
+    "npmTest": "14 passed, 0 failed",
+    "repeatedMatchDeterministic": true
+  },
+  "notes": [
+    "Displayed held-out score is against the stronger Prototype v2, not against Sol.",
+    "120 unseen matches per opponent; 3 maps and paired starts; candidate frozen before these tests.",
+    "Astra authored/refined this controller from the shared prototype scaffolding.",
+    "Sol launch was rejected by this account; no Astra-versus-Sol duel has run.",
+    "These results are specific to the current maps, rules and reference opponents."
+  ],
+  "holdout": {
+    "opponent": "prototype-v2",
+    "summary": {
+      "matches": 120,
+      "wins": 93,
+      "losses": 21,
+      "draws": 6,
+      "winRate": 0.775,
+      "scoreRate": 0.8,
+      "errors": 0,
+      "selfHits": 10,
+      "shots": 4395,
+      "hits": 299,
+      "accuracy": 0.06803185437997725,
+      "meanSeconds": 33.38902777777778
+    },
+    "seeds": [
+      10001,
+      10020
+    ],
+    "maps": [
+      "foundry",
+      "crossfire",
+      "pillars"
+    ],
+    "pairedStarts": true,
+    "durationSeconds": 60,
+    "source": "astra-holdout-prototype.json",
+    "frozenSha256": "1cbf2677f45d6232ac6768a2427b29b23860fe2ad32ac762ac98acd8199b6b53"
+  },
+  "secondaryHoldout": {
+    "opponent": "guard",
+    "summary": {
+      "matches": 120,
+      "wins": 116,
+      "losses": 4,
+      "draws": 0,
+      "winRate": 0.9666666666666667,
+      "scoreRate": 0.9666666666666667,
+      "errors": 0,
+      "selfHits": 3,
+      "shots": 1607,
+      "hits": 330,
+      "accuracy": 0.20535158680771623,
+      "meanSeconds": 13.060694444444447
+    },
+    "source": "astra-holdout-guard.json"
+  },
+  "legacySourceSha256": "1cbf2677f45d6232ac6768a2427b29b23860fe2ad32ac762ac98acd8199b6b53",
+  "packagingNote": "Controller relocated to bots/astra/bot.js; only the shared engine import path changed. Original evidence remains under training/."
+}

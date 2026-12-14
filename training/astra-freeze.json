@@ -1,0 +1,22 @@
+{
+  "controller": "astra",
+  "model": "gpt-6-astra",
+  "frozenAt": "2026-12-13T15:59:11.144Z",
+  "sha256": "1cbf2677f45d6232ac6768a2427b29b23860fe2ad32ac762ac98acd8199b6b53",
+  "engineSha256": "e7a2020c23b557b1d0146cd919f2002317cd97211582141128d54e235f310ce7",
+  "opponentSha256": "ea9ea83073f579d125ca74462ecb3dcb7c4bb8984ed61c4afb9d51f7683411e2",
+  "holdout": {
+    "seeds": [
+      10001,
+      10020
+    ],
+    "maps": [
+      "foundry",
+      "crossfire",
+      "pillars"
+    ],
+    "pairedStarts": true,
+    "durationSeconds": 60
+  },
+  "rule": "Do not revise the candidate based on these held-out results."
+}

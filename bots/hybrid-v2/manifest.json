@@ -1,0 +1,21 @@
+{
+  "apiVersion": 1,
+  "id": "hybrid-v2",
+  "name": "Hybrid v2 (exact-physics)",
+  "model": "claude-opus-5.5",
+  "version": "2.0.0",
+  "status": "ready",
+  "entry": "bot.js",
+  "description": "hybrid-gemini plus an exact-physics dodge check (accept a move only if an escape plan still exists), an exact checkmate finder and stricter firing. Beats hybrid-gemini 301W/166L/1933D (52.8%) over 2,400 untouched-seed matches and ranks first in the physics-audited round robin with 0.003 avoidable hits taken per match.",
+  "reference": false,
+  "provenance": {
+    "attribution": "agent-declared",
+    "startingBot": "hybrid-gemini",
+    "derivedFrom": [
+      "hybrid-gemini"
+    ],
+    "humanAuthorizedReuse": true,
+    "note": "Written by a Claude Opus 5.5 coding agent starting from hybrid-gemini's bot.js (itself a human-authorized hybrid of opus-5-5 and gemini-4-neon). No other bot's source was read for this revision. Model name is self-declared authorship, not a live API call.",
+    "validatedAt": "2026-12-14T03:30:35.974Z"
+  }
+}

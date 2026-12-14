@@ -1,0 +1,18 @@
+[
+  {"label": "base", "config": {}},
+  {"label": "closer", "config": {"rangeBase": 122, "minSepBase": 102, "minSepReady": 124}},
+  {"label": "closer2", "config": {"rangeBase": 112, "rangeUrgent": 104, "minSepBase": 96, "minSepReady": 116, "minSepUrgent": 92}},
+  {"label": "farther", "config": {"rangeBase": 150, "minSepBase": 126, "minSepReady": 146}},
+  {"label": "allow+1", "config": {"allowedEven": 4, "allowedEvenUrgent": 5, "allowedBehind": 4, "allowedBehindUrgent": 6}},
+  {"label": "allowAhead2", "config": {"allowedAhead": 2}},
+  {"label": "allow-1", "config": {"allowedEven": 2, "allowedEvenUrgent": 3, "allowedBehind": 2, "allowedBehindUrgent": 4}},
+  {"label": "virtLow", "config": {"virtBase": 1300, "virtUrgent": 750, "virtAhead": 2600, "virtDis": 2200}},
+  {"label": "virtHigh", "config": {"virtBase": 2500, "virtUrgent": 1500, "virtAhead": 4200, "virtDis": 3600}},
+  {"label": "deepDodge", "config": {"dodgeHorizon": 96, "dodgeBudget": 6000}},
+  {"label": "safeLow", "config": {"safeCountWeight": 10}},
+  {"label": "safeHigh", "config": {"safeCountWeight": 32}},
+  {"label": "goalHigh", "config": {"goalWeight": 96, "goalWeightTempo": 106}},
+  {"label": "strafeLow", "config": {"strafeNear": 0.4, "strafeFar": 0.12}},
+  {"label": "strafeHigh", "config": {"strafeNear": 0.8, "strafeFar": 0.4}},
+  {"label": "tempoAggro", "config": {"rangeTempoAdv": 104, "rangeTempoAdvUrgent": 96, "minSepTempo": 84}}
+]

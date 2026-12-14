@@ -1,0 +1,88 @@
+{
+  "controllerId": "composer-2-5",
+  "model": "composer-2.5",
+  "author": "composer-2-5",
+  "version": "1.2.0",
+  "stage": "Composer 2.5 v1.2 — held-out tested",
+  "createdAt": "2026-12-13T16:33:30.000Z",
+  "selectedDevelopmentRevision": "v2",
+  "selection": "Selected v2 after five revision cycles; no controller edits after holdout freeze.",
+  "sha256": "a98f644c1713e672bf804e2289ead948c3af4724b510bb6167089fbf13f46d4a",
+  "iterations": [
+    {
+      "version": "v0",
+      "changes": "Shared prototype starter (unchanged copy).",
+      "prototype": { "file": "training/v0-prototype.json", "seeds": [1, 24], "summary": { "matches": 288, "wins": 101, "losses": 101, "draws": 86, "scoreRate": 0.5, "errors": 0 } },
+      "guard": { "file": "training/v0-guard.json", "seeds": [1, 24], "summary": { "matches": 288, "wins": 286, "losses": 2, "draws": 0, "scoreRate": 0.9931, "errors": 0 } }
+    },
+    {
+      "version": "v1",
+      "changes": "Tuned range/lead/dodge; dynamic fire window; live bullet dodge; hp-based spacing; faster repath when stuck.",
+      "prototype": { "file": "training/v1-prototype.json", "seeds": [1, 24], "summary": { "matches": 288, "wins": 102, "losses": 89, "draws": 97, "scoreRate": 0.5226, "errors": 0 } },
+      "guard": { "file": "training/v1-guard.json", "seeds": [1, 24], "summary": { "matches": 288, "wins": 283, "losses": 2, "draws": 3, "scoreRate": 0.9878, "errors": 0 } }
+    },
+    {
+      "version": "v2",
+      "changes": "Perpendicular strafe under opponent aim; ricochet-aware firing; refined forecast for own ricochets; CONFIG retune.",
+      "prototype": { "file": "training/v2-prototype.json", "seeds": [1, 24], "summary": { "matches": 288, "wins": 102, "losses": 82, "draws": 104, "scoreRate": 0.5347, "errors": 0 } },
+      "guard": { "file": "training/v2-guard.json", "seeds": [1, 24], "summary": { "matches": 288, "wins": 281, "losses": 4, "draws": 3, "scoreRate": 0.9809, "errors": 0 } },
+      "validationPrototype": { "file": "training/v2-prototype-val.json", "seeds": [101, 112], "summary": { "matches": 144, "wins": 49, "losses": 48, "draws": 47, "scoreRate": 0.5035, "errors": 0 } }
+    },
+    {
+      "version": "v3",
+      "changes": "More aggressive fire when ahead on HP (rejected — training regression).",
+      "prototype": { "file": "training/v3-prototype.json", "seeds": [1, 24], "summary": { "matches": 288, "wins": 87, "losses": 95, "draws": 106, "scoreRate": 0.4861, "errors": 0 } },
+      "guard": { "file": "training/v3-guard.json", "seeds": [1, 24], "summary": { "matches": 288, "wins": 285, "losses": 0, "draws": 3, "scoreRate": 0.9948, "errors": 0 } }
+    },
+    {
+      "version": "v4",
+      "changes": "Finer movement sampling (33 dirs) — rejected, catastrophic vs prototype.",
+      "prototype": { "file": "training/v4-prototype.json", "seeds": [1, 24], "summary": { "matches": 288, "wins": 1, "losses": 287, "draws": 0, "scoreRate": 0.0035, "errors": 0 } }
+    }
+  ],
+  "summary": {
+    "opponent": "prototype",
+    "seeds": [1, 24],
+    "matches": 288,
+    "wins": 102,
+    "losses": 82,
+    "draws": 104,
+    "scoreRate": 0.5347,
+    "errors": 0,
+    "balancedControllerSlots": true,
+    "pairedStarts": true
+  },
+  "holdout": {
+    "opponent": "prototype",
+    "seeds": [2901827248, 2901827257],
+    "source": "training/holdout-2026-12-13T16-33-04-878Z.json",
+    "summary": {
+      "matches": 120,
+      "wins": 50,
+      "losses": 34,
+      "draws": 36,
+      "scoreRate": 0.5667,
+      "errors": 0
+    }
+  },
+  "holdoutGuard": {
+    "opponent": "guard",
+    "seeds": [3715467795, 3715467804],
+    "source": "training/holdout-2026-12-13T16-33-18-819Z.json",
+    "summary": {
+      "matches": 120,
+      "wins": 116,
+      "losses": 2,
+      "draws": 2,
+      "scoreRate": 0.975,
+      "errors": 0
+    }
+  },
+  "notes": [
+    "Derivative of the shared prototype v2 starter; not tuned against Astra source.",
+    "Still roughly even with prototype on validation seeds 101–112 (50.35% score rate).",
+    "Many draws vs prototype — modest edge from dodge/aim-threat/ricochet fire gates, not a dominant controller.",
+    "Self-hit count can rise vs prototype when ricochet dodge and aggression trade off.",
+    "Held-out seeds were chosen only after freezing sha256 a98f644c…; no post-holdout edits."
+  ]
+}

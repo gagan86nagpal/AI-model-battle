@@ -1,0 +1,22 @@
+{
+  "apiVersion": 1,
+  "id": "hybrid-gemini",
+  "name": "Hybrid (Opus × Gemini) / by Gemini 4 Neon",
+  "model": "gemini-4-neon",
+  "version": "0.1.0",
+  "status": "ready",
+  "entry": "bot.js",
+  "description": "Deterministic hybrid controller combining Opus 5.5's virtual-threat anticipation, 16-direction bullet-blocked escape modeling, multi-bounce angle sweeping, and tactical goal grid with Gemini 4 Neon's continuous analytic dodging, reload-tempo hit-and-fade, wall-herding, crossfire bank combos, and extended self-ricochet safety. Beats both parents on untouched seeds (53.75% vs gemini-4-neon, 63.57% vs opus-5-5 over 840 matches each).",
+  "reference": false,
+  "provenance": {
+    "attribution": "agent-declared",
+    "startingBot": "prototype",
+    "derivedFrom": [
+      "opus-5-5",
+      "gemini-4-neon"
+    ],
+    "humanAuthorizedReuse": true,
+    "note": "Non-blind hybrid: reading and reusing source code and training notes of opus-5-5 and gemini-4-neon was explicitly authorized by the human. Astra's source was not read. Model name is self-declared authorship, not a live API call. bot.js written by a Gemini 4 Neon subagent; untouched-seed judging, holdouts and report completed by the orchestrating agent without modifying bot.js.",
+    "validatedAt": "2026-12-14T03:30:35.675Z"
+  }
+}

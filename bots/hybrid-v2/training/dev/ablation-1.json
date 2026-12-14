@@ -1,0 +1,221 @@
+[
+  {
+    "label": "v2-default",
+    "config": {},
+    "perOpponent": {
+      "hybrid-gemini": {
+        "matches": 144,
+        "wins": 24,
+        "losses": 14,
+        "draws": 106,
+        "scoreRate": 0.5347222222222222
+      },
+      "gemini-4-neon": {
+        "matches": 144,
+        "wins": 43,
+        "losses": 18,
+        "draws": 83,
+        "scoreRate": 0.5868055555555556
+      },
+      "opus-5-5": {
+        "matches": 144,
+        "wins": 54,
+        "losses": 7,
+        "draws": 83,
+        "scoreRate": 0.6631944444444444
+      }
+    },
+    "scoreRate": 0.5949074074074074,
+    "minScoreRate": 0.5347222222222222
+  },
+  {
+    "label": "dodge-only",
+    "config": {
+      "mateSearch": false
+    },
+    "perOpponent": {
+      "hybrid-gemini": {
+        "matches": 144,
+        "wins": 24,
+        "losses": 14,
+        "draws": 106,
+        "scoreRate": 0.5347222222222222
+      },
+      "gemini-4-neon": {
+        "matches": 144,
+        "wins": 43,
+        "losses": 18,
+        "draws": 83,
+        "scoreRate": 0.5868055555555556
+      },
+      "opus-5-5": {
+        "matches": 144,
+        "wins": 54,
+        "losses": 7,
+        "draws": 83,
+        "scoreRate": 0.6631944444444444
+      }
+    },
+    "scoreRate": 0.5949074074074074,
+    "minScoreRate": 0.5347222222222222
+  },
+  {
+    "label": "mate-only",
+    "config": {
+      "exactDodge": false
+    },
+    "perOpponent": {
+      "hybrid-gemini": {
+        "matches": 144,
+        "wins": 24,
+        "losses": 24,
+        "draws": 96,
+        "scoreRate": 0.5
+      },
+      "gemini-4-neon": {
+        "matches": 144,
+        "wins": 36,
+        "losses": 26,
+        "draws": 82,
+        "scoreRate": 0.5347222222222222
+      },
+      "opus-5-5": {
+        "matches": 144,
+        "wins": 54,
+        "losses": 12,
+        "draws": 78,
+        "scoreRate": 0.6458333333333334
+      }
+    },
+    "scoreRate": 0.5601851851851852,
+    "minScoreRate": 0.5
+  },
+  {
+    "label": "neither (= hybrid)",
+    "config": {
+      "mateSearch": false,
+      "exactDodge": false
+    },
+    "perOpponent": {
+      "hybrid-gemini": {
+        "matches": 144,
+        "wins": 24,
+        "losses": 24,
+        "draws": 96,
+        "scoreRate": 0.5
+      },
+      "gemini-4-neon": {
+        "matches": 144,
+        "wins": 36,
+        "losses": 26,
+        "draws": 82,
+        "scoreRate": 0.5347222222222222
+      },
+      "opus-5-5": {
+        "matches": 144,
+        "wins": 54,
+        "losses": 12,
+        "draws": 78,
+        "scoreRate": 0.6458333333333334
+      }
+    },
+    "scoreRate": 0.5601851851851852,
+    "minScoreRate": 0.5
+  },
+  {
+    "label": "mate-continue",
+    "config": {
+      "mateFreeFirstTick": false
+    },
+    "perOpponent": {
+      "hybrid-gemini": {
+        "matches": 144,
+        "wins": 19,
+        "losses": 12,
+        "draws": 113,
+        "scoreRate": 0.5243055555555556
+      },
+      "gemini-4-neon": {
+        "matches": 144,
+        "wins": 52,
+        "losses": 17,
+        "draws": 75,
+        "scoreRate": 0.6215277777777778
+      },
+      "opus-5-5": {
+        "matches": 144,
+        "wins": 53,
+        "losses": 7,
+        "draws": 84,
+        "scoreRate": 0.6597222222222222
+      }
+    },
+    "scoreRate": 0.6018518518518519,
+    "minScoreRate": 0.5243055555555556
+  },
+  {
+    "label": "deep-dodge",
+    "config": {
+      "dodgeHorizon": 96,
+      "dodgeBudget": 6000
+    },
+    "perOpponent": {
+      "hybrid-gemini": {
+        "matches": 144,
+        "wins": 24,
+        "losses": 14,
+        "draws": 106,
+        "scoreRate": 0.5347222222222222
+      },
+      "gemini-4-neon": {
+        "matches": 144,
+        "wins": 43,
+        "losses": 18,
+        "draws": 83,
+        "scoreRate": 0.5868055555555556
+      },
+      "opus-5-5": {
+        "matches": 144,
+        "wins": 54,
+        "losses": 7,
+        "draws": 83,
+        "scoreRate": 0.6631944444444444
+      }
+    },
+    "scoreRate": 0.5949074074074074,
+    "minScoreRate": 0.5347222222222222
+  },
+  {
+    "label": "wide-mate",
+    "config": {
+      "mateCandidates": 12,
+      "mateTotalBudget": 12000,
+      "mateHorizon": 108
+    },
+    "perOpponent": {
+      "hybrid-gemini": {
+        "matches": 144,
+        "wins": 24,
+        "losses": 14,
+        "draws": 106,
+        "scoreRate": 0.5347222222222222
+      },
+      "gemini-4-neon": {
+        "matches": 144,
+        "wins": 43,
+        "losses": 18,
+        "draws": 83,
+        "scoreRate": 0.5868055555555556
+      },
+      "opus-5-5": {
+        "matches": 144,
+        "wins": 54,
+        "losses": 7,
+        "draws": 83,
+        "scoreRate": 0.6631944444444444
+      }
+    },
+    "scoreRate": 0.5949074074074074,
+    "minScoreRate": 0.5347222222222222
+  }
+]

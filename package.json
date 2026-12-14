@@ -1,0 +1,27 @@
+{
+  "name": "agent-tank-arena",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic local tank arena with a transparent bot evaluation loop.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "evaluate": "node scripts/evaluate.mjs",
+    "bots": "node scripts/list-bots.mjs",
+    "bot:new": "node scripts/new-bot.mjs",
+    "bot:validate": "node scripts/validate-bot.mjs",
+    "bot:snapshot": "node scripts/snapshot-bot.mjs",
+    "bot:holdout": "node scripts/holdout.mjs",
+    "engine:verify": "node scripts/verify-engine.mjs",
+    "duel": "node scripts/evaluate.mjs",
+    "replay": "node scripts/replay.mjs",
+    "pack": "node scripts/pack.mjs",
+    "tournament": "node scripts/tournament.mjs",
+    "tournaments": "node scripts/tournament.mjs",
+    "build:site": "node scripts/build-site.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

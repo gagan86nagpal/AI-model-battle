@@ -1,0 +1,494 @@
+{
+  "controllerId": "opus-5-5",
+  "model": "claude-opus-5.5",
+  "stage": "Frozen candidate v5 evaluated on fresh held-out seeds",
+  "sha256": "98e56625dc304a856b02aca723331c4c0c6a99d67acda14debcd7208b7609319",
+  "protocol": "All evaluations: maps foundry, crossfire, pillars; 60 s rounds; paired spawn swap and both controller/color slots (12 matches per seed); results normalized to the candidate. Training/development seeds 1-24, validation seeds 101-124, holdout seeds chosen randomly by npm run bot:holdout after the source freeze.",
+  "baseline": {
+    "version": "v0",
+    "changes": "Unmodified copy of the shared Prototype v2 starter produced by npm run bot:new (baseline measurement only).",
+    "sourceSnapshot": "history/v0-starter.bot.js.txt",
+    "sourceSha256": "13eaa293cc56767a8b560863f47a8c4c91198610c65dccc04d9a5b68d837e9ed",
+    "resultFile": "training/v0-prototype.json",
+    "guardResultFile": "training/v0-guard.json",
+    "seeds": [
+      1,
+      12
+    ],
+    "maps": [
+      "foundry",
+      "crossfire",
+      "pillars"
+    ],
+    "balancedControllerSlots": true,
+    "summary": {
+      "matches": 144,
+      "wins": 53,
+      "losses": 53,
+      "draws": 38,
+      "winRate": 0.3680555555555556,
+      "scoreRate": 0.5,
+      "errors": 0,
+      "selfHits": 18,
+      "shots": 8381,
+      "hits": 111,
+      "accuracy": 0.013244242930437895,
+      "meanSeconds": 58.04097222222223
+    },
+    "guardSummary": {
+      "matches": 144,
+      "wins": 144,
+      "losses": 0,
+      "draws": 0,
+      "winRate": 1,
+      "scoreRate": 1,
+      "errors": 0,
+      "selfHits": 6,
+      "shots": 3764,
+      "hits": 371,
+      "accuracy": 0.0985653560042508,
+      "meanSeconds": 27.70960648148148
+    }
+  },
+  "iterations": [
+    {
+      "version": "v1",
+      "changes": "Rewrite: engine-exact bullet tracing with ricochets, two-stage dodge planner simulating own wall-constrained movement, frame-exact fire timing, self-ricochet risk check, fire when a fraction of opponent escape directions are hit. Regressed: chased hidden opponents into undodgeable close range and over-fired (0.8% accuracy).",
+      "sourceSnapshot": "history/v1-exact-dodge.bot.js.txt",
+      "sourceSha256": "12f7b72d3f303d280a1a067ef4cdd4b368643bdffbd282a6fd354e2119fb92b5",
+      "resultFile": "training/v1-prototype.json",
+      "guardResultFile": "training/v1-guard.json",
+      "seeds": [
+        1,
+        12
+      ],
+      "maps": [
+        "foundry",
+        "crossfire",
+        "pillars"
+      ],
+      "balancedControllerSlots": true,
+      "summary": {
+        "matches": 144,
+        "wins": 34,
+        "losses": 47,
+        "draws": 63,
+        "winRate": 0.2361111111111111,
+        "scoreRate": 0.4548611111111111,
+        "errors": 0,
+        "selfHits": 3,
+        "shots": 9675,
+        "hits": 81,
+        "accuracy": 0.008372093023255815,
+        "meanSeconds": 59.439004629629636
+      },
+      "guardSummary": {
+        "matches": 144,
+        "wins": 143,
+        "losses": 0,
+        "draws": 1,
+        "winRate": 0.9930555555555556,
+        "scoreRate": 0.9965277777777778,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 4048,
+        "hits": 370,
+        "accuracy": 0.09140316205533597,
+        "meanSeconds": 26.60694444444444
+      }
+    },
+    {
+      "version": "v2",
+      "changes": "Tactical goal grid (range, visibility, openness, travel), close-range penalty when the opponent can fire, fire only when at most N opponent escape routes remain (routes crossed by other bullets count as blocked), larger dodge margins.",
+      "sourceSnapshot": "history/v2-tactics-escape-fire.bot.js.txt",
+      "sourceSha256": "b6007121e8d8e7dc99bd28df56a277a023e97266cbe30df8133cf06ea269b69b",
+      "resultFile": "training/v2-prototype.json",
+      "guardResultFile": "training/v2-guard.json",
+      "seeds": [
+        1,
+        12
+      ],
+      "maps": [
+        "foundry",
+        "crossfire",
+        "pillars"
+      ],
+      "balancedControllerSlots": true,
+      "summary": {
+        "matches": 144,
+        "wins": 61,
+        "losses": 7,
+        "draws": 76,
+        "winRate": 0.4236111111111111,
+        "scoreRate": 0.6875,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 2112,
+        "hits": 67,
+        "accuracy": 0.03172348484848485,
+        "meanSeconds": 59.03136574074074
+      },
+      "guardSummary": {
+        "matches": 144,
+        "wins": 108,
+        "losses": 0,
+        "draws": 36,
+        "winRate": 0.75,
+        "scoreRate": 0.875,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 626,
+        "hits": 139,
+        "accuracy": 0.2220447284345048,
+        "meanSeconds": 50.84178240740742
+      }
+    },
+    {
+      "version": "v3",
+      "changes": "180-angle aim sweep including bank shots with turret pre-rotation up to 0.3 s ahead; online loose-fire adaptation (loosen only if escapable shots are seen to land); 1 s escape-blocking window; aggressive stance at level HP (range 180) after draws were found to be 3-3 stalemates.",
+      "sourceSnapshot": "history/v3-sweep-adaptive-aggressive.bot.js.txt",
+      "sourceSha256": "663f2a9f7d6255ab3e2ca31e6aec42937ee865aece45fa6ec6301656b5d63ec3",
+      "resultFile": "training/v3-prototype.json",
+      "guardResultFile": "training/v3-guard.json",
+      "seeds": [
+        1,
+        12
+      ],
+      "maps": [
+        "foundry",
+        "crossfire",
+        "pillars"
+      ],
+      "balancedControllerSlots": true,
+      "summary": {
+        "matches": 144,
+        "wins": 124,
+        "losses": 5,
+        "draws": 15,
+        "winRate": 0.8611111111111112,
+        "scoreRate": 0.9131944444444444,
+        "errors": 0,
+        "selfHits": 2,
+        "shots": 5142,
+        "hits": 156,
+        "accuracy": 0.030338389731621937,
+        "meanSeconds": 58.74351851851851
+      },
+      "guardSummary": {
+        "matches": 144,
+        "wins": 144,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "scoreRate": 1,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 2200,
+        "hits": 323,
+        "accuracy": 0.14681818181818182,
+        "meanSeconds": 31.310300925925915
+      }
+    },
+    {
+      "version": "v4",
+      "changes": "Shorter level-HP range (145) with larger danger radius (140) and close-range cost (600); virtual imminent-shot threat in the dodge planner (opponent cooldown, partial-lead aim at our observed motion).",
+      "sourceSnapshot": "history/v4-range-virtual-threat.bot.js.txt",
+      "sourceSha256": "62637dfc7c4d2af4e2bfd09045eb2a024819d9b1f56364f2edce90a102f39f44",
+      "resultFile": "training/v4-prototype.json",
+      "guardResultFile": "training/v4-guard.json",
+      "seeds": [
+        1,
+        12
+      ],
+      "maps": [
+        "foundry",
+        "crossfire",
+        "pillars"
+      ],
+      "balancedControllerSlots": true,
+      "summary": {
+        "matches": 144,
+        "wins": 140,
+        "losses": 1,
+        "draws": 3,
+        "winRate": 0.9722222222222222,
+        "scoreRate": 0.9826388888888888,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 4158,
+        "hits": 177,
+        "accuracy": 0.04256854256854257,
+        "meanSeconds": 58.845254629629636
+      },
+      "guardSummary": {
+        "matches": 144,
+        "wins": 144,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "scoreRate": 1,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 2145,
+        "hits": 315,
+        "accuracy": 0.14685314685314685,
+        "meanSeconds": 29.875231481481485
+      }
+    },
+    {
+      "version": "v5",
+      "changes": "16-direction opponent escape model (was 8) for better-calibrated shot selection; dead-code cleanup, header comment and version metadata (behavior verified identical to the pre-cleanup build). Final frozen candidate.",
+      "sourceSnapshot": "history/v5-final-candidate.bot.js.txt",
+      "sourceSha256": "98e56625dc304a856b02aca723331c4c0c6a99d67acda14debcd7208b7609319",
+      "resultFile": "training/v5-prototype.json",
+      "guardResultFile": "training/v5-guard.json",
+      "seeds": [
+        1,
+        12
+      ],
+      "maps": [
+        "foundry",
+        "crossfire",
+        "pillars"
+      ],
+      "balancedControllerSlots": true,
+      "summary": {
+        "matches": 144,
+        "wins": 140,
+        "losses": 0,
+        "draws": 4,
+        "winRate": 0.9722222222222222,
+        "scoreRate": 0.9861111111111112,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 2247,
+        "hits": 172,
+        "accuracy": 0.07654650645304852,
+        "meanSeconds": 57.63495370370371
+      },
+      "guardSummary": {
+        "matches": 144,
+        "wins": 144,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "scoreRate": 1,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 855,
+        "hits": 266,
+        "accuracy": 0.3111111111111111,
+        "meanSeconds": 37.72708333333332
+      }
+    }
+  ],
+  "summary": {
+    "matches": 144,
+    "wins": 140,
+    "losses": 0,
+    "draws": 4,
+    "winRate": 0.9722222222222222,
+    "scoreRate": 0.9861111111111112,
+    "errors": 0,
+    "selfHits": 0,
+    "shots": 2247,
+    "hits": 172,
+    "accuracy": 0.07654650645304852,
+    "meanSeconds": 57.63495370370371
+  },
+  "summaryNote": "Top-level summary is the final candidate (v5) on development seeds 1-12 vs Prototype; see holdout for untouched-seed evidence.",
+  "validation": {
+    "prototype": {
+      "seeds": [
+        101,
+        112
+      ],
+      "resultFile": "training/v5-validation-prototype.json",
+      "summary": {
+        "matches": 144,
+        "wins": 143,
+        "losses": 0,
+        "draws": 1,
+        "winRate": 0.9930555555555556,
+        "scoreRate": 0.9965277777777778,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 2179,
+        "hits": 186,
+        "accuracy": 0.08536025699862322,
+        "meanSeconds": 58.48356481481481
+      }
+    },
+    "guard": {
+      "seeds": [
+        101,
+        112
+      ],
+      "resultFile": "training/v5-validation-guard.json",
+      "summary": {
+        "matches": 144,
+        "wins": 144,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "scoreRate": 1,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 790,
+        "hits": 277,
+        "accuracy": 0.35063291139240504,
+        "meanSeconds": 38.14571759259259
+      }
+    },
+    "baseline": {
+      "seeds": [
+        101,
+        112
+      ],
+      "resultFile": "training/v5-validation-baseline.json",
+      "summary": {
+        "matches": 144,
+        "wins": 144,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "scoreRate": 1,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 432,
+        "hits": 291,
+        "accuracy": 0.6736111111111112,
+        "meanSeconds": 14.694444444444441
+      }
+    }
+  },
+  "selfPlay": {
+    "v4": {
+      "opponentSnapshot": "bots/opus-5-5/history/v4-range-virtual-threat.bot.js.txt",
+      "seeds": [
+        101,
+        112
+      ],
+      "resultFile": "training/v5-vs-v4-validation.json",
+      "summary": {
+        "matches": 144,
+        "wins": 21,
+        "losses": 20,
+        "draws": 103,
+        "winRate": 0.14583333333333334,
+        "scoreRate": 0.5034722222222222,
+        "errors": 0,
+        "selfHits": 1,
+        "shots": 4614,
+        "hits": 23,
+        "accuracy": 0.004984828781967924,
+        "meanSeconds": 60
+      }
+    },
+    "v3": {
+      "opponentSnapshot": "bots/opus-5-5/history/v3-sweep-adaptive-aggressive.bot.js.txt",
+      "seeds": [
+        101,
+        112
+      ],
+      "resultFile": "training/v5-vs-v3-validation.json",
+      "summary": {
+        "matches": 144,
+        "wins": 62,
+        "losses": 11,
+        "draws": 71,
+        "winRate": 0.4305555555555556,
+        "scoreRate": 0.6770833333333334,
+        "errors": 0,
+        "selfHits": 2,
+        "shots": 3743,
+        "hits": 58,
+        "accuracy": 0.015495591771306438,
+        "meanSeconds": 59.78402777777777
+      }
+    }
+  },
+  "holdout": {
+    "opponent": "prototype",
+    "summary": {
+      "matches": 120,
+      "wins": 119,
+      "losses": 0,
+      "draws": 1,
+      "winRate": 0.9916666666666667,
+      "scoreRate": 0.9958333333333333,
+      "errors": 0,
+      "selfHits": 0,
+      "shots": 1928,
+      "hits": 149,
+      "accuracy": 0.07728215767634855,
+      "meanSeconds": 58.05749999999999
+    },
+    "seeds": [
+      3666241312,
+      3666241321
+    ],
+    "source": "training/holdout-2026-12-13T17-42-41-319Z.json",
+    "freeze": "training/holdout-2026-12-13T17-42-41-319Z-freeze.json",
+    "frozenSha256": "98e56625dc304a856b02aca723331c4c0c6a99d67acda14debcd7208b7609319",
+    "opponentSha256": "d2cb0300900961fbddc48a28138dbe3814f90626a5d9cfc22c372339571a1cc1",
+    "frozenAt": "2026-12-13T17:42:41.320Z",
+    "pairedStarts": true,
+    "balancedControllerSlots": true
+  },
+  "additionalHoldouts": [
+    {
+      "opponent": "guard",
+      "summary": {
+        "matches": 120,
+        "wins": 120,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "scoreRate": 1,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 614,
+        "hits": 218,
+        "accuracy": 0.3550488599348534,
+        "meanSeconds": 38.967222222222226
+      },
+      "seeds": [
+        3348620983,
+        3348620992
+      ],
+      "source": "training/holdout-2026-12-13T17-42-43-304Z.json",
+      "freeze": "training/holdout-2026-12-13T17-42-43-304Z-freeze.json",
+      "frozenSha256": "98e56625dc304a856b02aca723331c4c0c6a99d67acda14debcd7208b7609319",
+      "opponentSha256": "254c16ef1c8109772be63fbbf69c901d3759c47ac693b06e575a245b20ed8b78",
+      "frozenAt": "2026-12-13T17:42:43.304Z",
+      "pairedStarts": true,
+      "balancedControllerSlots": true
+    }
+  ],
+  "developmentSweeps": "training/sweeps.json",
+  "trainingLog": "training/training-log.md",
+  "tools": [
+    "training/tools/devbench.mjs",
+    "training/tools/shotlog.mjs",
+    "training/tools/diagnose.mjs",
+    "training/tools/profile.mjs",
+    "training/tools/build-report.mjs"
+  ],
+  "limitations": [
+    "Evaluated only against the three hand-coded references (Prototype, Guard, Baseline) and this bot's own snapshots. No Astra duel was run, keeping the blind comparison available; no human-play evaluation was done.",
+    "Parameters were tuned mainly against Prototype. The 145 px level-HP range exploits Prototype's 220 px range keeping; head-to-head against its own v4 snapshot the final v5 is about even (50.3% on validation seeds), so the last increment mainly helps against Prototype.",
+    "Held-out evidence is 120 matches per opponent on one random 10-seed block each; the 99.6% Prototype score rate is a limited benchmark, not proof that the bot is unbeatable.",
+    "Between strong dodgers most rounds time out 3-3: in self-play accuracy is 0.5-1.5% and draws are 50-70% of matches.",
+    "Opponent dodge adaptation is learned online within a single match and resets every round.",
+    "Heavier than the reference bots: about 3.4 ms mean / 7.4 ms p99 per 10 Hz decision in Node on a heavily shared machine (rare spikes up to ~47 ms).",
+    "Model identity is self-declared by the authoring agent (running as Claude Opus 5.5 in this session); the manifest cannot authenticate it. The game never calls a model."
+  ],
+  "notes": [
+    "Frozen holdout vs Prototype (seeds 3666241312-3666241321): 119W / 0L / 1D of 120, 99.6% score rate, 0 controller errors.",
+    "Frozen holdout vs Guard (seeds 3348620983-3348620992): 120W / 0L / 0D of 120, 100.0% score rate, 0 errors.",
+    "Development path vs Prototype (seeds 1-12, 144 matches): v0 50.0%, v1 45.5%, v2 68.8%, v3 91.3%, v4 98.3%, v5 98.6%.",
+    "Five revision cycles from the shared Prototype starter by a Claude Opus 5.5 coding agent; v1 was a failed experiment kept for the record.",
+    "Not tuned on holdout results. No Astra-versus-Opus duel was run or claimed."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "composer-2-5",
+  "model": "composer-2.5",
+  "frozenAt": "2026-12-13T16:33:04.879Z",
+  "sha256": "a98f644c1713e672bf804e2289ead948c3af4724b510bb6167089fbf13f46d4a",
+  "codeFiles": [
+    {
+      "path": "bot.js",
+      "sha256": "a98f644c1713e672bf804e2289ead948c3af4724b510bb6167089fbf13f46d4a"
+    }
+  ],
+  "engine": {
+    "version": 1,
+    "purpose": "Detect accidental shared-rule changes during bot-only training. This is an integrity check, not an adversarial security boundary.",
+    "files": {
+      "src/engine.js": "e7a2020c23b557b1d0146cd919f2002317cd97211582141128d54e235f310ce7",
+      "src/runner.js": "43e6928c29e08be2907a0d6fe02cda229cb9d8b793163ca506af7924c2e2b2ec",
+      "src/bot-contract.js": "8a73a7cc527f4a29a7210f6a94ee2e5380f57a94e6c5032ca4b19defa18133fc"
+    }
+  },
+  "opponent": "prototype",
+  "opponentSha256": "d2cb0300900961fbddc48a28138dbe3814f90626a5d9cfc22c372339571a1cc1",
+  "opponentCodeFiles": [
+    {
+      "path": "bot.js",
+      "sha256": "d2cb0300900961fbddc48a28138dbe3814f90626a5d9cfc22c372339571a1cc1"
+    }
+  ],
+  "seeds": [
+    2901827248,
+    2901827257
+  ],
+  "pairedStarts": true,
+  "balancedControllerSlots": true,
+  "rule": "Do not revise this candidate using the held-out results. A new revision requires fresh untouched seeds."
+}

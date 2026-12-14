@@ -1,0 +1,236 @@
+{
+  "controllerId": "gemini-4-neon",
+  "model": "gemini-4-neon",
+  "stage": "Frozen candidate validated on held-out seeds",
+  "sha256": "5bcb4c9135000861bcce496c9987f0583809c0a5dd02f9f09010fa99ffcc51fb",
+  "iterations": [
+    {
+      "version": "v0-starter",
+      "sha256": "b29d46c4f3b025ffa4c5ecc518469c61e5607e882b90bf2a2602b5a0ab54421d",
+      "changes": "Unmodified Prototype v2 starter baseline.",
+      "resultFile": "training/v0-prototype.json",
+      "guardResultFile": "training/v0-guard.json",
+      "summary": {
+        "matches": 144,
+        "wins": 53,
+        "losses": 53,
+        "draws": 38,
+        "scoreRate": 0.5,
+        "errors": 0,
+        "selfHits": 18
+      }
+    },
+    {
+      "version": "v1",
+      "sha256": "2ffcb45531b33f96cf40ff5441fe0f1948f8e55c4232042dcd0b24fe9d825c5d",
+      "changes": "Added exact wall-sliding tank simulation, 2-stage bullet-evasion lookahead with escape-room scoring, cached visibility-graph pathfinding, 1-bounce mirror bank shots, self-hit rejection, and HP-aware spacing.",
+      "resultFile": "training/v1-prototype.json",
+      "guardResultFile": "training/v1-guard.json",
+      "summary": {
+        "matches": 144,
+        "wins": 89,
+        "losses": 12,
+        "draws": 43,
+        "scoreRate": 0.7673611111111112,
+        "errors": 0,
+        "selfHits": 0
+      }
+    },
+    {
+      "version": "v2",
+      "sha256": "860404adc0d4e0b3c70418af7331c9bf6e9fd5741ac49ad1cfc17852f045eab7",
+      "changes": "Added corner face-check protection, stronger close-range soft muzzle threat, opponent prediction tables, and 2-bounce cover fan search. Cut losses from 12 to 2 but became overly passive at mid-range (61 draws).",
+      "resultFile": "training/v2-prototype.json",
+      "guardResultFile": "training/v2-guard.json",
+      "summary": {
+        "matches": 144,
+        "wins": 81,
+        "losses": 2,
+        "draws": 61,
+        "scoreRate": 0.7743055555555556,
+        "errors": 0,
+        "selfHits": 2
+      }
+    },
+    {
+      "version": "v3",
+      "sha256": "2c0ebcb74199dfbcbf2390ee21404eb3e57e7fa9f489c083081bd5ddbeaa9088",
+      "changes": "Added tempo hit-and-fade surge on enemy cooldown, ring-cutting wall-herding, 3-step Phase 2 evasion (1.25s), 3.0s self-hit safety, and 3-tick bait hold.",
+      "resultFile": "training/v3-prototype.json",
+      "guardResultFile": "training/v3-guard.json",
+      "summary": {
+        "matches": 144,
+        "wins": 126,
+        "losses": 2,
+        "draws": 16,
+        "scoreRate": 0.9305555555555556,
+        "errors": 0,
+        "selfHits": 0
+      }
+    },
+    {
+      "version": "v4",
+      "sha256": "dc8cbab29f60973d677ab792c0dbef58954c483e93513614789c6d850a1b6818",
+      "changes": "Added minimax escape-minimizing aiming over 9 opponent escape branches (0.05s lag + active bullets + walls), simultaneous-arrival bank-first crossfire combos, anti-wall-pin safety, and empty-gun urgent minSep fix. Reached 0 losses and 0 self-hits.",
+      "resultFile": "training/v4-prototype.json",
+      "guardResultFile": "training/v4-guard.json",
+      "summary": {
+        "matches": 144,
+        "wins": 136,
+        "losses": 0,
+        "draws": 8,
+        "scoreRate": 0.9722222222222222,
+        "errors": 0,
+        "selfHits": 0
+      }
+    },
+    {
+      "version": "v5",
+      "sha256": "94e2c0f2d7d397ffae14386599acc1e14c9376bb81ac385d65820a780fc26784",
+      "changes": "Regressed experiment: removed closeBehindCorner and behind-wall minSep to eliminate pillar stalls; raised hits to 234 but caused corner face-checking (6 losses, 3 self-hits). Reverted.",
+      "resultFile": "training/v5-prototype.json",
+      "guardResultFile": "training/v5-guard.json",
+      "summary": {
+        "matches": 144,
+        "wins": 116,
+        "losses": 6,
+        "draws": 22,
+        "scoreRate": 0.8819444444444444,
+        "errors": 0,
+        "selfHits": 3
+      }
+    },
+    {
+      "version": "v6",
+      "sha256": "c2dc7c8ed090e99c2400645f5b7336a045a911ce314545725bb01618c34938c5",
+      "changes": "Regressed experiment: restored v4 defense plus 2.0s stall breaker, lockedBankAngle, cooldown>0.36 pre-aim skip, and minSep=140. Early pre-aim skip hurt checkmate follow-ups (13 draws).",
+      "resultFile": "training/v6-prototype.json",
+      "guardResultFile": "training/v6-guard.json",
+      "summary": {
+        "matches": 144,
+        "wins": 131,
+        "losses": 0,
+        "draws": 13,
+        "scoreRate": 0.9548611111111112,
+        "errors": 0,
+        "selfHits": 0
+      }
+    },
+    {
+      "version": "v7",
+      "sha256": "e7f633c68430b6785b3b4c3a0fe09ca5cdc1451520ad3a156f64e2d6e7ccbb36",
+      "changes": "Regressed experiment: v4 base with Doppler minSep, 3.5s stall breaker, lockedBankAngle, and cooldown>0.42 pre-aim skip. Lost head-to-head vs v4 and regressed to 132W/1L/11D.",
+      "resultFile": "training/v7-prototype.json",
+      "guardResultFile": "training/v7-guard.json",
+      "summary": {
+        "matches": 144,
+        "wins": 132,
+        "losses": 1,
+        "draws": 11,
+        "scoreRate": 0.9548611111111112,
+        "errors": 0,
+        "selfHits": 1
+      }
+    },
+    {
+      "version": "v8",
+      "sha256": "350df50373d28d6d276162007e391b354bf2160e6aba86766157f19aebf206a0",
+      "changes": "Regressed experiment: restored full-tick minimax pre-aim and removed lockedBankAngle, but 3.5s sightline timer and vApproach>45 rushBonus backed away prematurely (124W/0L/20D on 1:12; 134W/1L/9D on 13:24).",
+      "resultFile": "training/v8-prototype.json",
+      "guardResultFile": "training/v8-guard.json",
+      "summary": {
+        "matches": 144,
+        "wins": 124,
+        "losses": 0,
+        "draws": 20,
+        "scoreRate": 0.9305555555555556,
+        "errors": 0,
+        "selfHits": 0
+      }
+    },
+    {
+      "version": "v9",
+      "sha256": "5bcb4c9135000861bcce496c9987f0583809c0a5dd02f9f09010fa99ffcc51fb",
+      "changes": "Final selected candidate: clean v4 base with zero-allocation segMinDistSqSpan and displacement-pinned behind-wall deadlock breaker (<36u over >=2.5s behind cover relaxes behind-wall minSep only). Matched v4 on 1:12 (136W/0L/8D, 0 self-hits) while breaking pillars stall, improved 13:24 vs prototype to 140W/0L/4D (98.61%), and scored 144W/0L/0D vs both guard and baseline.",
+      "resultFile": "training/v9-prototype.json",
+      "guardResultFile": "training/v9-guard.json",
+      "extendedResultFile": "training/v9-prototype-13-24.json",
+      "baselineResultFile": "training/v9-baseline.json",
+      "summary": {
+        "matches": 144,
+        "wins": 136,
+        "losses": 0,
+        "draws": 8,
+        "scoreRate": 0.9722222222222222,
+        "errors": 0,
+        "selfHits": 0
+      }
+    }
+  ],
+  "summary": {
+    "matches": 144,
+    "wins": 136,
+    "losses": 0,
+    "draws": 8,
+    "winRate": 0.9444444444444444,
+    "scoreRate": 0.9722222222222222,
+    "errors": 0,
+    "selfHits": 0,
+    "shots": 9625,
+    "hits": 184,
+    "accuracy": 0.019116883116883115,
+    "meanSeconds": 58.491087962962965
+  },
+  "holdout": {
+    "opponent": "prototype",
+    "seeds": [
+      3512343797,
+      3512343806
+    ],
+    "source": "training/holdout-2026-12-13T17-34-55-187Z.json",
+    "freeze": "training/holdout-2026-12-13T17-34-55-187Z-freeze.json",
+    "summary": {
+      "matches": 120,
+      "wins": 115,
+      "losses": 0,
+      "draws": 5,
+      "winRate": 0.9583333333333334,
+      "scoreRate": 0.9791666666666666,
+      "errors": 0,
+      "selfHits": 0,
+      "shots": 8059,
+      "hits": 149,
+      "accuracy": 0.018488646234024072,
+      "meanSeconds": 58.4313888888889
+    }
+  },
+  "secondaryHoldout": {
+    "opponent": "guard",
+    "seeds": [
+      431363530,
+      431363539
+    ],
+    "source": "training/holdout-2026-12-13T17-35-44-523Z.json",
+    "freeze": "training/holdout-2026-12-13T17-35-44-523Z-freeze.json",
+    "summary": {
+      "matches": 120,
+      "wins": 120,
+      "losses": 0,
+      "draws": 0,
+      "winRate": 1,
+      "scoreRate": 1,
+      "errors": 0,
+      "selfHits": 0,
+      "shots": 3224,
+      "hits": 318,
+      "accuracy": 0.09863523573200993,
+      "meanSeconds": 24.053611111111103
+    }
+  },
+  "notes": [
+    "Training was performed strictly against reference opponents (prototype, guard, baseline) and prior internal snapshots; Astra strategy source was never inspected.",
+    "Frozen held-out vs prototype (seeds 3512343797:3512343806, 120 balanced matches): 115W / 0L / 5D (97.92% score rate, 0 errors, 0 self-hits). Per-map: foundry 39-0-1, crossfire 38-0-2, pillars 38-0-2.",
+    "Frozen held-out vs guard (seeds 431363530:431363539, 120 balanced matches): 120W / 0L / 0D (100.00% score rate, 0 errors, 0 self-hits).",
+    "Limitations: (1) Primarily tuned against reference opponents and internal snapshots; untested against unseen third-party or Astra controllers. (2) High-evasion matchups run close to the 60s limit (mean ~58.4s vs prototype) with ~2-6% active 3-3 timeout draws and a rare crossfire pillar-stall case (1 of 288 dev matches; 0 of 120 held-out). (3) Per-tick minimax ray-tracing + 17x9 movement lookahead is heavier in CPU than simple heuristic bots (~2.5-3.0 matches/s in headless eval vs prototype, still real-time safe at 10 Hz in browser)."
+  ]
+}

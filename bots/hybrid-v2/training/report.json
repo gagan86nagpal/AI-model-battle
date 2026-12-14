@@ -1,0 +1,480 @@
+{
+  "controllerId": "hybrid-v2",
+  "model": "claude-opus-5.5",
+  "stage": "Frozen candidate evaluated on untouched seeds: final duel vs hybrid-gemini, physics-audited round robin and four frozen holdouts",
+  "sha256": "1289ca515a416a01859f2e75b25d8622c684bf4b8cef7a3f4b4613a335caa597",
+  "derivedFrom": [
+    "hybrid-gemini"
+  ],
+  "iterations": [
+    {
+      "version": "v1",
+      "sha256": "1ad4d57dbe0fe370b2ecbf7cf9460999aec0ee77effff0301a34a656955084a8",
+      "changes": "Started from hybrid-gemini's bot.js. Added (1) an exact dodge safety layer: when bullets threaten, the heuristic move is accepted only if an exact-physics search (engine bullet bounces, 10 Hz movement plans, 16 directions plus stop) still finds an escape after it, otherwise the next-best candidate move is tried; (2) an exact checkmate finder that fires when no escape exists for the opponent continuing its current heading this tick, after a self-safety check; (3) every tuning constant exposed in an exported CONFIG with a dev-only config override.",
+      "devResults": [
+        {
+          "source": "training/dev/ablation-2.json",
+          "seeds": [
+            1,
+            12
+          ],
+          "label": "v2 (continue+sweep)",
+          "config": {},
+          "scoreRate": 0.5960648148148148,
+          "perOpponent": {
+            "hybrid-gemini": {
+              "matches": 144,
+              "wins": 17,
+              "losses": 10,
+              "draws": 117,
+              "scoreRate": 0.5243055555555556
+            },
+            "gemini-4-neon": {
+              "matches": 144,
+              "wins": 45,
+              "losses": 21,
+              "draws": 78,
+              "scoreRate": 0.5833333333333334
+            },
+            "opus-5-5": {
+              "matches": 144,
+              "wins": 58,
+              "losses": 6,
+              "draws": 80,
+              "scoreRate": 0.6805555555555556
+            }
+          }
+        },
+        {
+          "source": "training/dev/sweep-1.json",
+          "seeds": [
+            13,
+            24
+          ],
+          "label": "base",
+          "config": {},
+          "scoreRate": 0.5914351851851852,
+          "perOpponent": {
+            "hybrid-gemini": {
+              "matches": 144,
+              "wins": 25,
+              "losses": 23,
+              "draws": 96,
+              "scoreRate": 0.5069444444444444
+            },
+            "gemini-4-neon": {
+              "matches": 144,
+              "wins": 47,
+              "losses": 23,
+              "draws": 74,
+              "scoreRate": 0.5833333333333334
+            },
+            "opus-5-5": {
+              "matches": 144,
+              "wins": 60,
+              "losses": 7,
+              "draws": 77,
+              "scoreRate": 0.6840277777777778
+            }
+          }
+        },
+        {
+          "source": "training/dev/sweep-2.json",
+          "seeds": [
+            25,
+            36
+          ],
+          "label": "base",
+          "config": {},
+          "scoreRate": 0.6053240740740741,
+          "perOpponent": {
+            "hybrid-gemini": {
+              "matches": 144,
+              "wins": 16,
+              "losses": 14,
+              "draws": 114,
+              "scoreRate": 0.5069444444444444
+            },
+            "gemini-4-neon": {
+              "matches": 144,
+              "wins": 60,
+              "losses": 13,
+              "draws": 71,
+              "scoreRate": 0.6631944444444444
+            },
+            "opus-5-5": {
+              "matches": 144,
+              "wins": 51,
+              "losses": 9,
+              "draws": 84,
+              "scoreRate": 0.6458333333333334
+            }
+          }
+        },
+        {
+          "source": "training/dev/confirm-1.json",
+          "seeds": [
+            37,
+            72
+          ],
+          "label": "base",
+          "config": {},
+          "scoreRate": 0.6006944444444444,
+          "perOpponent": {
+            "hybrid-gemini": {
+              "matches": 432,
+              "wins": 45,
+              "losses": 23,
+              "draws": 364,
+              "scoreRate": 0.5254629629629629
+            },
+            "gemini-4-neon": {
+              "matches": 432,
+              "wins": 150,
+              "losses": 48,
+              "draws": 234,
+              "scoreRate": 0.6180555555555556
+            },
+            "opus-5-5": {
+              "matches": 432,
+              "wins": 153,
+              "losses": 16,
+              "draws": 263,
+              "scoreRate": 0.6585648148148148
+            }
+          }
+        }
+      ]
+    },
+    {
+      "version": "v2",
+      "sha256": "1289ca515a416a01859f2e75b25d8622c684bf4b8cef7a3f4b4613a335caa597",
+      "changes": "Tuned CONFIG on dev seeds 1-72 with a 16-variant coordinate sweep, a 12-variant combination sweep and a 4-variant confirmation run. Only one change held up: fire only when the opponent has fewer escape routes (allowedEven 3->2, allowedEvenUrgent 4->3, allowedBehind 3->2, allowedBehindUrgent 5->4). Closer ranges, threat-weight and strafe changes were within noise and were not adopted.",
+      "devResults": [
+        {
+          "source": "training/dev/sweep-1.json",
+          "seeds": [
+            13,
+            24
+          ],
+          "label": "allow-1",
+          "config": {
+            "allowedEven": 2,
+            "allowedEvenUrgent": 3,
+            "allowedBehind": 2,
+            "allowedBehindUrgent": 4
+          },
+          "scoreRate": 0.6273148148148148,
+          "perOpponent": {
+            "hybrid-gemini": {
+              "matches": 144,
+              "wins": 22,
+              "losses": 12,
+              "draws": 110,
+              "scoreRate": 0.5347222222222222
+            },
+            "gemini-4-neon": {
+              "matches": 144,
+              "wins": 54,
+              "losses": 16,
+              "draws": 74,
+              "scoreRate": 0.6319444444444444
+            },
+            "opus-5-5": {
+              "matches": 144,
+              "wins": 66,
+              "losses": 4,
+              "draws": 74,
+              "scoreRate": 0.7152777777777778
+            }
+          }
+        },
+        {
+          "source": "training/dev/sweep-2.json",
+          "seeds": [
+            25,
+            36
+          ],
+          "label": "allow-1",
+          "config": {
+            "allowedEven": 2,
+            "allowedEvenUrgent": 3,
+            "allowedBehind": 2,
+            "allowedBehindUrgent": 4
+          },
+          "scoreRate": 0.5960648148148148,
+          "perOpponent": {
+            "hybrid-gemini": {
+              "matches": 144,
+              "wins": 20,
+              "losses": 7,
+              "draws": 117,
+              "scoreRate": 0.5451388888888888
+            },
+            "gemini-4-neon": {
+              "matches": 144,
+              "wins": 45,
+              "losses": 19,
+              "draws": 80,
+              "scoreRate": 0.5902777777777778
+            },
+            "opus-5-5": {
+              "matches": 144,
+              "wins": 52,
+              "losses": 8,
+              "draws": 84,
+              "scoreRate": 0.6527777777777778
+            }
+          }
+        },
+        {
+          "source": "training/dev/confirm-1.json",
+          "seeds": [
+            37,
+            72
+          ],
+          "label": "allow-1",
+          "config": {
+            "allowedEven": 2,
+            "allowedEvenUrgent": 3,
+            "allowedBehind": 2,
+            "allowedBehindUrgent": 4
+          },
+          "scoreRate": 0.6130401234567902,
+          "perOpponent": {
+            "hybrid-gemini": {
+              "matches": 432,
+              "wins": 56,
+              "losses": 27,
+              "draws": 349,
+              "scoreRate": 0.5335648148148148
+            },
+            "gemini-4-neon": {
+              "matches": 432,
+              "wins": 151,
+              "losses": 44,
+              "draws": 237,
+              "scoreRate": 0.6238425925925926
+            },
+            "opus-5-5": {
+              "matches": 432,
+              "wins": 165,
+              "losses": 8,
+              "draws": 259,
+              "scoreRate": 0.6817129629629629
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "matches": 2400,
+    "wins": 301,
+    "losses": 166,
+    "draws": 1933,
+    "winRate": 0.12541666666666668,
+    "scoreRate": 0.528125,
+    "errors": 0
+  },
+  "summaryNote": "Final duel vs hybrid-gemini on untouched seeds 1500001:1500200: three maps, paired starts, both controller slots, 60 s matches.",
+  "holdout": {
+    "opponent": "hybrid-gemini",
+    "seeds": [
+      611598397,
+      611598406
+    ],
+    "source": "training/holdout-2026-12-14T03-04-31-730Z.json",
+    "freeze": "training/holdout-2026-12-14T03-04-31-730Z-freeze.json",
+    "summary": {
+      "matches": 120,
+      "wins": 22,
+      "losses": 8,
+      "draws": 90,
+      "winRate": 0.18333333333333332,
+      "scoreRate": 0.5583333333333333,
+      "errors": 0,
+      "selfHits": 0,
+      "shots": 1918,
+      "hits": 22,
+      "accuracy": 0.011470281543274244,
+      "meanSeconds": 60
+    }
+  },
+  "secondaryHoldout": {
+    "opponent": "gemini-4-neon",
+    "seeds": [
+      1878530841,
+      1878530850
+    ],
+    "source": "training/holdout-2026-12-14T03-04-33-072Z.json",
+    "freeze": "training/holdout-2026-12-14T03-04-33-072Z-freeze.json",
+    "summary": {
+      "matches": 120,
+      "wins": 47,
+      "losses": 13,
+      "draws": 60,
+      "winRate": 0.39166666666666666,
+      "scoreRate": 0.6416666666666667,
+      "errors": 0,
+      "selfHits": 0,
+      "shots": 4734,
+      "hits": 61,
+      "accuracy": 0.012885509083227715,
+      "meanSeconds": 60
+    }
+  },
+  "tertiaryHoldout": {
+    "opponent": "opus-5-5",
+    "seeds": [
+      2565575585,
+      2565575594
+    ],
+    "source": "training/holdout-2026-12-14T03-04-34-240Z.json",
+    "freeze": "training/holdout-2026-12-14T03-04-34-240Z-freeze.json",
+    "summary": {
+      "matches": 120,
+      "wins": 44,
+      "losses": 3,
+      "draws": 73,
+      "winRate": 0.36666666666666664,
+      "scoreRate": 0.6708333333333333,
+      "errors": 0,
+      "selfHits": 0,
+      "shots": 3658,
+      "hits": 40,
+      "accuracy": 0.010934937124111536,
+      "meanSeconds": 60
+    }
+  },
+  "quaternaryHoldout": {
+    "opponent": "prototype",
+    "seeds": [
+      1454199897,
+      1454199906
+    ],
+    "source": "training/holdout-2026-12-14T03-04-35-459Z.json",
+    "freeze": "training/holdout-2026-12-14T03-04-35-459Z-freeze.json",
+    "summary": {
+      "matches": 120,
+      "wins": 118,
+      "losses": 0,
+      "draws": 2,
+      "winRate": 0.9833333333333333,
+      "scoreRate": 0.9916666666666667,
+      "errors": 0,
+      "selfHits": 0,
+      "shots": 2333,
+      "hits": 220,
+      "accuracy": 0.09429918559794256,
+      "meanSeconds": 54.437638888888905
+    }
+  },
+  "finalDuel": {
+    "source": "training/judge-final-duel-1500001-1500200.json",
+    "seeds": [
+      1500001,
+      1500200
+    ],
+    "maps": [
+      "foundry",
+      "crossfire",
+      "pillars"
+    ],
+    "duration": 60,
+    "opponent": "hybrid-gemini",
+    "summary": {
+      "matches": 2400,
+      "wins": 301,
+      "losses": 166,
+      "draws": 1933,
+      "winRate": 0.12541666666666668,
+      "scoreRate": 0.528125,
+      "errors": 0
+    }
+  },
+  "physicsAudit": {
+    "source": "training/audit-roundrobin-v2.json",
+    "previousSource": "training/audit-roundrobin-v1.json",
+    "seeds": [
+      1600001,
+      1600008
+    ],
+    "entrants": [
+      "hybrid-v2",
+      "hybrid-gemini",
+      "opus-5-5",
+      "gemini-4-neon",
+      "cursor-grok-4-6",
+      "grok-4-7",
+      "gpt-6-2-sol",
+      "astra",
+      "prototype",
+      "composer-2-5"
+    ],
+    "rank": 1,
+    "definitions": {
+      "avoidableHitTaken": "A hit where an escape plan existed from the first decision tick at which the bullet was visible.",
+      "forcedHitTaken": "A hit with no escape plan from the first decision tick at which the bullet was visible.",
+      "forcedShot": "A shot after which the opponent had no escape plan, while one existed without it.",
+      "opportunity": "A decision tick with a ready gun where some turret-reachable angle, fired on the first ready frame, would have been a forced shot.",
+      "regret": "Avoidable hits taken + self-hits + missed opportunities, per match."
+    },
+    "hybrid-v2": {
+      "id": "hybrid-v2",
+      "matches": 864,
+      "scoreRate": 0.8478,
+      "wins": 629,
+      "losses": 28,
+      "draws": 207,
+      "hitsDealtPerMatch": 1.285,
+      "hitsTakenPerMatch": 0.066,
+      "selfHitsPerMatch": 0,
+      "avoidableHitsTakenPerMatch": 0.003,
+      "avoidableShareOfHitsTaken": 0.053,
+      "forcedHitsTakenPerMatch": 0.063,
+      "shotsPerMatch": 23.508,
+      "forcedShotsPerMatch": 0.399,
+      "forcedShotShare": 0.017,
+      "opportunitiesPerMatch": 0.593,
+      "captureRate": 0.58,
+      "missedCheckmatesPerMatch": 0.249,
+      "regretPerMatch": 0.252,
+      "unknownChecks": 0
+    },
+    "hybrid-gemini": {
+      "id": "hybrid-gemini",
+      "matches": 864,
+      "scoreRate": 0.8142,
+      "wins": 591,
+      "losses": 48,
+      "draws": 225,
+      "hitsDealtPerMatch": 1.213,
+      "hitsTakenPerMatch": 0.11,
+      "selfHitsPerMatch": 0,
+      "avoidableHitsTakenPerMatch": 0.052,
+      "avoidableShareOfHitsTaken": 0.474,
+      "forcedHitsTakenPerMatch": 0.058,
+      "shotsPerMatch": 26.054,
+      "forcedShotsPerMatch": 0.256,
+      "forcedShotShare": 0.0098,
+      "opportunitiesPerMatch": 0.727,
+      "captureRate": 0.301,
+      "missedCheckmatesPerMatch": 0.508,
+      "regretPerMatch": 0.56,
+      "unknownChecks": 0
+    }
+  },
+  "notes": [
+    "Coding agent: Claude Opus 5.5 (self-declared label, not a live API call). There is no machine-learning training; \"iterations\" are code changes and parameter tuning evaluated by simulation.",
+    "Derived from hybrid-gemini, whose bot.js was written by a Gemini 4 Neon subagent from opus-5-5 and gemini-4-neon with the human's authorization. No other bot's source was read for this revision.",
+    "Final duel vs hybrid-gemini (seeds 1500001:1500200): 301W / 166L / 1933D (52.81%) over 2400 matches, 0 controller errors.",
+    "Frozen holdout vs hybrid-gemini (seeds 611598397:611598406): 22W / 8L / 90D (55.83%), 0 errors, 0 self-hits.",
+    "Frozen holdout vs gemini-4-neon (seeds 1878530841:1878530850): 47W / 13L / 60D (64.17%), 0 errors, 0 self-hits.",
+    "Frozen holdout vs opus-5-5 (seeds 2565575585:2565575594): 44W / 3L / 73D (67.08%), 0 errors, 0 self-hits.",
+    "Frozen holdout vs prototype (seeds 1454199897:1454199906): 118W / 0L / 2D (99.17%), 0 errors, 0 self-hits.",
+    "Physics audit (seeds 1600001:1600008, 864 matches per bot, rank 1 of 10): avoidable hits taken per match 0.003 vs 0.052 for hybrid-gemini; hits taken 0.066 vs 0.11; regret 0.252 vs 0.56.",
+    "Ablation on dev seeds 1-12 (training/dev/ablation-*.json): the exact dodge layer accounts for the score gain (+3.5 points vs the same code with both layers off). The checkmate finder has no measurable effect on score rate and is kept because it never hurt. The audit shows capture rate rising from about 30% to 58%; that rise has not been attributed between the checkmate finder and the stricter v2 firing thresholds.",
+    "Limitations: (1) Against hybrid-gemini about 80% of matches are draws; the edge is in decisive games (about 1.8 wins per loss). (2) The escape search ignores bullets fired in the future and replays the opponent open-loop, so it cannot prevent every forced hit. (3) Mean decision time is about 1 ms (about 0.6 ms for hybrid-gemini); worst case is about 20 ms, which is real-time safe at 10 Hz. (4) Not tested against controllers outside this package."
+  ]
+}

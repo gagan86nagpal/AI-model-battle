@@ -1,0 +1,61 @@
+{
+  "note": "Parameter and feature sweeps run against prototype with paired spawns and both controller slots. Counts are from the live evaluator, not estimates.",
+  "maps": ["foundry", "crossfire", "pillars"],
+  "protocol": "12 matches per seed (3 maps x 2 spawns x 2 slots)",
+  "sweeps": [
+    {
+      "file": "sweep.mjs",
+      "seeds": [1, 6],
+      "results": [
+        {"name": "v2-base", "wins": 48, "losses": 12, "draws": 12, "scoreRate": 0.75},
+        {"name": "close-lowlead", "wins": 34, "losses": 26, "draws": 12, "scoreRate": 0.5556},
+        {"name": "closer", "wins": 41, "losses": 20, "draws": 11, "scoreRate": 0.6458},
+        {"name": "proto-tight", "wins": 26, "losses": 20, "draws": 26, "scoreRate": 0.5417},
+        {"name": "mid-40", "wins": 39, "losses": 11, "draws": 22, "scoreRate": 0.6944},
+        {"name": "far-dodge", "wins": 38, "losses": 12, "draws": 22, "scoreRate": 0.6806},
+        {"name": "press-36", "wins": 44, "losses": 14, "draws": 14, "scoreRate": 0.7083},
+        {"name": "lead25-r170", "wins": 31, "losses": 24, "draws": 17, "scoreRate": 0.5486}
+      ]
+    },
+    {
+      "file": "sweep2.mjs",
+      "seeds": [1, 8],
+      "results": [
+        {"name": "v2-base", "wins": 62, "losses": 17, "draws": 17, "scoreRate": 0.7344},
+        {"name": "d38", "wins": 63, "losses": 18, "draws": 15, "scoreRate": 0.7344},
+        {"name": "w2300", "wins": 56, "losses": 11, "draws": 29, "scoreRate": 0.7344}
+      ]
+    },
+    {
+      "file": "sweep-features.mjs",
+      "seeds": [1, 8],
+      "best": "intentStrafe 59/10/27 score 0.7552 vs v2-core 62/17/17 score 0.7344"
+    },
+    {
+      "file": "sweep-intent.mjs",
+      "seeds": [1, 12],
+      "best": "intent-d38 and intent-fire08 both 0.7535 vs v2-core 0.7361"
+    },
+    {
+      "file": "sweep-combo.mjs",
+      "seeds": [1, 12],
+      "best": "intent-all (intentStrafe, danger 38, fireAlign 0.08, strafe 0.9) 101/10/33 score 0.816"
+    },
+    {
+      "file": "sweep-v5.mjs",
+      "seeds": [1, 24],
+      "results": [
+        {"name": "v4", "wins": 185, "losses": 30, "draws": 73, "scoreRate": 0.7691},
+        {"name": "bounceGuard", "wins": 184, "losses": 28, "draws": 76, "scoreRate": 0.7708},
+        {"name": "ownBias", "wins": 185, "losses": 29, "draws": 74, "scoreRate": 0.7708, "selfHits": 24},
+        {"name": "stalemate", "wins": 200, "losses": 39, "draws": 49, "scoreRate": 0.7795},
+        {"name": "crosshair", "wins": 177, "losses": 34, "draws": 77, "scoreRate": 0.7483}
+      ]
+    },
+    {
+      "file": "sweep-v5b.mjs",
+      "seedsSplit": true,
+      "selected": "ownBias+bounceGuard: seeds 1-12 89/15/40 (0.757), seeds 13-24 98/14/32 (0.792), overall 187/29/72 (0.7743). Chosen over raw v4 because it generalized better on 13-24 and vs guard."
+    }
+  ]
+}

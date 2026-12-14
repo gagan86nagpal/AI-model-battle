@@ -1,0 +1,54 @@
+{
+  "createdAt": "2026-12-14T03:01:19.252Z",
+  "seeds": [
+    1500001,
+    1500200
+  ],
+  "maps": [
+    "foundry",
+    "crossfire",
+    "pillars"
+  ],
+  "duration": 60,
+  "entrants": [
+    "hybrid-gemini",
+    "hybrid-v2"
+  ],
+  "sha256": {
+    "hybrid-gemini": "971be102d1d4af8d1597c1d5efed02c101e8564bf80bc97550f230529e128b91",
+    "hybrid-v2": "1289ca515a416a01859f2e75b25d8622c684bf4b8cef7a3f4b4613a335caa597"
+  },
+  "pairs": [
+    {
+      "a": "hybrid-gemini",
+      "b": "hybrid-v2",
+      "matches": 2400,
+      "winsA": 166,
+      "winsB": 301,
+      "draws": 1933,
+      "scoreRateA": 0.471875,
+      "errors": 0
+    }
+  ],
+  "standings": [
+    {
+      "id": "hybrid-v2",
+      "played": 2400,
+      "wins": 301,
+      "losses": 166,
+      "draws": 1933,
+      "points": 1267.5,
+      "scoreRate": 0.5281
+    },
+    {
+      "id": "hybrid-gemini",
+      "played": 2400,
+      "wins": 166,
+      "losses": 301,
+      "draws": 1933,
+      "points": 1132.5,
+      "scoreRate": 0.4719
+    }
+  ],
+  "elapsedMs": 137737
+}

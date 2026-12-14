@@ -1,0 +1,172 @@
+{
+  "description": "Development sweeps run with training/tools/devbench.mjs (same playCandidateMatch protocol as scripts/evaluate.mjs: 3 maps x seeds x paired spawns x both controller slots, 60 s). Results were printed to the console and are transcribed here exactly as W-L-D and score rate. Each block lists the code state it was run against; 'config' entries are overrides of that state's CONFIG. Seeds 1:24 = 288 matches, 1:12 = 144, 1:6 = 72. Validation seeds 101:124 were only used to check selected candidates, never for sweeps. Holdout seeds were never used here.",
+  "opponents": {"prototype": "bots/prototype (reference)", "guard": "bots/guard (reference)", "baseline": "bots/baseline (reference)", "v2/v3/v4": "this bot's own history snapshots, used as self-play sparring partners"},
+  "blocks": [
+    {
+      "state": "v1 draft (exact dodge + fraction-based fire rule)",
+      "results": [
+        {"opponent": "prototype", "seeds": "1:12", "config": {}, "wld": "34-47-63", "score": 0.455},
+        {"opponent": "guard", "seeds": "1:12", "config": {}, "wld": "143-0-1", "score": 0.997}
+      ],
+      "finding": "Worse than the starter mirror. Diagnosis: every hit taken in inspected losses was a fresh shot from 120-128 px (undodgeable); fraction-of-escapes fire rule fired ~67 shots/match at 0.8% accuracy."
+    },
+    {
+      "state": "v2a draft (tactical goal grid, no-escape fire rule, close-range penalty; range 300, maxEscapes 1, maxEscapesBehind 2)",
+      "results": [
+        {"opponent": "prototype", "seeds": "1:12", "config": {}, "wld": "55-15-74", "score": 0.639},
+        {"opponent": "guard", "seeds": "1:12", "config": {}, "wld": "113-0-31", "score": 0.892},
+        {"opponent": "prototype", "seeds": "1:12", "config": {"maxEscapes": 2, "maxEscapesBehind": 3}, "wld": "62-9-73", "score": 0.684},
+        {"opponent": "prototype", "seeds": "1:12", "config": {"maxEscapes": 3, "maxEscapesBehind": 4}, "wld": "47-19-78", "score": 0.597},
+        {"opponent": "prototype", "seeds": "1:12", "config": {"maxEscapes": 0, "maxEscapesBehind": 1}, "wld": "62-19-63", "score": 0.649},
+        {"opponent": "prototype", "seeds": "1:12", "config": {"range": 250}, "wld": "59-5-80", "score": 0.688},
+        {"opponent": "prototype", "seeds": "1:12", "config": {"range": 350}, "wld": "65-11-68", "score": 0.688},
+        {"opponent": "prototype", "seeds": "1:12", "config": {"maxEscapes": 2, "maxEscapesBehind": 3, "range": 260}, "wld": "58-17-69", "score": 0.642}
+      ],
+      "finding": "Shot log (fire on every predicted hit): zero-escape shots hit 10.2% (87.5% under 150 px), all other escape counts <=1.1%. Victim log: Prototype shots fired from 75-150 px hit 28.6%; beyond 150 px <=0.5%."
+    },
+    {
+      "state": "v2a, close-range and dodge-margin sweep",
+      "results": [
+        {"opponent": "prototype", "seeds": "1:24", "config": {}, "wld": "113-23-152", "score": 0.656},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"closeCost": 400}, "wld": "124-18-146", "score": 0.684},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"closeCost": 400, "dangerRange": 220}, "wld": "131-18-139", "score": 0.696},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"safety": 5, "nearMiss": 24, "nearMissCost": 150}, "wld": "133-15-140", "score": 0.705},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"closeCost": 400, "safety": 5, "nearMiss": 24, "nearMissCost": 150}, "wld": "133-13-142", "score": 0.708, "adopted": "v2"},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"closeCost": 400, "safety": 5, "nearMiss": 24, "nearMissCost": 150, "range": 260}, "wld": "114-4-170", "score": 0.691}
+      ]
+    },
+    {
+      "state": "v3 draft feature ablation (angle sweep with bank shots; adaptive loose-fire)",
+      "results": [
+        {"opponent": "prototype", "seeds": "1:24", "config": {"sweep": false, "adaptive": false}, "wld": "133-9-146", "score": 0.715},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"sweep": true, "adaptive": false}, "wld": "138-7-143", "score": 0.727},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"sweep": false, "adaptive": true}, "wld": "132-5-151", "score": 0.720},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"sweep": true, "adaptive": true}, "wld": "147-6-135", "score": 0.745, "adopted": "v3"},
+        {"opponent": "guard", "seeds": "1:12", "config": {"sweep": false, "adaptive": false}, "wld": "105-0-39", "score": 0.865},
+        {"opponent": "guard", "seeds": "1:12", "config": {"sweep": true, "adaptive": false}, "wld": "120-0-24", "score": 0.917},
+        {"opponent": "guard", "seeds": "1:12", "config": {"sweep": false, "adaptive": true}, "wld": "128-0-16", "score": 0.944},
+        {"opponent": "guard", "seeds": "1:12", "config": {"sweep": true, "adaptive": true}, "wld": "129-0-15", "score": 0.948, "adopted": "v3"}
+      ]
+    },
+    {
+      "state": "v3 draft, escape-blocking window and margin (blockFrames default was 120)",
+      "results": [
+        {"opponent": "prototype", "seeds": "1:24", "config": {"blockFrames": 0}, "wld": "70-8-210", "score": 0.608},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"blockFrames": 30}, "wld": "145-8-135", "score": 0.738},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"blockFrames": 60}, "wld": "158-8-122", "score": 0.760, "adopted": "v3"},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"escapeMargin": 0}, "wld": "149-4-135", "score": 0.752},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"escapeMargin": 8}, "wld": "149-5-134", "score": 0.750},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"escapeMargin": 12}, "wld": "153-8-127", "score": 0.752}
+      ],
+      "finding": "With blockFrames 0 Prototype self-hits fell from ~65 to 20: our shots push it into its own ricochets. Draw analysis: 117 of 122 draws ended 3-3 (no hits either way)."
+    },
+    {
+      "state": "v3 draft, level-HP aggression (lateTime = seconds remaining when an aggressive stance starts at equal HP; lateRange/lateDanger/lateEscapes)",
+      "results": [
+        {"opponent": "prototype", "seeds": "1:24", "config": {"lateTime": 20}, "wld": "169-5-114", "score": 0.785, "note": "late stance 220/150/2"},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"lateTime": 30}, "wld": "172-3-113", "score": 0.793, "note": "late stance 220/150/2"},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"maxEscapes": 1, "lateTime": 25}, "wld": "169-5-114", "score": 0.785},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"lateTime": 20, "lateRange": 180, "lateDanger": 120, "lateEscapes": 3}, "wld": "186-11-91", "score": 0.804},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"lateTime": 30, "lateRange": 180, "lateDanger": 120, "lateEscapes": 3}, "wld": "205-16-67", "score": 0.828},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"lateTime": 30, "lateRange": 160, "lateDanger": 100, "lateEscapes": 3}, "wld": "210-27-51", "score": 0.818},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"lateTime": 30, "lateRange": 180, "lateDanger": 120, "lateEscapes": 4}, "wld": "207-8-73", "score": 0.845},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"lateTime": 30, "lateRange": 200, "lateDanger": 120, "lateEscapes": 3}, "wld": "188-8-92", "score": 0.813},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"lateTime": 40, "lateRange": 180, "lateDanger": 120, "lateEscapes": 3}, "wld": "223-14-51", "score": 0.863},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"lateTime": 60, "lateRange": 180, "lateDanger": 120, "lateEscapes": 3}, "wld": "232-19-37", "score": 0.870}
+      ],
+      "finding": "Aggression at level HP for the whole match was best, so the level-HP stance itself became range 180 / danger 120 / 3 escapes (v3)."
+    },
+    {
+      "state": "v3 (restructured stances) confirmation",
+      "results": [
+        {"opponent": "prototype", "seeds": "1:24", "config": {}, "wld": "240-7-41", "score": 0.905},
+        {"opponent": "guard", "seeds": "1:24", "config": {}, "wld": "288-0-0", "score": 1.0},
+        {"opponent": "baseline", "seeds": "1:12", "config": {}, "wld": "144-0-0", "score": 1.0}
+      ]
+    },
+    {
+      "state": "v3 stance tuning",
+      "results": [
+        {"opponent": "prototype", "seeds": "1:24", "config": {"maxEscapesAhead": 3}, "wld": "241-7-40", "score": 0.906},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"maxEscapes": 4, "maxEscapesBehind": 4}, "wld": "233-10-45", "score": 0.887},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"rangeAhead": 280, "dangerAhead": 150}, "wld": "241-7-40", "score": 0.906},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"range": 200}, "wld": "204-10-74", "score": 0.837},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"range": 160}, "wld": "259-14-15", "score": 0.925},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"range": 145}, "wld": "263-20-5", "score": 0.922},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"range": 130}, "wld": "265-17-6", "score": 0.931},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"dangerRange": 100, "dangerBehind": 100}, "wld": "243-13-32", "score": 0.899},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"range": 160, "rangeBehind": 150}, "wld": "266-8-14", "score": 0.948},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"range": 160, "closeCost": 600}, "wld": "267-8-13", "score": 0.950},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"range": 160, "dangerRange": 140, "dangerBehind": 140}, "wld": "261-7-20", "score": 0.941},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"range": 145, "dangerRange": 140, "dangerBehind": 140}, "wld": "266-5-17", "score": 0.953},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"range": 145, "dangerRange": 160, "dangerBehind": 160}, "wld": "255-5-28", "score": 0.934},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"range": 150, "dangerRange": 140, "dangerBehind": 140, "rangeBehind": 150}, "wld": "258-5-25", "score": 0.939},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"range": 150, "dangerRange": 140, "dangerBehind": 140, "rangeBehind": 150, "closeCost": 600}, "wld": "269-5-14", "score": 0.958},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"range": 145, "dangerRange": 140, "dangerBehind": 140, "closeCost": 600}, "wld": "271-3-14", "score": 0.965, "adopted": "v4"},
+        {"opponent": "v3", "seeds": "1:6", "config": {"range": 145, "dangerRange": 140, "dangerBehind": 140, "closeCost": 600}, "wld": "25-20-27", "score": 0.535},
+        {"opponent": "v3", "seeds": "1:6", "config": {"range": 150, "dangerRange": 140, "dangerBehind": 140, "rangeBehind": 150}, "wld": "20-22-30", "score": 0.486},
+        {"opponent": "v3", "seeds": "1:6", "config": {"range": 150, "dangerRange": 140, "dangerBehind": 140, "rangeBehind": 150, "closeCost": 600}, "wld": "29-13-30", "score": 0.611},
+        {"opponent": "v3", "seeds": "1:6", "config": {"range": 145, "dangerRange": 160, "dangerBehind": 160}, "wld": "19-14-39", "score": 0.535}
+      ]
+    },
+    {
+      "state": "v4 parameters before the virtual threat, validation seeds",
+      "results": [
+        {"opponent": "prototype", "seeds": "101:124", "config": {}, "wld": "267-4-17", "score": 0.957},
+        {"opponent": "guard", "seeds": "101:124", "config": {}, "wld": "288-0-0", "score": 1.0},
+        {"opponent": "baseline", "seeds": "101:112", "config": {}, "wld": "144-0-0", "score": 1.0},
+        {"opponent": "v2", "seeds": "101:112", "config": {}, "wld": "58-26-60", "score": 0.611},
+        {"opponent": "v3", "seeds": "101:112", "config": {}, "wld": "45-47-52", "score": 0.493}
+      ],
+      "finding": "Range tuning exploited Prototype but did not beat v3 head-to-head; 35 of 39 hits taken vs Prototype were direct shots fired from under 225 px."
+    },
+    {
+      "state": "v4 draft, virtual imminent-shot threat in the dodge planner",
+      "results": [
+        {"opponent": "prototype", "seeds": "1:24", "config": {"virtual": false}, "wld": "271-3-14", "score": 0.965},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"virtualLead": 0.5, "virtualWeight": 0.5}, "wld": "271-3-14", "score": 0.965},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"virtualLead": 0.5, "virtualWeight": 1}, "wld": "270-3-15", "score": 0.964},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"virtualLead": 0.5, "virtualWeight": 0.25}, "wld": "269-6-13", "score": 0.957},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"virtualLead": 0, "virtualWeight": 0.5}, "wld": "271-8-9", "score": 0.957},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"virtualLead": 1, "virtualWeight": 0.5}, "wld": "276-2-10", "score": 0.976},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"virtualLead": 0.75, "virtualWeight": 0.5}, "wld": "271-2-15", "score": 0.967},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"virtualLead": 0.75, "virtualWeight": 0.75}, "wld": "275-2-11", "score": 0.974, "adopted": "v4"},
+        {"opponent": "v3", "seeds": "1:12", "config": {"virtual": false}, "wld": "44-50-50", "score": 0.479},
+        {"opponent": "v3", "seeds": "1:12", "config": {"virtualLead": 0.5, "virtualWeight": 0.5}, "wld": "62-13-69", "score": 0.670},
+        {"opponent": "v3", "seeds": "1:12", "config": {"virtualLead": 1, "virtualWeight": 0.5}, "wld": "51-22-71", "score": 0.601},
+        {"opponent": "v3", "seeds": "1:12", "config": {"virtualLead": 0.75, "virtualWeight": 0.5}, "wld": "53-15-76", "score": 0.632},
+        {"opponent": "v3", "seeds": "1:12", "config": {"virtualLead": 0.75, "virtualWeight": 0.75}, "wld": "60-10-74", "score": 0.674, "adopted": "v4"}
+      ],
+      "finding": "Hits taken vs Prototype fell from 39 to ~15 per 288 matches; vs v3 from 47 to 17 per 144."
+    },
+    {
+      "state": "v5 draft, structural resolution (vs v4 snapshot)",
+      "results": [
+        {"opponent": "prototype", "seeds": "1:24", "config": {"firstDirections": 24}, "wld": "277-0-11", "score": 0.981},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"secondDirections": 12}, "wld": "280-1-7", "score": 0.984},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"horizonFrames": 60}, "wld": "276-1-11", "score": 0.977},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"escapeDirections": 16}, "wld": "282-0-6", "score": 0.990, "adopted": "v5"},
+        {"opponent": "v4", "seeds": "1:12", "config": {"firstDirections": 24}, "wld": "19-18-107", "score": 0.503},
+        {"opponent": "v4", "seeds": "1:12", "config": {"secondDirections": 12}, "wld": "19-20-105", "score": 0.497},
+        {"opponent": "v4", "seeds": "1:12", "config": {"horizonFrames": 60}, "wld": "20-17-107", "score": 0.510},
+        {"opponent": "v4", "seeds": "1:12", "config": {"escapeDirections": 16}, "wld": "31-11-102", "score": 0.569, "adopted": "v5"},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"maxEscapes": 2, "maxEscapesBehind": 2}, "wld": "282-0-6", "score": 0.990},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"maxEscapes": 5, "maxEscapesBehind": 5, "looseEscapes": 7, "exploreEscapes": 3}, "wld": "273-1-14", "score": 0.972},
+        {"opponent": "prototype", "seeds": "1:24", "config": {"maxEscapes": 6, "maxEscapesBehind": 6, "maxEscapesAhead": 2, "looseEscapes": 8, "exploreEscapes": 4}, "wld": "280-1-7", "score": 0.984},
+        {"opponent": "v4", "seeds": "1:12", "config": {"maxEscapes": 2, "maxEscapesBehind": 2}, "wld": "21-12-111", "score": 0.531},
+        {"opponent": "v4", "seeds": "1:12", "config": {"maxEscapes": 5, "maxEscapesBehind": 5, "looseEscapes": 7, "exploreEscapes": 3}, "wld": "21-18-105", "score": 0.510},
+        {"opponent": "v4", "seeds": "1:12", "config": {"maxEscapes": 6, "maxEscapesBehind": 6, "maxEscapesAhead": 2, "looseEscapes": 8, "exploreEscapes": 4}, "wld": "23-13-108", "score": 0.535}
+      ]
+    },
+    {
+      "state": "v5 selected candidate, validation seeds (devbench)",
+      "results": [
+        {"opponent": "prototype", "seeds": "101:124", "config": {}, "wld": "286-0-2", "score": 0.997},
+        {"opponent": "guard", "seeds": "101:124", "config": {}, "wld": "288-0-0", "score": 1.0},
+        {"opponent": "baseline", "seeds": "101:112", "config": {}, "wld": "144-0-0", "score": 1.0},
+        {"opponent": "v4", "seeds": "101:112", "config": {}, "wld": "21-20-103", "score": 0.503, "file": "v5-vs-v4-validation.json"},
+        {"opponent": "v3", "seeds": "101:112", "config": {}, "wld": "62-11-71", "score": 0.677, "file": "v5-vs-v3-validation.json"}
+      ]
+    }
+  ]
+}

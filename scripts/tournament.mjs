@@ -1,0 +1,21 @@
+import {Worker} from 'node:worker_threads';
+import {writeFile,mkdir} from 'node:fs/promises';
+import {resolve,dirname} from 'node:path';
+import {cliArgs,listBots,ROOT} from './lib/bots.mjs';
+import {verifyEngine} from './verify-engine.mjs';
+import {TournamentWorkerPool} from '../src/tournament-pool.js';
+import {runTournamentBatch} from '../src/tournament-execution.js';
+await verifyEngine();const args=cliArgs(),roster=await listBots(),ready=roster.filter(b=>b.ready);
+const ids=args.bots?args.bots.split(','):(args['include-references']==='true'?ready:ready.filter(b=>b.model&&!b.reference)).map(b=>b.id);
+if(ids.length<2)throw Error('Need at least two ready model bots. Import your additional bots, or explicitly use --include-references true for practice.');
+const participants=ids.map(id=>{const b=ready.find(b=>b.id===id);if(!b)throw Error('Bot missing/untrained: '+id);return{id:b.id,name:b.name,model:b.model,sourceHash:b.sourceHash,reference:!!b.reference};});
+if(args.execution&&!['sequential','parallel'].includes(args.execution))throw Error('execution must be sequential or parallel.');
+const workers=args.execution==='sequential'?1:Number(args.workers||2);if(!Number.isInteger(workers)||workers<1||workers>8)throw Error('workers must be 1–8.');
+const config={participants,seed:args.seed===undefined?4821:Number(args.seed),shuffle:args.shuffle!=='false',count:args.count===undefined?1:Number(args.count),maps:(args.maps||'foundry,crossfire,pillars').split(','),duration:args.duration===undefined?60:Number(args.duration)};
+const pool=new TournamentWorkerPool({size:workers,createWorker:()=>new Worker(new URL('./tournament-worker.mjs',import.meta.url)),timeoutMs:Number(args.timeout)||120000});
+const controller=new AbortController();process.once('SIGINT',()=>{controller.abort();pool.close();});const start=Date.now();let result;
+try{result=await runTournamentBatch(config,(settings,progress)=>pool.run({settings},progress),{concurrency:workers,tournamentConcurrency:workers,signal:controller.signal});}finally{pool.close();}
+await verifyEngine();const after=await listBots();for(const b of participants)if(after.find(a=>a.id===b.id)?.sourceHash!==b.sourceHash)throw Error('Bot code changed during tournament: '+b.id);
+result.execution={workers,mode:workers===1?'sequential':'parallel',elapsedMs:Date.now()-start};result.createdAt=new Date().toISOString();result.rosterType=participants.some(p=>p.reference)?'Practice / mixed reference roster':'Model bots';
+const output=resolve(args.out||resolve(ROOT,'training/tournament-results.json'));await mkdir(dirname(output),{recursive:true});await writeFile(output,JSON.stringify(result,null,2));
+console.log(JSON.stringify({output,...result.execution,summary:result.summary,errors:result.states.filter(s=>s.status==='failed').map(s=>({index:s.index,error:s.error}))},null,2));if(result.summary.failed||result.summary.cancelled)process.exitCode=1;

@@ -1,0 +1,84 @@
+{
+  "checkedAt": "2026-12-14T03:49:00.435Z",
+  "hosting": "Static-only HTTP, repository prefix /AI-model-battle/",
+  "readyModelBots": [
+    "astra",
+    "composer-2-5",
+    "cursor-grok-4-6",
+    "gemini-4-neon",
+    "gpt-6-2-sol",
+    "grok-4-7",
+    "hybrid-gemini",
+    "hybrid-v2",
+    "opus-5-5"
+  ],
+  "checks": [
+    {
+      "id": "astra",
+      "watch": true,
+      "humanOpponent": true
+    },
+    {
+      "id": "composer-2-5",
+      "watch": true,
+      "humanOpponent": true
+    },
+    {
+      "id": "cursor-grok-4-6",
+      "watch": true,
+      "humanOpponent": true
+    },
+    {
+      "id": "gemini-4-neon",
+      "watch": true,
+      "humanOpponent": true
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "watch": true,
+      "humanOpponent": true
+    },
+    {
+      "id": "grok-4-7",
+      "watch": true,
+      "humanOpponent": true
+    },
+    {
+      "id": "hybrid-gemini",
+      "watch": true,
+      "humanOpponent": true
+    },
+    {
+      "id": "hybrid-v2",
+      "watch": true,
+      "humanOpponent": true
+    },
+    {
+      "id": "opus-5-5",
+      "watch": true,
+      "humanOpponent": true
+    }
+  ],
+  "benchmarkMatches": 12,
+  "benchmarkErrors": 0,
+  "tournament": {
+    "completed": 1,
+    "failed": 0,
+    "workers": 4,
+    "fullStatesMatchPreviousLocalServer": true,
+    "replayVerified": true
+  },
+  "runtimeErrors": [],
+  "failedRequests": [],
+  "backendApiRequests": 0,
+  "mobileOverflow": false,
+  "recording": {
+    "frames": 1080,
+    "fps": 30,
+    "seconds": 36,
+    "width": 1600,
+    "height": 1080,
+    "audio": false,
+    "method": "Real browser screenshots; gameplay advanced two fixed simulation ticks per frame; two seeded match excerpts followed by the completed bracket. No generated gameplay."
+  }
+}

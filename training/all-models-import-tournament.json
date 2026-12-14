@@ -1,0 +1,3720 @@
+{
+  "version": 1,
+  "format": "double-elimination",
+  "firstTo": 3,
+  "grandFinalReset": true,
+  "config": {
+    "participants": [
+      {
+        "id": "astra",
+        "name": "Astra / Pursuit",
+        "model": "gpt-6-astra",
+        "sourceHash": "ef04af86f5f9d4147f0917b23d7068e150b83adac4f118bd0af85f799fa1794d",
+        "reference": false
+      },
+      {
+        "id": "composer-2-5",
+        "name": "Composer 2.5",
+        "model": "composer-2.5",
+        "sourceHash": "ebfa1cbb00f6ae111a2f976295ac9972f0d227986ff1e463c27d32b16bf1d395",
+        "reference": false
+      },
+      {
+        "id": "cursor-grok-4-6",
+        "name": "Cursor Grok 4.6",
+        "model": "cursor-grok-4.6",
+        "sourceHash": "d7709f842083fde1145ad720406a3aaba9caced036e81864843f4fbc485c2d46",
+        "reference": false
+      },
+      {
+        "id": "gemini-4-neon",
+        "name": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "sourceHash": "5892adc46a077485d3f165b38bf615c2f3262c0c58b178a69590efbe4001909c",
+        "reference": false
+      },
+      {
+        "id": "gpt-6-2-sol",
+        "name": "GPT 6.2 Sol",
+        "model": "gpt-6.2-sol",
+        "sourceHash": "b89c89b736c0d1d1fe314d72adbc0a23aeb599c6453e8297678b7a650f6ed49f",
+        "reference": false
+      },
+      {
+        "id": "grok-4-7",
+        "name": "Grok 4.7",
+        "model": "grok-4.7",
+        "sourceHash": "b3dc92a52f2bab098dfc0aabfb3d6502d8e0724929f070e93a076b8c31ff99d4",
+        "reference": false
+      },
+      {
+        "id": "opus-5-5",
+        "name": "Opus 5.5",
+        "model": "claude-opus-5.5",
+        "sourceHash": "6313c44f51d35994162cc67d08417ad0e36629ed47036e541c97f295ec2dcda8",
+        "reference": false
+      }
+    ],
+    "seed": 20261213,
+    "shuffle": true,
+    "count": 1,
+    "maps": [
+      "foundry",
+      "crossfire",
+      "pillars"
+    ],
+    "duration": 60
+  },
+  "states": [
+    {
+      "version": 1,
+      "index": 0,
+      "seed": 2091782889,
+      "shuffle": true,
+      "firstTo": 3,
+      "maps": [
+        "foundry",
+        "crossfire",
+        "pillars"
+      ],
+      "duration": 60,
+      "size": 8,
+      "participants": [
+        {
+          "id": "astra",
+          "name": "Astra / Pursuit",
+          "model": "gpt-6-astra",
+          "sourceHash": "ef04af86f5f9d4147f0917b23d7068e150b83adac4f118bd0af85f799fa1794d",
+          "reference": false
+        },
+        {
+          "id": "composer-2-5",
+          "name": "Composer 2.5",
+          "model": "composer-2.5",
+          "sourceHash": "ebfa1cbb00f6ae111a2f976295ac9972f0d227986ff1e463c27d32b16bf1d395",
+          "reference": false
+        },
+        {
+          "id": "cursor-grok-4-6",
+          "name": "Cursor Grok 4.6",
+          "model": "cursor-grok-4.6",
+          "sourceHash": "d7709f842083fde1145ad720406a3aaba9caced036e81864843f4fbc485c2d46",
+          "reference": false
+        },
+        {
+          "id": "gemini-4-neon",
+          "name": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "sourceHash": "5892adc46a077485d3f165b38bf615c2f3262c0c58b178a69590efbe4001909c",
+          "reference": false
+        },
+        {
+          "id": "gpt-6-2-sol",
+          "name": "GPT 6.2 Sol",
+          "model": "gpt-6.2-sol",
+          "sourceHash": "b89c89b736c0d1d1fe314d72adbc0a23aeb599c6453e8297678b7a650f6ed49f",
+          "reference": false
+        },
+        {
+          "id": "grok-4-7",
+          "name": "Grok 4.7",
+          "model": "grok-4.7",
+          "sourceHash": "b3dc92a52f2bab098dfc0aabfb3d6502d8e0724929f070e93a076b8c31ff99d4",
+          "reference": false
+        },
+        {
+          "id": "opus-5-5",
+          "name": "Opus 5.5",
+          "model": "claude-opus-5.5",
+          "sourceHash": "6313c44f51d35994162cc67d08417ad0e36629ed47036e541c97f295ec2dcda8",
+          "reference": false
+        }
+      ],
+      "seeding": [
+        "astra",
+        "cursor-grok-4-6",
+        "opus-5-5",
+        "grok-4-7",
+        "gpt-6-2-sol",
+        "composer-2-5",
+        "gemini-4-neon"
+      ],
+      "matches": [
+        {
+          "id": "W1-1",
+          "bracket": "W",
+          "round": 1,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "entrant",
+              "id": "astra",
+              "seedRank": 1
+            },
+            {
+              "kind": "entrant",
+              "id": null,
+              "seedRank": 8
+            }
+          ],
+          "status": "bye",
+          "players": [
+            "astra",
+            null
+          ],
+          "winnerId": "astra",
+          "loserId": null,
+          "result": null
+        },
+        {
+          "id": "W1-2",
+          "bracket": "W",
+          "round": 1,
+          "position": 1,
+          "inputs": [
+            {
+              "kind": "entrant",
+              "id": "grok-4-7",
+              "seedRank": 4
+            },
+            {
+              "kind": "entrant",
+              "id": "gpt-6-2-sol",
+              "seedRank": 5
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "grok-4-7",
+            "gpt-6-2-sol"
+          ],
+          "winnerId": "grok-4-7",
+          "loserId": "gpt-6-2-sol",
+          "result": {
+            "players": [
+              "grok-4-7",
+              "gpt-6-2-sol"
+            ],
+            "winnerId": "grok-4-7",
+            "score": [
+              3,
+              1
+            ],
+            "firstTo": 3,
+            "seed": 3206544013,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 1373038950,
+                "map": "pillars",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "gpt-6-2-sol",
+                  "grok-4-7"
+                ],
+                "winnerId": "grok-4-7",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  1,
+                  0
+                ],
+                "frames": 2680,
+                "seconds": 44.666666666666664,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 50,
+                    "hits": 0,
+                    "selfHits": 1,
+                    "distance": 6189,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 49,
+                    "hits": 2,
+                    "selfHits": 0,
+                    "distance": 5405,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 1373038950,
+                "map": "pillars",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "grok-4-7",
+                  "gpt-6-2-sol"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  1,
+                  0
+                ],
+                "scoreAfter": [
+                  1,
+                  0
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 64,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 7753,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 64,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8013,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 1389816569,
+                "map": "foundry",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "gpt-6-2-sol",
+                  "grok-4-7"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  1,
+                  0
+                ],
+                "scoreAfter": [
+                  1,
+                  0
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 66,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8212,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 63,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 7682,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 4,
+                "seed": 1389816569,
+                "map": "foundry",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "grok-4-7",
+                  "gpt-6-2-sol"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  1,
+                  0
+                ],
+                "scoreAfter": [
+                  1,
+                  0
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 7,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 7242,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 4,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8400,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 5,
+                "seed": 1339483712,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "gpt-6-2-sol",
+                  "grok-4-7"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  1,
+                  0
+                ],
+                "scoreAfter": [
+                  1,
+                  0
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 68,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8304,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 64,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 7427,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 6,
+                "seed": 1339483712,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "grok-4-7",
+                  "gpt-6-2-sol"
+                ],
+                "winnerId": "gpt-6-2-sol",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  1,
+                  0
+                ],
+                "scoreAfter": [
+                  1,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 55,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 7810,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 65,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8045,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 7,
+                "seed": 1356261331,
+                "map": "pillars",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "gpt-6-2-sol",
+                  "grok-4-7"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  1,
+                  1
+                ],
+                "scoreAfter": [
+                  1,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 66,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8011,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 64,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 7696,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 8,
+                "seed": 1356261331,
+                "map": "pillars",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "grok-4-7",
+                  "gpt-6-2-sol"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  1,
+                  1
+                ],
+                "scoreAfter": [
+                  1,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 62,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 7966,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 68,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8316,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 9,
+                "seed": 1440149426,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "gpt-6-2-sol",
+                  "grok-4-7"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  1,
+                  1
+                ],
+                "scoreAfter": [
+                  1,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 68,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8128,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 71,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 7455,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 10,
+                "seed": 1440149426,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "grok-4-7",
+                  "gpt-6-2-sol"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  1,
+                  1
+                ],
+                "scoreAfter": [
+                  1,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 51,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 6106,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 52,
+                    "hits": 1,
+                    "selfHits": 1,
+                    "distance": 8231,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 11,
+                "seed": 1456927045,
+                "map": "crossfire",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "gpt-6-2-sol",
+                  "grok-4-7"
+                ],
+                "winnerId": "grok-4-7",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  1,
+                  1
+                ],
+                "scoreAfter": [
+                  2,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 1,
+                    "shots": 62,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 7973,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 69,
+                    "hits": 2,
+                    "selfHits": 0,
+                    "distance": 7540,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 12,
+                "seed": 1456927045,
+                "map": "crossfire",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "grok-4-7",
+                  "gpt-6-2-sol"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  2,
+                  1
+                ],
+                "scoreAfter": [
+                  2,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 64,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 7199,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 63,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8118,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 13,
+                "seed": 1406594188,
+                "map": "pillars",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "gpt-6-2-sol",
+                  "grok-4-7"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  2,
+                  1
+                ],
+                "scoreAfter": [
+                  2,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 63,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8113,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 66,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 7625,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 14,
+                "seed": 1406594188,
+                "map": "pillars",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "grok-4-7",
+                  "gpt-6-2-sol"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  2,
+                  1
+                ],
+                "scoreAfter": [
+                  2,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 58,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 7739,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 62,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 7933,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 15,
+                "seed": 1423371807,
+                "map": "foundry",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "gpt-6-2-sol",
+                  "grok-4-7"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  2,
+                  1
+                ],
+                "scoreAfter": [
+                  2,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 64,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8279,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 58,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 6986,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 16,
+                "seed": 1423371807,
+                "map": "foundry",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "grok-4-7",
+                  "gpt-6-2-sol"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  2,
+                  1
+                ],
+                "scoreAfter": [
+                  2,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 67,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 7611,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 67,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8132,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 17,
+                "seed": 1507259902,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "gpt-6-2-sol",
+                  "grok-4-7"
+                ],
+                "winnerId": "grok-4-7",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  2,
+                  1
+                ],
+                "scoreAfter": [
+                  3,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 64,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8212,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 65,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 7199,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 13
+          },
+          "liveScore": [
+            3,
+            1
+          ],
+          "liveRound": 17
+        },
+        {
+          "id": "W1-3",
+          "bracket": "W",
+          "round": 1,
+          "position": 2,
+          "inputs": [
+            {
+              "kind": "entrant",
+              "id": "cursor-grok-4-6",
+              "seedRank": 2
+            },
+            {
+              "kind": "entrant",
+              "id": "gemini-4-neon",
+              "seedRank": 7
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "cursor-grok-4-6",
+            "gemini-4-neon"
+          ],
+          "winnerId": "gemini-4-neon",
+          "loserId": "cursor-grok-4-6",
+          "result": {
+            "players": [
+              "cursor-grok-4-6",
+              "gemini-4-neon"
+            ],
+            "winnerId": "gemini-4-neon",
+            "score": [
+              0,
+              3
+            ],
+            "firstTo": 3,
+            "seed": 3189766394,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 2139119053,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "cursor-grok-4-6",
+                  "gemini-4-neon"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  0,
+                  0
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 63,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8202,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 69,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8392,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 2139119053,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "gemini-4-neon",
+                  "cursor-grok-4-6"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  0,
+                  0
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 67,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8403,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 67,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8066,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 2122341434,
+                "map": "pillars",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "cursor-grok-4-6",
+                  "gemini-4-neon"
+                ],
+                "winnerId": "gemini-4-neon",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  0,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 66,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8316,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 68,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8392,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 4,
+                "seed": 2122341434,
+                "map": "pillars",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "gemini-4-neon",
+                  "cursor-grok-4-6"
+                ],
+                "winnerId": "gemini-4-neon",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  1
+                ],
+                "scoreAfter": [
+                  0,
+                  2
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 70,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8317,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 67,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8179,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 5,
+                "seed": 2105563815,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "cursor-grok-4-6",
+                  "gemini-4-neon"
+                ],
+                "winnerId": "gemini-4-neon",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  2
+                ],
+                "scoreAfter": [
+                  0,
+                  3
+                ],
+                "frames": 2383,
+                "seconds": 39.71666666666667,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 44,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 5526,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 46,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 5456,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 2
+          },
+          "liveScore": [
+            0,
+            3
+          ],
+          "liveRound": 5
+        },
+        {
+          "id": "W1-4",
+          "bracket": "W",
+          "round": 1,
+          "position": 3,
+          "inputs": [
+            {
+              "kind": "entrant",
+              "id": "opus-5-5",
+              "seedRank": 3
+            },
+            {
+              "kind": "entrant",
+              "id": "composer-2-5",
+              "seedRank": 6
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "opus-5-5",
+            "composer-2-5"
+          ],
+          "winnerId": "opus-5-5",
+          "loserId": "composer-2-5",
+          "result": {
+            "players": [
+              "opus-5-5",
+              "composer-2-5"
+            ],
+            "winnerId": "opus-5-5",
+            "score": [
+              3,
+              0
+            ],
+            "firstTo": 3,
+            "seed": 3105878299,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 1465849764,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "composer-2-5",
+                  "opus-5-5"
+                ],
+                "winnerId": "opus-5-5",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  1,
+                  0
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 60,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8437,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 6,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8483,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 1465849764,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "opus-5-5",
+                  "composer-2-5"
+                ],
+                "winnerId": "opus-5-5",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  1,
+                  0
+                ],
+                "scoreAfter": [
+                  2,
+                  0
+                ],
+                "frames": 3562,
+                "seconds": 59.36666666666667,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 34,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 8407,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 61,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 7962,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 1482627383,
+                "map": "crossfire",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "composer-2-5",
+                  "opus-5-5"
+                ],
+                "winnerId": "opus-5-5",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  2,
+                  0
+                ],
+                "scoreAfter": [
+                  3,
+                  0
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 1,
+                    "shots": 63,
+                    "hits": 0,
+                    "selfHits": 1,
+                    "distance": 8411,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 8,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8506,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 0
+          },
+          "liveScore": [
+            3,
+            0
+          ],
+          "liveRound": 3
+        },
+        {
+          "id": "W2-1",
+          "bracket": "W",
+          "round": 2,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "winner",
+              "match": "W1-1"
+            },
+            {
+              "kind": "winner",
+              "match": "W1-2"
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "astra",
+            "grok-4-7"
+          ],
+          "winnerId": "grok-4-7",
+          "loserId": "astra",
+          "result": {
+            "players": [
+              "astra",
+              "grok-4-7"
+            ],
+            "winnerId": "grok-4-7",
+            "score": [
+              1,
+              3
+            ],
+            "firstTo": 3,
+            "seed": 1113222949,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 1857637982,
+                "map": "pillars",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "grok-4-7",
+                  "astra"
+                ],
+                "winnerId": "grok-4-7",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  0,
+                  1
+                ],
+                "frames": 1267,
+                "seconds": 21.116666666666667,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 25,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 2800,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 23,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 2913,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 1857637982,
+                "map": "pillars",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "astra",
+                  "grok-4-7"
+                ],
+                "winnerId": "astra",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  1
+                ],
+                "scoreAfter": [
+                  1,
+                  1
+                ],
+                "frames": 1383,
+                "seconds": 23.05,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 26,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 3270,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 26,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 2947,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 1874415601,
+                "map": "foundry",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "grok-4-7",
+                  "astra"
+                ],
+                "winnerId": "grok-4-7",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  1,
+                  1
+                ],
+                "scoreAfter": [
+                  1,
+                  2
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 69,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 7427,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 1,
+                    "shots": 71,
+                    "hits": 1,
+                    "selfHits": 1,
+                    "distance": 8434,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 4,
+                "seed": 1874415601,
+                "map": "foundry",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "astra",
+                  "grok-4-7"
+                ],
+                "winnerId": "grok-4-7",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  1,
+                  2
+                ],
+                "scoreAfter": [
+                  1,
+                  3
+                ],
+                "frames": 2618,
+                "seconds": 43.63333333333333,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 43,
+                    "hits": 2,
+                    "selfHits": 0,
+                    "distance": 6131,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 1,
+                    "shots": 44,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 4393,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 0
+          },
+          "liveScore": [
+            1,
+            3
+          ],
+          "liveRound": 4
+        },
+        {
+          "id": "W2-2",
+          "bracket": "W",
+          "round": 2,
+          "position": 1,
+          "inputs": [
+            {
+              "kind": "winner",
+              "match": "W1-3"
+            },
+            {
+              "kind": "winner",
+              "match": "W1-4"
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "gemini-4-neon",
+            "opus-5-5"
+          ],
+          "winnerId": "opus-5-5",
+          "loserId": "gemini-4-neon",
+          "result": {
+            "players": [
+              "gemini-4-neon",
+              "opus-5-5"
+            ],
+            "winnerId": "opus-5-5",
+            "score": [
+              1,
+              3
+            ],
+            "firstTo": 3,
+            "seed": 1062890092,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 1063055767,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "gemini-4-neon",
+                  "opus-5-5"
+                ],
+                "winnerId": "gemini-4-neon",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  1,
+                  0
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 67,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8288,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 49,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8506,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 1063055767,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "opus-5-5",
+                  "gemini-4-neon"
+                ],
+                "winnerId": "opus-5-5",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  1,
+                  0
+                ],
+                "scoreAfter": [
+                  1,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 30,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8381,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 66,
+                    "hits": 0,
+                    "selfHits": 1,
+                    "distance": 8415,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 1046278148,
+                "map": "pillars",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "gemini-4-neon",
+                  "opus-5-5"
+                ],
+                "winnerId": "opus-5-5",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  1,
+                  1
+                ],
+                "scoreAfter": [
+                  1,
+                  2
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 67,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8352,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 20,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8300,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 4,
+                "seed": 1046278148,
+                "map": "pillars",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "opus-5-5",
+                  "gemini-4-neon"
+                ],
+                "winnerId": "opus-5-5",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  1,
+                  2
+                ],
+                "scoreAfter": [
+                  1,
+                  3
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 44,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8410,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 67,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8359,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 0
+          },
+          "liveScore": [
+            1,
+            3
+          ],
+          "liveRound": 4
+        },
+        {
+          "id": "W3-1",
+          "bracket": "W",
+          "round": 3,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "winner",
+              "match": "W2-1"
+            },
+            {
+              "kind": "winner",
+              "match": "W2-2"
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "grok-4-7",
+            "opus-5-5"
+          ],
+          "winnerId": "opus-5-5",
+          "loserId": "grok-4-7",
+          "result": {
+            "players": [
+              "grok-4-7",
+              "opus-5-5"
+            ],
+            "winnerId": "opus-5-5",
+            "score": [
+              0,
+              3
+            ],
+            "firstTo": 3,
+            "seed": 1299754374,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 1999907953,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "grok-4-7",
+                  "opus-5-5"
+                ],
+                "winnerId": "opus-5-5",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  0,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 25,
+                    "hits": 0,
+                    "selfHits": 1,
+                    "distance": 3919,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 4,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8507,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 1999907953,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "opus-5-5",
+                  "grok-4-7"
+                ],
+                "winnerId": "opus-5-5",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  1
+                ],
+                "scoreAfter": [
+                  0,
+                  2
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 3,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8473,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 34,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 3507,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 1983130334,
+                "map": "crossfire",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "grok-4-7",
+                  "opus-5-5"
+                ],
+                "winnerId": "opus-5-5",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  2
+                ],
+                "scoreAfter": [
+                  0,
+                  3
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 57,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 7753,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 9,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8512,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 0
+          },
+          "liveScore": [
+            0,
+            3
+          ],
+          "liveRound": 3
+        },
+        {
+          "id": "L1-1",
+          "bracket": "L",
+          "round": 1,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "loser",
+              "match": "W1-1"
+            },
+            {
+              "kind": "loser",
+              "match": "W1-2"
+            }
+          ],
+          "status": "bye",
+          "players": [
+            null,
+            "gpt-6-2-sol"
+          ],
+          "winnerId": "gpt-6-2-sol",
+          "loserId": null,
+          "result": null
+        },
+        {
+          "id": "L1-2",
+          "bracket": "L",
+          "round": 1,
+          "position": 1,
+          "inputs": [
+            {
+              "kind": "loser",
+              "match": "W1-3"
+            },
+            {
+              "kind": "loser",
+              "match": "W1-4"
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "cursor-grok-4-6",
+            "composer-2-5"
+          ],
+          "winnerId": "cursor-grok-4-6",
+          "loserId": "composer-2-5",
+          "result": {
+            "players": [
+              "cursor-grok-4-6",
+              "composer-2-5"
+            ],
+            "winnerId": "cursor-grok-4-6",
+            "score": [
+              3,
+              0
+            ],
+            "firstTo": 3,
+            "seed": 1059415738,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 2503870989,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "cursor-grok-4-6",
+                  "composer-2-5"
+                ],
+                "winnerId": "cursor-grok-4-6",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  1,
+                  0
+                ],
+                "frames": 2451,
+                "seconds": 40.85,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 45,
+                    "hits": 2,
+                    "selfHits": 0,
+                    "distance": 5557,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 42,
+                    "hits": 0,
+                    "selfHits": 1,
+                    "distance": 5616,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 2503870989,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "composer-2-5",
+                  "cursor-grok-4-6"
+                ],
+                "winnerId": "cursor-grok-4-6",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  1,
+                  0
+                ],
+                "scoreAfter": [
+                  2,
+                  0
+                ],
+                "frames": 2839,
+                "seconds": 47.31666666666666,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 45,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 6594,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 47,
+                    "hits": 3,
+                    "selfHits": 1,
+                    "distance": 6465,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 2487093370,
+                "map": "crossfire",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "cursor-grok-4-6",
+                  "composer-2-5"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  2,
+                  0
+                ],
+                "scoreAfter": [
+                  2,
+                  0
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 64,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8250,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 65,
+                    "hits": 1,
+                    "selfHits": 1,
+                    "distance": 8238,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 4,
+                "seed": 2487093370,
+                "map": "crossfire",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "composer-2-5",
+                  "cursor-grok-4-6"
+                ],
+                "winnerId": "cursor-grok-4-6",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  2,
+                  0
+                ],
+                "scoreAfter": [
+                  3,
+                  0
+                ],
+                "frames": 3038,
+                "seconds": 50.63333333333333,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 51,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 7098,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 51,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 7083,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 1
+          },
+          "liveScore": [
+            3,
+            0
+          ],
+          "liveRound": 4
+        },
+        {
+          "id": "L2-1",
+          "bracket": "L",
+          "round": 2,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "winner",
+              "match": "L1-1"
+            },
+            {
+              "kind": "loser",
+              "match": "W2-2"
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "gpt-6-2-sol",
+            "gemini-4-neon"
+          ],
+          "winnerId": "gemini-4-neon",
+          "loserId": "gpt-6-2-sol",
+          "result": {
+            "players": [
+              "gpt-6-2-sol",
+              "gemini-4-neon"
+            ],
+            "winnerId": "gemini-4-neon",
+            "score": [
+              0,
+              3
+            ],
+            "firstTo": 3,
+            "seed": 1805535298,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 2154447669,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "gpt-6-2-sol",
+                  "gemini-4-neon"
+                ],
+                "winnerId": "gemini-4-neon",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  0,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 66,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8046,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 71,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8381,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 2154447669,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "gemini-4-neon",
+                  "gpt-6-2-sol"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  0,
+                  1
+                ],
+                "scoreAfter": [
+                  0,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 69,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8414,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 68,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 7717,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 2137670050,
+                "map": "crossfire",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "gpt-6-2-sol",
+                  "gemini-4-neon"
+                ],
+                "winnerId": "gemini-4-neon",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  1
+                ],
+                "scoreAfter": [
+                  0,
+                  2
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 68,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 7968,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 68,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8343,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 4,
+                "seed": 2137670050,
+                "map": "crossfire",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "gemini-4-neon",
+                  "gpt-6-2-sol"
+                ],
+                "winnerId": "gemini-4-neon",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  2
+                ],
+                "scoreAfter": [
+                  0,
+                  3
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 71,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8308,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 71,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 7837,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 1
+          },
+          "liveScore": [
+            0,
+            3
+          ],
+          "liveRound": 4
+        },
+        {
+          "id": "L2-2",
+          "bracket": "L",
+          "round": 2,
+          "position": 1,
+          "inputs": [
+            {
+              "kind": "winner",
+              "match": "L1-2"
+            },
+            {
+              "kind": "loser",
+              "match": "W2-1"
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "cursor-grok-4-6",
+            "astra"
+          ],
+          "winnerId": "cursor-grok-4-6",
+          "loserId": "astra",
+          "result": {
+            "players": [
+              "cursor-grok-4-6",
+              "astra"
+            ],
+            "winnerId": "cursor-grok-4-6",
+            "score": [
+              3,
+              0
+            ],
+            "firstTo": 3,
+            "seed": 1788757679,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 3421090688,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "astra",
+                  "cursor-grok-4-6"
+                ],
+                "winnerId": "cursor-grok-4-6",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  1,
+                  0
+                ],
+                "frames": 1434,
+                "seconds": 23.9,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 0,
+                    "shots": 23,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 3336,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 25,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 3390,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 3421090688,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "cursor-grok-4-6",
+                  "astra"
+                ],
+                "winnerId": "cursor-grok-4-6",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  1,
+                  0
+                ],
+                "scoreAfter": [
+                  2,
+                  0
+                ],
+                "frames": 1511,
+                "seconds": 25.183333333333334,
+                "reason": "elimination",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 23,
+                    "hits": 3,
+                    "selfHits": 0,
+                    "distance": 3444,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 0,
+                    "shots": 22,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 3569,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 3437868307,
+                "map": "pillars",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "astra",
+                  "cursor-grok-4-6"
+                ],
+                "winnerId": "cursor-grok-4-6",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  2,
+                  0
+                ],
+                "scoreAfter": [
+                  3,
+                  0
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 1,
+                    "shots": 60,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8419,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 62,
+                    "hits": 2,
+                    "selfHits": 0,
+                    "distance": 8354,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 0
+          },
+          "liveScore": [
+            3,
+            0
+          ],
+          "liveRound": 3
+        },
+        {
+          "id": "L3-1",
+          "bracket": "L",
+          "round": 3,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "winner",
+              "match": "L2-1"
+            },
+            {
+              "kind": "winner",
+              "match": "L2-2"
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "gemini-4-neon",
+            "cursor-grok-4-6"
+          ],
+          "winnerId": "gemini-4-neon",
+          "loserId": "cursor-grok-4-6",
+          "result": {
+            "players": [
+              "gemini-4-neon",
+              "cursor-grok-4-6"
+            ],
+            "winnerId": "gemini-4-neon",
+            "score": [
+              3,
+              0
+            ],
+            "firstTo": 3,
+            "seed": 3756093345,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 3631264914,
+                "map": "pillars",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "cursor-grok-4-6",
+                  "gemini-4-neon"
+                ],
+                "winnerId": "gemini-4-neon",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  1,
+                  0
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 1,
+                    "shots": 66,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8260,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 68,
+                    "hits": 2,
+                    "selfHits": 0,
+                    "distance": 8290,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 3631264914,
+                "map": "pillars",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "gemini-4-neon",
+                  "cursor-grok-4-6"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  1,
+                  0
+                ],
+                "scoreAfter": [
+                  1,
+                  0
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 67,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8463,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 65,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8371,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 3648042533,
+                "map": "foundry",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "cursor-grok-4-6",
+                  "gemini-4-neon"
+                ],
+                "winnerId": "gemini-4-neon",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  1,
+                  0
+                ],
+                "scoreAfter": [
+                  2,
+                  0
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 1,
+                    "shots": 62,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8320,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 71,
+                    "hits": 2,
+                    "selfHits": 0,
+                    "distance": 8201,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 4,
+                "seed": 3648042533,
+                "map": "foundry",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "gemini-4-neon",
+                  "cursor-grok-4-6"
+                ],
+                "winnerId": "gemini-4-neon",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  2,
+                  0
+                ],
+                "scoreAfter": [
+                  3,
+                  0
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 68,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8249,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 1,
+                    "shots": 65,
+                    "hits": 0,
+                    "selfHits": 1,
+                    "distance": 8176,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 1
+          },
+          "liveScore": [
+            3,
+            0
+          ],
+          "liveRound": 4
+        },
+        {
+          "id": "L4-1",
+          "bracket": "L",
+          "round": 4,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "winner",
+              "match": "L3-1"
+            },
+            {
+              "kind": "loser",
+              "match": "W3-1"
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "gemini-4-neon",
+            "grok-4-7"
+          ],
+          "winnerId": "gemini-4-neon",
+          "loserId": "grok-4-7",
+          "result": {
+            "players": [
+              "gemini-4-neon",
+              "grok-4-7"
+            ],
+            "winnerId": "gemini-4-neon",
+            "score": [
+              3,
+              0
+            ],
+            "firstTo": 3,
+            "seed": 2231756004,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 4257923663,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "gemini-4-neon",
+                  "grok-4-7"
+                ],
+                "winnerId": "gemini-4-neon",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  1,
+                  0
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 65,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8327,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 60,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 6873,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 4257923663,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "grok-4-7",
+                  "gemini-4-neon"
+                ],
+                "winnerId": "gemini-4-neon",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  1,
+                  0
+                ],
+                "scoreAfter": [
+                  2,
+                  0
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 60,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 6646,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 67,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8352,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 4241146044,
+                "map": "crossfire",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "gemini-4-neon",
+                  "grok-4-7"
+                ],
+                "winnerId": "gemini-4-neon",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  2,
+                  0
+                ],
+                "scoreAfter": [
+                  3,
+                  0
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 69,
+                    "hits": 2,
+                    "selfHits": 0,
+                    "distance": 8354,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 1,
+                    "shots": 69,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 7654,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 0
+          },
+          "liveScore": [
+            3,
+            0
+          ],
+          "liveRound": 3
+        },
+        {
+          "id": "GF1",
+          "bracket": "F",
+          "round": 1,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "winner",
+              "match": "W3-1"
+            },
+            {
+              "kind": "winner",
+              "match": "L4-1"
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "opus-5-5",
+            "gemini-4-neon"
+          ],
+          "winnerId": "gemini-4-neon",
+          "loserId": "opus-5-5",
+          "result": {
+            "players": [
+              "opus-5-5",
+              "gemini-4-neon"
+            ],
+            "winnerId": "gemini-4-neon",
+            "score": [
+              0,
+              3
+            ],
+            "firstTo": 3,
+            "seed": 1198426118,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 1252451825,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "opus-5-5",
+                  "gemini-4-neon"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  0,
+                  0
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 51,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8315,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 68,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8336,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 1252451825,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "gemini-4-neon",
+                  "opus-5-5"
+                ],
+                "winnerId": "gemini-4-neon",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  0,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 69,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8365,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 24,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8506,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 1235674206,
+                "map": "pillars",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "opus-5-5",
+                  "gemini-4-neon"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  0,
+                  1
+                ],
+                "scoreAfter": [
+                  0,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 43,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8477,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 68,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8406,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 4,
+                "seed": 1235674206,
+                "map": "pillars",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "gemini-4-neon",
+                  "opus-5-5"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  0,
+                  1
+                ],
+                "scoreAfter": [
+                  0,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 64,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8334,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 35,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8492,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 5,
+                "seed": 1218896587,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "opus-5-5",
+                  "gemini-4-neon"
+                ],
+                "winnerId": "gemini-4-neon",
+                "rawWinner": 1,
+                "scoreBefore": [
+                  0,
+                  1
+                ],
+                "scoreAfter": [
+                  0,
+                  2
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 2,
+                    "shots": 29,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8497,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 65,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8040,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 6,
+                "seed": 1218896587,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "gemini-4-neon",
+                  "opus-5-5"
+                ],
+                "winnerId": "gemini-4-neon",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  2
+                ],
+                "scoreAfter": [
+                  0,
+                  3
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 68,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 7888,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 28,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8509,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 3
+          },
+          "liveScore": [
+            0,
+            3
+          ],
+          "liveRound": 6
+        },
+        {
+          "id": "GF2",
+          "bracket": "F",
+          "round": 2,
+          "position": 0,
+          "inputs": [
+            {
+              "kind": "winner",
+              "match": "W3-1"
+            },
+            {
+              "kind": "winner",
+              "match": "L4-1"
+            }
+          ],
+          "status": "complete",
+          "players": [
+            "opus-5-5",
+            "gemini-4-neon"
+          ],
+          "winnerId": "gemini-4-neon",
+          "loserId": "opus-5-5",
+          "result": {
+            "players": [
+              "opus-5-5",
+              "gemini-4-neon"
+            ],
+            "winnerId": "gemini-4-neon",
+            "score": [
+              1,
+              3
+            ],
+            "firstTo": 3,
+            "seed": 1181648499,
+            "rounds": [
+              {
+                "index": 1,
+                "seed": 3389717436,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "gemini-4-neon",
+                  "opus-5-5"
+                ],
+                "winnerId": "gemini-4-neon",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  0
+                ],
+                "scoreAfter": [
+                  0,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 68,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8407,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 40,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8473,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "seed": 3389717436,
+                "map": "crossfire",
+                "swap": false,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "opus-5-5",
+                  "gemini-4-neon"
+                ],
+                "winnerId": "opus-5-5",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  0,
+                  1
+                ],
+                "scoreAfter": [
+                  1,
+                  1
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 48,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8472,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 68,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8240,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "seed": 3406495055,
+                "map": "pillars",
+                "swap": true,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "gemini-4-neon",
+                  "opus-5-5"
+                ],
+                "winnerId": "gemini-4-neon",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  1,
+                  1
+                ],
+                "scoreAfter": [
+                  1,
+                  2
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 65,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8169,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 37,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8485,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 4,
+                "seed": 3406495055,
+                "map": "pillars",
+                "swap": true,
+                "slotA": 0,
+                "duration": 60,
+                "playerOrder": [
+                  "opus-5-5",
+                  "gemini-4-neon"
+                ],
+                "winnerId": null,
+                "rawWinner": null,
+                "scoreBefore": [
+                  1,
+                  2
+                ],
+                "scoreAfter": [
+                  1,
+                  2
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 46,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8514,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 3,
+                    "shots": 66,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8438,
+                    "errors": 0
+                  }
+                ]
+              },
+              {
+                "index": 5,
+                "seed": 3423272674,
+                "map": "foundry",
+                "swap": false,
+                "slotA": 1,
+                "duration": 60,
+                "playerOrder": [
+                  "gemini-4-neon",
+                  "opus-5-5"
+                ],
+                "winnerId": "gemini-4-neon",
+                "rawWinner": 0,
+                "scoreBefore": [
+                  1,
+                  2
+                ],
+                "scoreAfter": [
+                  1,
+                  3
+                ],
+                "frames": 3600,
+                "seconds": 60,
+                "reason": "time",
+                "tanks": [
+                  {
+                    "hp": 3,
+                    "shots": 67,
+                    "hits": 1,
+                    "selfHits": 0,
+                    "distance": 8320,
+                    "errors": 0
+                  },
+                  {
+                    "hp": 2,
+                    "shots": 50,
+                    "hits": 0,
+                    "selfHits": 0,
+                    "distance": 8464,
+                    "errors": 0
+                  }
+                ]
+              }
+            ],
+            "draws": 1
+          },
+          "liveScore": [
+            1,
+            3
+          ],
+          "liveRound": 5
+        }
+      ],
+      "losses": {
+        "astra": 2,
+        "composer-2-5": 2,
+        "cursor-grok-4-6": 2,
+        "gemini-4-neon": 1,
+        "gpt-6-2-sol": 2,
+        "grok-4-7": 2,
+        "opus-5-5": 2
+      },
+      "eliminations": {
+        "composer-2-5": {
+          "matchId": "L1-2",
+          "stage": 1
+        },
+        "astra": {
+          "matchId": "L2-2",
+          "stage": 2
+        },
+        "gpt-6-2-sol": {
+          "matchId": "L2-1",
+          "stage": 2
+        },
+        "cursor-grok-4-6": {
+          "matchId": "L3-1",
+          "stage": 3
+        },
+        "grok-4-7": {
+          "matchId": "L4-1",
+          "stage": 4
+        },
+        "opus-5-5": {
+          "matchId": "GF2",
+          "stage": 102
+        }
+      },
+      "status": "complete",
+      "championId": "gemini-4-neon",
+      "resetRequired": true,
+      "error": null
+    }
+  ],
+  "summary": {
+    "completed": 1,
+    "failed": 0,
+    "cancelled": 0,
+    "rows": [
+      {
+        "id": "gemini-4-neon",
+        "name": "Gemini 4 Neon",
+        "entries": 1,
+        "titles": 1,
+        "podiums": 1,
+        "placeTotal": 1,
+        "setWins": 6,
+        "setLosses": 1,
+        "roundWins": 19,
+        "roundLosses": 4,
+        "titleRate": 1,
+        "averagePlace": 1
+      },
+      {
+        "id": "opus-5-5",
+        "name": "Opus 5.5",
+        "entries": 1,
+        "titles": 0,
+        "podiums": 1,
+        "placeTotal": 2,
+        "setWins": 3,
+        "setLosses": 2,
+        "roundWins": 10,
+        "roundLosses": 7,
+        "titleRate": 0,
+        "averagePlace": 2
+      },
+      {
+        "id": "grok-4-7",
+        "name": "Grok 4.7",
+        "entries": 1,
+        "titles": 0,
+        "podiums": 1,
+        "placeTotal": 3,
+        "setWins": 2,
+        "setLosses": 2,
+        "roundWins": 6,
+        "roundLosses": 8,
+        "titleRate": 0,
+        "averagePlace": 3
+      },
+      {
+        "id": "cursor-grok-4-6",
+        "name": "Cursor Grok 4.6",
+        "entries": 1,
+        "titles": 0,
+        "podiums": 0,
+        "placeTotal": 4,
+        "setWins": 2,
+        "setLosses": 2,
+        "roundWins": 6,
+        "roundLosses": 6,
+        "titleRate": 0,
+        "averagePlace": 4
+      },
+      {
+        "id": "astra",
+        "name": "Astra / Pursuit",
+        "entries": 1,
+        "titles": 0,
+        "podiums": 0,
+        "placeTotal": 5,
+        "setWins": 0,
+        "setLosses": 2,
+        "roundWins": 1,
+        "roundLosses": 6,
+        "titleRate": 0,
+        "averagePlace": 5
+      },
+      {
+        "id": "gpt-6-2-sol",
+        "name": "GPT 6.2 Sol",
+        "entries": 1,
+        "titles": 0,
+        "podiums": 0,
+        "placeTotal": 5,
+        "setWins": 0,
+        "setLosses": 2,
+        "roundWins": 1,
+        "roundLosses": 6,
+        "titleRate": 0,
+        "averagePlace": 5
+      },
+      {
+        "id": "composer-2-5",
+        "name": "Composer 2.5",
+        "entries": 1,
+        "titles": 0,
+        "podiums": 0,
+        "placeTotal": 7,
+        "setWins": 0,
+        "setLosses": 2,
+        "roundWins": 0,
+        "roundLosses": 6,
+        "titleRate": 0,
+        "averagePlace": 7
+      }
+    ]
+  },
+  "execution": {
+    "workers": 2,
+    "mode": "parallel",
+    "elapsedMs": 27328
+  },
+  "createdAt": "2026-12-13T18:06:41.999Z",
+  "rosterType": "Model bots"
+}

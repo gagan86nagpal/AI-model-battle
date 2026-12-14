@@ -1,0 +1,443 @@
+[
+  {
+    "label": "base",
+    "config": {},
+    "perOpponent": {
+      "hybrid-gemini": {
+        "matches": 144,
+        "wins": 16,
+        "losses": 14,
+        "draws": 114,
+        "scoreRate": 0.5069444444444444
+      },
+      "gemini-4-neon": {
+        "matches": 144,
+        "wins": 60,
+        "losses": 13,
+        "draws": 71,
+        "scoreRate": 0.6631944444444444
+      },
+      "opus-5-5": {
+        "matches": 144,
+        "wins": 51,
+        "losses": 9,
+        "draws": 84,
+        "scoreRate": 0.6458333333333334
+      }
+    },
+    "scoreRate": 0.6053240740740741,
+    "minScoreRate": 0.5069444444444444
+  },
+  {
+    "label": "closer",
+    "config": {
+      "rangeBase": 122,
+      "minSepBase": 102,
+      "minSepReady": 124
+    },
+    "perOpponent": {
+      "hybrid-gemini": {
+        "matches": 144,
+        "wins": 18,
+        "losses": 6,
+        "draws": 120,
+        "scoreRate": 0.5416666666666666
+      },
+      "gemini-4-neon": {
+        "matches": 144,
+        "wins": 40,
+        "losses": 24,
+        "draws": 80,
+        "scoreRate": 0.5555555555555556
+      },
+      "opus-5-5": {
+        "matches": 144,
+        "wins": 56,
+        "losses": 7,
+        "draws": 81,
+        "scoreRate": 0.6701388888888888
+      }
+    },
+    "scoreRate": 0.5891203703703703,
+    "minScoreRate": 0.5416666666666666
+  },
+  {
+    "label": "allow-1",
+    "config": {
+      "allowedEven": 2,
+      "allowedEvenUrgent": 3,
+      "allowedBehind": 2,
+      "allowedBehindUrgent": 4
+    },
+    "perOpponent": {
+      "hybrid-gemini": {
+        "matches": 144,
+        "wins": 20,
+        "losses": 7,
+        "draws": 117,
+        "scoreRate": 0.5451388888888888
+      },
+      "gemini-4-neon": {
+        "matches": 144,
+        "wins": 45,
+        "losses": 19,
+        "draws": 80,
+        "scoreRate": 0.5902777777777778
+      },
+      "opus-5-5": {
+        "matches": 144,
+        "wins": 52,
+        "losses": 8,
+        "draws": 84,
+        "scoreRate": 0.6527777777777778
+      }
+    },
+    "scoreRate": 0.5960648148148148,
+    "minScoreRate": 0.5451388888888888
+  },
+  {
+    "label": "virtLow",
+    "config": {
+      "virtBase": 1300,
+      "virtUrgent": 750,
+      "virtAhead": 2600,
+      "virtDis": 2200
+    },
+    "perOpponent": {
+      "hybrid-gemini": {
+        "matches": 144,
+        "wins": 17,
+        "losses": 22,
+        "draws": 105,
+        "scoreRate": 0.4826388888888889
+      },
+      "gemini-4-neon": {
+        "matches": 144,
+        "wins": 47,
+        "losses": 19,
+        "draws": 78,
+        "scoreRate": 0.5972222222222222
+      },
+      "opus-5-5": {
+        "matches": 144,
+        "wins": 42,
+        "losses": 7,
+        "draws": 95,
+        "scoreRate": 0.6215277777777778
+      }
+    },
+    "scoreRate": 0.5671296296296297,
+    "minScoreRate": 0.4826388888888889
+  },
+  {
+    "label": "C+A",
+    "config": {
+      "rangeBase": 122,
+      "minSepBase": 102,
+      "minSepReady": 124,
+      "allowedEven": 2,
+      "allowedEvenUrgent": 3,
+      "allowedBehind": 2,
+      "allowedBehindUrgent": 4
+    },
+    "perOpponent": {
+      "hybrid-gemini": {
+        "matches": 144,
+        "wins": 12,
+        "losses": 10,
+        "draws": 122,
+        "scoreRate": 0.5069444444444444
+      },
+      "gemini-4-neon": {
+        "matches": 144,
+        "wins": 60,
+        "losses": 16,
+        "draws": 68,
+        "scoreRate": 0.6527777777777778
+      },
+      "opus-5-5": {
+        "matches": 144,
+        "wins": 49,
+        "losses": 6,
+        "draws": 89,
+        "scoreRate": 0.6493055555555556
+      }
+    },
+    "scoreRate": 0.6030092592592593,
+    "minScoreRate": 0.5069444444444444
+  },
+  {
+    "label": "C+A+S",
+    "config": {
+      "rangeBase": 122,
+      "minSepBase": 102,
+      "minSepReady": 124,
+      "allowedEven": 2,
+      "allowedEvenUrgent": 3,
+      "allowedBehind": 2,
+      "allowedBehindUrgent": 4,
+      "safeCountWeight": 32
+    },
+    "perOpponent": {
+      "hybrid-gemini": {
+        "matches": 144,
+        "wins": 20,
+        "losses": 6,
+        "draws": 118,
+        "scoreRate": 0.5486111111111112
+      },
+      "gemini-4-neon": {
+        "matches": 144,
+        "wins": 56,
+        "losses": 14,
+        "draws": 74,
+        "scoreRate": 0.6458333333333334
+      },
+      "opus-5-5": {
+        "matches": 144,
+        "wins": 53,
+        "losses": 5,
+        "draws": 86,
+        "scoreRate": 0.6666666666666666
+      }
+    },
+    "scoreRate": 0.6203703703703703,
+    "minScoreRate": 0.5486111111111112
+  },
+  {
+    "label": "C+A+V",
+    "config": {
+      "rangeBase": 122,
+      "minSepBase": 102,
+      "minSepReady": 124,
+      "allowedEven": 2,
+      "allowedEvenUrgent": 3,
+      "allowedBehind": 2,
+      "allowedBehindUrgent": 4,
+      "virtBase": 1300,
+      "virtUrgent": 750,
+      "virtAhead": 2600,
+      "virtDis": 2200
+    },
+    "perOpponent": {
+      "hybrid-gemini": {
+        "matches": 144,
+        "wins": 20,
+        "losses": 11,
+        "draws": 113,
+        "scoreRate": 0.53125
+      },
+      "gemini-4-neon": {
+        "matches": 144,
+        "wins": 49,
+        "losses": 17,
+        "draws": 78,
+        "scoreRate": 0.6111111111111112
+      },
+      "opus-5-5": {
+        "matches": 144,
+        "wins": 50,
+        "losses": 5,
+        "draws": 89,
+        "scoreRate": 0.65625
+      }
+    },
+    "scoreRate": 0.5995370370370371,
+    "minScoreRate": 0.53125
+  },
+  {
+    "label": "C+V",
+    "config": {
+      "rangeBase": 122,
+      "minSepBase": 102,
+      "minSepReady": 124,
+      "virtBase": 1300,
+      "virtUrgent": 750,
+      "virtAhead": 2600,
+      "virtDis": 2200
+    },
+    "perOpponent": {
+      "hybrid-gemini": {
+        "matches": 144,
+        "wins": 16,
+        "losses": 22,
+        "draws": 106,
+        "scoreRate": 0.4791666666666667
+      },
+      "gemini-4-neon": {
+        "matches": 144,
+        "wins": 39,
+        "losses": 20,
+        "draws": 85,
+        "scoreRate": 0.5659722222222222
+      },
+      "opus-5-5": {
+        "matches": 144,
+        "wins": 60,
+        "losses": 7,
+        "draws": 77,
+        "scoreRate": 0.6840277777777778
+      }
+    },
+    "scoreRate": 0.5763888888888888,
+    "minScoreRate": 0.4791666666666667
+  },
+  {
+    "label": "A+V",
+    "config": {
+      "allowedEven": 2,
+      "allowedEvenUrgent": 3,
+      "allowedBehind": 2,
+      "allowedBehindUrgent": 4,
+      "virtBase": 1300,
+      "virtUrgent": 750,
+      "virtAhead": 2600,
+      "virtDis": 2200
+    },
+    "perOpponent": {
+      "hybrid-gemini": {
+        "matches": 144,
+        "wins": 19,
+        "losses": 13,
+        "draws": 112,
+        "scoreRate": 0.5208333333333334
+      },
+      "gemini-4-neon": {
+        "matches": 144,
+        "wins": 46,
+        "losses": 11,
+        "draws": 87,
+        "scoreRate": 0.6215277777777778
+      },
+      "opus-5-5": {
+        "matches": 144,
+        "wins": 49,
+        "losses": 8,
+        "draws": 87,
+        "scoreRate": 0.6423611111111112
+      }
+    },
+    "scoreRate": 0.5949074074074074,
+    "minScoreRate": 0.5208333333333334
+  },
+  {
+    "label": "A+S",
+    "config": {
+      "allowedEven": 2,
+      "allowedEvenUrgent": 3,
+      "allowedBehind": 2,
+      "allowedBehindUrgent": 4,
+      "safeCountWeight": 32
+    },
+    "perOpponent": {
+      "hybrid-gemini": {
+        "matches": 144,
+        "wins": 22,
+        "losses": 4,
+        "draws": 118,
+        "scoreRate": 0.5625
+      },
+      "gemini-4-neon": {
+        "matches": 144,
+        "wins": 61,
+        "losses": 14,
+        "draws": 69,
+        "scoreRate": 0.6631944444444444
+      },
+      "opus-5-5": {
+        "matches": 144,
+        "wins": 43,
+        "losses": 10,
+        "draws": 91,
+        "scoreRate": 0.6145833333333334
+      }
+    },
+    "scoreRate": 0.6134259259259259,
+    "minScoreRate": 0.5625
+  },
+  {
+    "label": "C+A+V+S",
+    "config": {
+      "rangeBase": 122,
+      "minSepBase": 102,
+      "minSepReady": 124,
+      "allowedEven": 2,
+      "allowedEvenUrgent": 3,
+      "allowedBehind": 2,
+      "allowedBehindUrgent": 4,
+      "virtBase": 1300,
+      "virtUrgent": 750,
+      "virtAhead": 2600,
+      "virtDis": 2200,
+      "safeCountWeight": 32
+    },
+    "perOpponent": {
+      "hybrid-gemini": {
+        "matches": 144,
+        "wins": 17,
+        "losses": 15,
+        "draws": 112,
+        "scoreRate": 0.5069444444444444
+      },
+      "gemini-4-neon": {
+        "matches": 144,
+        "wins": 59,
+        "losses": 10,
+        "draws": 75,
+        "scoreRate": 0.6701388888888888
+      },
+      "opus-5-5": {
+        "matches": 144,
+        "wins": 51,
+        "losses": 5,
+        "draws": 88,
+        "scoreRate": 0.6597222222222222
+      }
+    },
+    "scoreRate": 0.6122685185185185,
+    "minScoreRate": 0.5069444444444444
+  },
+  {
+    "label": "C2+A+V",
+    "config": {
+      "rangeBase": 112,
+      "rangeUrgent": 104,
+      "minSepBase": 96,
+      "minSepReady": 116,
+      "minSepUrgent": 92,
+      "allowedEven": 2,
+      "allowedEvenUrgent": 3,
+      "allowedBehind": 2,
+      "allowedBehindUrgent": 4,
+      "virtBase": 1300,
+      "virtUrgent": 750,
+      "virtAhead": 2600,
+      "virtDis": 2200
+    },
+    "perOpponent": {
+      "hybrid-gemini": {
+        "matches": 144,
+        "wins": 21,
+        "losses": 9,
+        "draws": 114,
+        "scoreRate": 0.5416666666666666
+      },
+      "gemini-4-neon": {
+        "matches": 144,
+        "wins": 56,
+        "losses": 19,
+        "draws": 69,
+        "scoreRate": 0.6284722222222222
+      },
+      "opus-5-5": {
+        "matches": 144,
+        "wins": 55,
+        "losses": 4,
+        "draws": 85,
+        "scoreRate": 0.6770833333333334
+      }
+    },
+    "scoreRate": 0.6157407407407407,
+    "minScoreRate": 0.5416666666666666
+  }
+]

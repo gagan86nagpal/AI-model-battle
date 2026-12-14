@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-12-13T16:20:01.473Z",
+  "protocol": "Unzip original package → add a temporary reference bot → evaluate → validate/enable → repackage → unzip again → browser test",
+  "temporaryBot": "agent-smoke (integration fixture, no Opus/model authorship claimed)",
+  "checks": [
+    "ZIP CRC and every packaged checksum verified after both extractions",
+    "New bot scaffolded without editing registry or UI",
+    "Revision snapshot saved",
+    "Real balanced evaluation report created",
+    "Validation promoted draft to ready",
+    "Original bots and disabled Sol slot preserved after repackaging",
+    "Fresh-seed holdout and source freeze command succeeded",
+    "Added bot selectable and active in Watch duel",
+    "Added bot selectable and active in Play against bot; real keyboard movement verified",
+    "Added bot runs in Training lab Web Worker",
+    "Both controller slots and spawn assignments balanced",
+    "No browser runtime exceptions"
+  ],
+  "benchmark": {
+    "matches": 12,
+    "wins": 3,
+    "losses": 8,
+    "draws": 1,
+    "winRate": 0.25,
+    "scoreRate": 0.2916666666666667,
+    "errors": 0,
+    "selfHits": 0,
+    "shots": 594,
+    "hits": 16,
+    "accuracy": 0.026936026936026935,
+    "meanSeconds": 43.81805555555555
+  },
+  "finalPackageExcludesTemporaryFixture": true
+}

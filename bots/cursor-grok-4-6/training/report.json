@@ -1,0 +1,119 @@
+{
+  "controllerId": "cursor-grok-4-6",
+  "model": "cursor-grok-4.6",
+  "stage": "Candidate evaluated",
+  "sha256": "8a707dc9c8df9e76d4dc28f38dc895265356a268e2f6948f55fe8416b4b00631",
+  "iterations": [
+    {
+      "version": "v0",
+      "changes": "Unmodified Prototype v2 starter copied by bot:new. Baseline for later revisions.",
+      "resultFile": "training/v0-prototype.json",
+      "prototype": {"matches": 144, "wins": 53, "losses": 53, "draws": 38, "scoreRate": 0.5, "errors": 0, "selfHits": 18},
+      "guardFile": "training/v0-guard.json",
+      "guard": {"matches": 144, "wins": 144, "losses": 0, "draws": 0, "scoreRate": 1, "errors": 0, "selfHits": 6}
+    },
+    {
+      "version": "v1",
+      "changes": "Rewrote movement/aiming: closer preferred range, turret-intent dodge, shot-quality filter, HP/time range. Increased hits but lost more often.",
+      "resultFile": "training/v1-prototype.json",
+      "prototype": {"matches": 144, "wins": 48, "losses": 57, "draws": 39, "scoreRate": 0.46875, "errors": 0, "selfHits": 10},
+      "guardFile": "training/v1-guard.json",
+      "guard": {"matches": 144, "wins": 144, "losses": 0, "draws": 0, "scoreRate": 1, "errors": 0, "selfHits": 3}
+    },
+    {
+      "version": "v2",
+      "changes": "Returned to the prototype loop and retuned range 180, lead 0.35, danger corridor 40, dodgeWeight 2000, strafe 0.85 after a config sweep on seeds 1-6.",
+      "resultFile": "training/v2-prototype.json",
+      "prototype": {"matches": 144, "wins": 92, "losses": 24, "draws": 28, "scoreRate": 0.7361111111111112, "errors": 0, "selfHits": 29},
+      "guardFile": "training/v2-guard.json",
+      "guard": {"matches": 144, "wins": 144, "losses": 0, "draws": 0, "scoreRate": 1, "errors": 0, "selfHits": 3}
+    },
+    {
+      "version": "v3",
+      "changes": "Stacked bounce-back fire rejection, stalemate closing, HP/time kiting, distance-dependent lead, and a different orbit frequency. Net regression vs v2.",
+      "resultFile": "training/v3-prototype.json",
+      "prototype": {"matches": 144, "wins": 86, "losses": 25, "draws": 33, "scoreRate": 0.7118055555555556, "errors": 0, "selfHits": 18},
+      "guardFile": "training/v3-guard.json",
+      "guard": {"matches": 144, "wins": 142, "losses": 2, "draws": 0, "scoreRate": 0.9861111111111112, "errors": 0, "selfHits": 2}
+    },
+    {
+      "version": "v4",
+      "changes": "Kept v2 core. Ablations found enemy-aim strafe (when opponent cooldown < 0.08) helpful; combined it with danger 38, fireAlign 0.08, strafe 0.9.",
+      "resultFile": "training/v4-prototype.json",
+      "prototype": {"matches": 144, "wins": 101, "losses": 10, "draws": 33, "scoreRate": 0.8159722222222222, "errors": 0, "selfHits": 18},
+      "prototypeUnseen13to24File": "training/v4-prototype-13-24.json",
+      "prototypeUnseen13to24": {"matches": 144, "wins": 84, "losses": 20, "draws": 40, "scoreRate": 0.7222222222222222, "errors": 0, "selfHits": 21},
+      "guardFile": "training/v4-guard.json",
+      "guard": {"matches": 144, "wins": 142, "losses": 2, "draws": 0, "scoreRate": 0.9861111111111112, "errors": 0, "selfHits": 6}
+    },
+    {
+      "version": "v5",
+      "changes": "Frozen candidate. Added extra dodge weight/radius on own bounced bullets and first-bounce self-hit fire rejection. Selected because seeds 13-24 and guard both improved versus v4, with similar 1-24 score.",
+      "resultFile": "training/v5-prototype.json",
+      "prototype": {"matches": 144, "wins": 89, "losses": 15, "draws": 40, "scoreRate": 0.7569444444444444, "errors": 0, "selfHits": 17},
+      "prototype13to24File": "training/v5-prototype-13-24.json",
+      "prototype13to24": {"matches": 144, "wins": 98, "losses": 14, "draws": 32, "scoreRate": 0.7916666666666666, "errors": 0, "selfHits": 9},
+      "validation101to112File": "training/v5-prototype-101-112.json",
+      "validation101to112": {"matches": 144, "wins": 81, "losses": 23, "draws": 40, "scoreRate": 0.7013888888888888, "errors": 0, "selfHits": 12},
+      "guardFile": "training/v5-guard.json",
+      "guard": {"matches": 144, "wins": 144, "losses": 0, "draws": 0, "scoreRate": 1, "errors": 0, "selfHits": 1}
+    }
+  ],
+  "summary": {
+    "matches": 288,
+    "wins": 187,
+    "losses": 29,
+    "draws": 72,
+    "winRate": 0.6493055555555556,
+    "scoreRate": 0.7743055555555556,
+    "errors": 0,
+    "selfHits": 26,
+    "note": "Development seeds 1-24 vs prototype (v5 files v5-prototype.json + v5-prototype-13-24.json). Draw = 1/2. Paired spawns and both controller slots."
+  },
+  "holdout": {
+    "opponent": "prototype",
+    "seeds": [1334876447, 1334876456],
+    "maps": ["foundry", "crossfire", "pillars"],
+    "pairedStarts": true,
+    "balancedControllerSlots": true,
+    "source": "training/holdout-2026-12-13T16-54-59-536Z.json",
+    "freeze": "training/holdout-2026-12-13T16-54-59-536Z-freeze.json",
+    "summary": {
+      "matches": 120,
+      "wins": 66,
+      "losses": 19,
+      "draws": 35,
+      "winRate": 0.55,
+      "scoreRate": 0.6958333333333333,
+      "errors": 0,
+      "selfHits": 10,
+      "shots": 7092,
+      "hits": 146,
+      "accuracy": 0.020586576424139875
+    }
+  },
+  "holdoutGuardSameSeeds": {
+    "opponent": "guard",
+    "seeds": [1334876447, 1334876456],
+    "source": "training/holdout-guard-same-seeds.json",
+    "note": "Same frozen source and seed range as the prototype holdout. Controller was not edited between these evaluations.",
+    "summary": {
+      "matches": 120,
+      "wins": 119,
+      "losses": 1,
+      "draws": 0,
+      "winRate": 0.9916666666666667,
+      "scoreRate": 0.9916666666666667,
+      "errors": 0,
+      "selfHits": 6
+    }
+  },
+  "notes": [
+    "Controller is local deterministic JavaScript derived from Prototype v2. The model field is declared authorship, not a live inference API and not a claim of cryptographic identity.",
+    "Training used prototype and guard only. Astra's final strategy source was not inspected. No Astra-versus-this-bot or Sol duel was run; Sol remains untrained.",
+    "Evaluations used foundry, crossfire, and pillars with paired spawn assignments and both controller/color slots, 60s matches, draw = 1/2.",
+    "v1's extra prediction/filters raised accuracy but lost more. v3's stacked heuristics also lost to v2. Feature ablations kept enemy-aim strafe, tighter danger, slightly stricter fire alignment, and own-ricochet respect.",
+    "Held-out prototype result is 66W / 19L / 35D of 120 (score rate 0.6958) on seeds 1334876447-1334876456 after source freeze. Guard on those seeds: 119W / 1L / 0D. Zero controller errors.",
+    "Limitations: 24-direction movement search; constant-velocity intercept with lead 0.35; first-bounce-only self-hit fire heuristic; timeout draws remain common (especially 3-3); seed-band variance is real (training 1-24 score 0.774 vs holdout 0.696); not claimed stronger than Astra or generally unbeatable."
+  ]
+}

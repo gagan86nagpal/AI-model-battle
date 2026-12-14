@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Agent Arena — Gameplay & screenshots</title>
+  <meta name="description" content="Actual browser gameplay and tournament screenshots from Agent Arena.">
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0b151a;color:#dce9ec}body{max-width:1120px;margin:0 auto;padding:40px 24px}a{color:#b7ee72}header{display:flex;justify-content:space-between;align-items:center;gap:24px}h1{font-size:clamp(30px,6vw,54px);letter-spacing:-2px;margin:56px 0 14px}h2{margin-top:48px}p{color:#a3b4bb;line-height:1.65}.eyebrow{font:12px ui-monospace,monospace;letter-spacing:3px;color:#b7ee72}video,img{display:block;width:100%;height:auto;border:1px solid #2e454f;border-radius:12px;background:#071015}video{margin-top:26px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.button{background:#b7ee72;color:#15200b;padding:12px 18px;border-radius:6px;text-decoration:none;font-weight:700}footer{border-top:1px solid #2e454f;margin-top:48px;padding:24px 0;font-size:13px;color:#a3b4bb}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header><a href="../">⌖ AGENT ARENA</a><a class="button" href="../">Play in your browser ↗</a></header>
+  <h1>Let the bots settle it.</h1>
+  <span class="eyebrow">ACTUAL BROWSER GAMEPLAY · NO LIVE MODEL CALLS</span>
+  <p>Nine model-labelled controllers. The same tank physics for every entrant. Play against a bot, watch a duel, or run a first-to-three double-elimination championship.</p>
+  <video controls playsinline preload="metadata" poster="arena.png" aria-label="Agent Arena gameplay demonstration">
+    <source src="gameplay.mp4" type="video/mp4">
+    <a href="gameplay.mp4">Download the gameplay recording</a>
+  </video>
+  <p>The silent recording shows real deterministic gameplay and the actual tournament interface. It is a demo, not evidence of general model superiority.</p>
+  <h2>Screenshots</h2>
+  <div class="grid">
+    <a href="arena.png"><img src="arena.png" alt="Agent Arena with red and blue tanks, live telemetry and bot selection" loading="lazy"></a>
+    <a href="tournament.png"><img src="tournament.png" alt="Nine-bot double-elimination tournament" loading="lazy"></a>
+  </div>
+  <p><a href="gameplay.mp4" download>Download MP4</a> · <a href="gameplay.gif" download>Download animated GIF</a> · <a href="arena.png" download>Arena PNG</a> · <a href="tournament.png" download>Tournament PNG</a></p>
+  <footer>All gameplay runs locally in your browser. No API keys, account sign-in, or model inference required. Desktop keyboard/mouse controls; smaller screens support spectating.</footer>
+</body>
+</html>

@@ -1,0 +1,903 @@
+import {
+  WIDTH,
+  HEIGHT,
+  DT,
+  lineClear,
+  validPosition,
+  circleRect,
+  rayRect,
+  wrap,
+  clamp,
+  rng,
+} from '../../src/engine.js';
+
+export const metadata = {
+  name: 'Gemini 4 Neon',
+  author: 'Gemini 4 Neon',
+  model: 'gemini-4-neon',
+  version: '0.1.0',
+};
+
+const COMPASS_16 = Array.from({ length: 16 }, (_, i) => {
+  const a = (i * Math.PI) / 8;
+  return { mx: Math.cos(a), my: Math.sin(a) };
+});
+const MOVE_CANDIDATES = [...COMPASS_16, { mx: 0, my: 0 }];
+
+const CONT_DIRS = [
+  ...Array.from({ length: 8 }, (_, i) => {
+    const a = (i * Math.PI) / 4;
+    return { mx: Math.cos(a), my: Math.sin(a) };
+  }),
+  { mx: 0, my: 0 },
+];
+
+function simTankStep(x, y, mx, my, dt, walls, r, speed) {
+  const mag = Math.hypot(mx, my);
+  if (mag > 1) {
+    mx /= mag;
+    my /= mag;
+  }
+  const dx = mx * speed * dt;
+  const dy = my * speed * dt;
+  let nx = clamp(x + dx, r + 8, WIDTH - r - 8);
+  for (let i = 0; i < walls.length; i++) {
+    if (circleRect(nx, y, r, walls[i])) {
+      nx = x;
+      break;
+    }
+  }
+  let ny = clamp(y + dy, r + 8, HEIGHT - r - 8);
+  for (let i = 0; i < walls.length; i++) {
+    if (circleRect(nx, ny, r, walls[i])) {
+      ny = y;
+      break;
+    }
+  }
+  return { x: nx, y: ny };
+}
+
+function simTankMulti(x, y, mx, my, totalDt, steps, walls, r, speed) {
+  const dt = totalDt / steps;
+  let cx = x;
+  let cy = y;
+  for (let i = 0; i < steps; i++) {
+    const p = simTankStep(cx, cy, mx, my, dt, walls, r, speed);
+    cx = p.x;
+    cy = p.y;
+  }
+  return { x: cx, y: cy };
+}
+
+function buildMapCache(walls, rules) {
+  const br = rules.bulletRadius;
+  const tr = rules.tankRadius;
+  const expandedBullet = walls.map((w) => ({
+    x: w.x - br,
+    y: w.y - br,
+    w: w.w + 2 * br,
+    h: w.h + 2 * br,
+  }));
+
+  // Reflecting surfaces for 1-bounce bank shots
+  // type: 'v' (vertical x = pos, normal nx) or 'h' (horizontal y = pos, normal ny)
+  const surfaces = [
+    { type: 'v', pos: 8 + br, min: 8 + br, max: HEIGHT - 8 - br, nx: 1, ny: 0 },
+    { type: 'v', pos: WIDTH - 8 - br, min: 8 + br, max: HEIGHT - 8 - br, nx: -1, ny: 0 },
+    { type: 'h', pos: 8 + br, min: 8 + br, max: WIDTH - 8 - br, nx: 0, ny: 1 },
+    { type: 'h', pos: HEIGHT - 8 - br, min: 8 + br, max: WIDTH - 8 - br, nx: 0, ny: -1 },
+  ];
+  for (const w of expandedBullet) {
+    surfaces.push({ type: 'v', pos: w.x, min: w.y, max: w.y + w.h, nx: -1, ny: 0 });
+    surfaces.push({ type: 'v', pos: w.x + w.w, min: w.y, max: w.y + w.h, nx: 1, ny: 0 });
+    surfaces.push({ type: 'h', pos: w.y, min: w.x, max: w.x + w.w, nx: 0, ny: -1 });
+    surfaces.push({ type: 'h', pos: w.y + w.h, min: w.x, max: w.x + w.w, nx: 0, ny: 1 });
+  }
+
+  // Static visibility graph for fast shortest-path navigation
+  const pad = tr + 10;
+  const nodes = [];
+  for (const w of walls) {
+    for (const x of [w.x - pad, w.x + w.w + pad]) {
+      for (const y of [w.y - pad, w.y + w.h + pad]) {
+        if (validPosition(x, y, walls, tr)) {
+          nodes.push({ x, y });
+        }
+      }
+    }
+  }
+  const n = nodes.length;
+  const adj = Array.from({ length: n }, () => []);
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 1; j < n; j++) {
+      if (lineClear(nodes[i].x, nodes[i].y, nodes[j].x, nodes[j].y, walls, tr + 1.5)) {
+        const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+        adj[i].push({ to: j, d });
+        adj[j].push({ to: i, d });
+      }
+    }
+  }
+
+  return { expandedBullet, surfaces, nodes, adj };
+}
+
+function findNextWaypoint(sx, sy, tx, ty, walls, rules, cache) {
+  const tr = rules.tankRadius;
+  if (lineClear(sx, sy, tx, ty, walls, tr + 1.5)) {
+    return { x: tx, y: ty, dist: Math.hypot(tx - sx, ty - sy) };
+  }
+  const nodes = cache.nodes;
+  const n = nodes.length;
+  // Index n = start, n+1 = target
+  const total = n + 2;
+  const dist = new Float64Array(total).fill(Infinity);
+  const prev = new Int32Array(total).fill(-1);
+  const done = new Uint8Array(total);
+  dist[n] = 0;
+
+  // Connect start to visible static nodes
+  const startEdges = [];
+  const goalVis = new Uint8Array(n);
+  const goalDist = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    const nd = nodes[i];
+    if (lineClear(sx, sy, nd.x, nd.y, walls, tr + 1.5)) {
+      startEdges.push({ to: i, d: Math.hypot(nd.x - sx, nd.y - sy) });
+    }
+    if (lineClear(tx, ty, nd.x, nd.y, walls, tr + 1.5)) {
+      goalVis[i] = 1;
+      goalDist[i] = Math.hypot(nd.x - tx, nd.y - ty);
+    }
+  }
+
+  for (let k = 0; k < total; k++) {
+    let u = -1;
+    let bestD = Infinity;
+    for (let i = 0; i < total; i++) {
+      if (!done[i] && dist[i] < bestD) {
+        bestD = dist[i];
+        u = i;
+      }
+    }
+    if (u < 0 || u === n + 1) break;
+    done[u] = 1;
+
+    if (u === n) {
+      for (let j = 0; j < startEdges.length; j++) {
+        const e = startEdges[j];
+        const nd = bestD + e.d;
+        if (nd < dist[e.to]) {
+          dist[e.to] = nd;
+          prev[e.to] = u;
+        }
+      }
+    } else if (u < n) {
+      const edges = cache.adj[u];
+      for (let j = 0; j < edges.length; j++) {
+        const e = edges[j];
+        if (done[e.to]) continue;
+        const nd = bestD + e.d;
+        if (nd < dist[e.to]) {
+          dist[e.to] = nd;
+          prev[e.to] = u;
+        }
+      }
+      if (goalVis[u]) {
+        const nd = bestD + goalDist[u];
+        if (nd < dist[n + 1]) {
+          dist[n + 1] = nd;
+          prev[n + 1] = u;
+        }
+      }
+    }
+  }
+
+  if (prev[n + 1] < 0) {
+    return { x: tx, y: ty, dist: Math.hypot(tx - sx, ty - sy) };
+  }
+  let cur = n + 1;
+  while (prev[cur] !== n && prev[cur] >= 0) {
+    cur = prev[cur];
+  }
+  if (cur < n) {
+    return { x: nodes[cur].x, y: nodes[cur].y, dist: dist[n + 1] };
+  }
+  return { x: tx, y: ty, dist: dist[n + 1] };
+}
+
+function traceRaySegments(x0, y0, vx0, vy0, startBounces, maxTime, maxBounces, rules, expWalls) {
+  const segs = [];
+  const br = rules.bulletRadius;
+  let x = x0;
+  let y = y0;
+  let vx = vx0;
+  let vy = vy0;
+  let start = 0;
+  let bounces = startBounces;
+  const xMin = 8 + br;
+  const xMax = WIDTH - 8 - br;
+  const yMin = 8 + br;
+  const yMax = HEIGHT - 8 - br;
+
+  for (let k = 0; k < 8 && start < maxTime - 1e-6; k++) {
+    const len = maxTime - start;
+    const dx = vx * len;
+    const dy = vy * len;
+    let hit = null;
+    const add = (t, nx, ny) => {
+      if (t >= -1e-7 && t <= 1 && (!hit || t < hit.t)) {
+        hit = { t: Math.max(0, t), nx, ny };
+      }
+    };
+    if (dx < -1e-9) add((xMin - x) / dx, 1, 0);
+    if (dx > 1e-9) add((xMax - x) / dx, -1, 0);
+    if (dy < -1e-9) add((yMin - y) / dy, 0, 1);
+    if (dy > 1e-9) add((yMax - y) / dy, 0, -1);
+    for (let i = 0; i < expWalls.length; i++) {
+      const h = rayRect(x, y, dx, dy, expWalls[i]);
+      if (h) add(h.t, h.nx, h.ny);
+    }
+    const finish = hit ? start + len * hit.t : maxTime;
+    segs.push({ x, y, vx, vy, start, end: finish, bounces });
+    if (!hit) break;
+    x += dx * hit.t;
+    y += dy * hit.t;
+    const dot = vx * hit.nx + vy * hit.ny;
+    vx -= 2 * dot * hit.nx;
+    vy -= 2 * dot * hit.ny;
+    x += hit.nx * 0.02;
+    y += hit.ny * 0.02;
+    start = finish;
+    bounces++;
+    if (bounces > maxBounces) break;
+  }
+  return segs;
+}
+
+function forecastAllBullets(o, horizon, expWalls) {
+  const dangers = [];
+  const ownThreat = [];
+  const r = o.rules;
+  const sid = o.self.id;
+  for (let i = 0; i < o.bullets.length; i++) {
+    const b = o.bullets[i];
+    const maxT = Math.min(horizon, r.bulletLifetime - b.age);
+    if (maxT <= 0.005) continue;
+    const segs = traceRaySegments(b.x, b.y, b.vx, b.vy, b.bounces, maxT, r.maxBounces, r, expWalls);
+    for (let j = 0; j < segs.length; j++) {
+      const seg = segs[j];
+      const isDanger = b.owner !== sid || seg.bounces > 0;
+      if (isDanger) {
+        dangers.push({
+          ...seg,
+          owner: b.owner,
+          soft: false,
+        });
+      }
+      if (b.owner === sid) {
+        ownThreat.push(seg);
+      }
+    }
+  }
+  return { dangers, ownThreat };
+}
+
+function segMinDist(seg, tx, ty, tvx, tvy, tStart, tEnd) {
+  const lo = Math.max(seg.start, tStart);
+  const hi = Math.min(seg.end, tEnd);
+  if (hi < lo) return null;
+  // Position of bullet at t = lo
+  const bx = seg.x + seg.vx * (lo - seg.start);
+  const by = seg.y + seg.vy * (lo - seg.start);
+  // Position of tank at t = lo
+  const px = tx + tvx * (lo - tStart);
+  const py = ty + tvy * (lo - tStart);
+  const rx = bx - px;
+  const ry = by - py;
+  const rvx = seg.vx - tvx;
+  const rvy = seg.vy - tvy;
+  const vv = rvx * rvx + rvy * rvy;
+  const dt = vv > 1e-6 ? clamp(-(rx * rvx + ry * rvy) / vv, 0, hi - lo) : 0;
+  const d = Math.hypot(rx + rvx * dt, ry + rvy * dt);
+  return { dist: d, t: lo + dt };
+}
+
+function penaltyForDist(d, t, soft) {
+  if (soft) {
+    if (d >= 48) return 0;
+    const f = (48 - d) / 48;
+    return 180 * f * f * Math.exp(-t * 1.4);
+  }
+  // Exact hit radius is tankRadius (17) + bulletRadius (3) = 20
+  if (d < 23.5) {
+    return (120000 + (23.5 - d) * 4000) * Math.exp(-t * 0.75);
+  }
+  if (d < 34) {
+    const f = (34 - d) / 10.5;
+    return 6500 * f * f * Math.exp(-t * 0.85);
+  }
+  if (d < 58) {
+    const f = (58 - d) / 24;
+    return 550 * f * f * Math.exp(-t * 1.15);
+  }
+  return 0;
+}
+
+function evalPathDanger(x0, y0, mx, my, t0, t1, segments, walls, r, speed) {
+  // Approximate tank motion over [t0, t1] with 3 wall-clamped piecewise segments
+  const nSteps = 3;
+  const stepDt = (t1 - t0) / nSteps;
+  let cx = x0;
+  let cy = y0;
+  let pen = 0;
+  let hit = false;
+
+  for (let s = 0; s < nSteps; s++) {
+    const st = t0 + s * stepDt;
+    const en = st + stepDt;
+    const nxt = simTankMulti(cx, cy, mx, my, stepDt, 2, walls, r, speed);
+    const vx = (nxt.x - cx) / stepDt;
+    const vy = (nxt.y - cy) / stepDt;
+
+    for (let i = 0; i < segments.length; i++) {
+      const seg = segments[i];
+      if (seg.end < st || seg.start > en) continue;
+      const res = segMinDist(seg, cx, cy, vx, vy, st, en);
+      if (res) {
+        if (!seg.soft && res.dist < 23.5) hit = true;
+        pen += penaltyForDist(res.dist, res.t, seg.soft);
+      }
+    }
+    cx = nxt.x;
+    cy = nxt.y;
+  }
+  return { pen, hit, endX: cx, endY: cy };
+}
+
+function predictEnemyPos(e, t, walls, r, leadScale) {
+  const vx = e.vx * leadScale;
+  const vy = e.vy * leadScale;
+  const spd = Math.hypot(vx, vy);
+  if (spd < 1 || t <= 0) return { x: e.x, y: e.y };
+  const steps = Math.max(1, Math.min(8, Math.ceil(t / 0.12)));
+  const dt = t / steps;
+  let x = e.x;
+  let y = e.y;
+  for (let i = 0; i < steps; i++) {
+    const nx = clamp(x + vx * dt, r + 8, WIDTH - r - 8);
+    let okX = true;
+    for (let j = 0; j < walls.length; j++) {
+      if (circleRect(nx, y, r, walls[j])) {
+        okX = false;
+        break;
+      }
+    }
+    if (okX) x = nx;
+    const ny = clamp(y + vy * dt, r + 8, HEIGHT - r - 8);
+    let okY = true;
+    for (let j = 0; j < walls.length; j++) {
+      if (circleRect(x, ny, r, walls[j])) {
+        okY = false;
+        break;
+      }
+    }
+    if (okY) y = ny;
+  }
+  return { x, y };
+}
+
+function muzzleValid(sx, sy, angle, walls, r) {
+  const mx = sx + Math.cos(angle) * (r + 8);
+  const my = sy + Math.sin(angle) * (r + 8);
+  if (mx <= 12 || mx >= WIDTH - 12 || my <= 12 || my >= HEIGHT - 12) return null;
+  for (let i = 0; i < walls.length; i++) {
+    if (circleRect(mx, my, 4, walls[i])) return null;
+  }
+  return { x: mx, y: my };
+}
+
+function evaluateShot(sx, sy, svx, svy, angle, e, walls, rules, expWalls, leadScale, maxBouncesAllowed, maxFlight) {
+  const muz = muzzleValid(sx, sy, angle, walls, rules.tankRadius);
+  if (!muz) return null;
+  const bvx = Math.cos(angle) * rules.bulletSpeed;
+  const bvy = Math.sin(angle) * rules.bulletSpeed;
+  const safetyHorizon = Math.max(maxFlight, 2.3);
+  const segs = traceRaySegments(muz.x, muz.y, bvx, bvy, 0, safetyHorizon, rules.maxBounces, rules, expWalls);
+
+  let selfRisk = false;
+  let bestHit = null;
+
+  for (let i = 0; i < segs.length; i++) {
+    const seg = segs[i];
+    // Self-hit safety check on bounces >= 1
+    if (seg.bounces >= 1 && seg.start < 2.2) {
+      // Check against stationary self AND moving self
+      const r0 = segMinDist(seg, sx, sy, 0, 0, 0, 2.2);
+      const r1 = segMinDist(seg, sx, sy, svx * 0.6, svy * 0.6, 0, 2.2);
+      const minSelf = Math.min(r0 ? r0.dist : 999, r1 ? r1.dist : 999);
+      const tSelf = Math.min(r0 ? r0.t : 99, r1 ? r1.t : 99);
+      if ((minSelf < 36 && tSelf < 1.1) || (minSelf < 25 && tSelf < 2.0)) {
+        selfRisk = true;
+      }
+    }
+
+    if (seg.bounces > maxBouncesAllowed || seg.start > maxFlight) continue;
+
+    // Evaluate closest approach to wall-clamped predicted enemy position
+    // Sample mid-time of segment or iterative closest time
+    const segEnd = Math.min(seg.end, maxFlight);
+    if (segEnd <= seg.start) continue;
+
+    // Approximate enemy linear motion during this segment
+    const tMid = 0.5 * (seg.start + segEnd);
+    const eMid = predictEnemyPos(e, tMid, walls, rules.tankRadius, leadScale);
+    const eStart = predictEnemyPos(e, seg.start, walls, rules.tankRadius, leadScale);
+    const segDur = Math.max(1e-4, segEnd - seg.start);
+    const eEnd = predictEnemyPos(e, segEnd, walls, rules.tankRadius, leadScale);
+    const evxEff = (eEnd.x - eStart.x) / segDur;
+    const evyEff = (eEnd.y - eStart.y) / segDur;
+
+    const hitRes = segMinDist(seg, eStart.x, eStart.y, evxEff, evyEff, seg.start, segEnd);
+    if (hitRes && hitRes.dist < 18) {
+      // Re-verify exact predicted enemy position at hitRes.t
+      const eExact = predictEnemyPos(e, hitRes.t, walls, rules.tankRadius, leadScale);
+      const bx = seg.x + seg.vx * (hitRes.t - seg.start);
+      const by = seg.y + seg.vy * (hitRes.t - seg.start);
+      const exactErr = Math.hypot(bx - eExact.x, by - eExact.y);
+      const staticErr = Math.hypot(bx - e.x, by - e.y);
+      if (exactErr < 16 && (!bestHit || hitRes.t < bestHit.t)) {
+        bestHit = {
+          t: hitRes.t,
+          bounces: seg.bounces,
+          err: exactErr,
+          staticErr,
+          bx,
+          by,
+          eMid,
+        };
+      }
+    }
+  }
+
+  if (!bestHit || selfRisk) return null;
+  return { angle, ...bestHit };
+}
+
+function localClearance(x, y, walls, r) {
+  let minD = Math.min(x - (r + 8), WIDTH - (r + 8) - x, y - (r + 8), HEIGHT - (r + 8) - y);
+  for (let i = 0; i < walls.length; i++) {
+    const w = walls[i];
+    const cx = clamp(x, w.x, w.x + w.w);
+    const cy = clamp(y, w.y, w.y + w.h);
+    const d = Math.hypot(x - cx, y - cy) - r;
+    if (d < minD) minD = d;
+  }
+  return minD;
+}
+
+export function createController({ id = 0, seed = 1 } = {}) {
+  const random = rng((seed ^ (id * 0x9e3779b9)) >>> 0);
+  let cache = null;
+  let orbit = random() < 0.5 ? 1 : -1;
+  let lastFlipTime = 0;
+  let prevEnemyCooldown = 0;
+  let prevEnemyVx = 0;
+  let prevEnemyVy = 0;
+  let enemyStability = 0.7;
+  let lastMoveX = 0;
+  let lastMoveY = 0;
+
+  return (o) => {
+    const s = o.self;
+    const e = o.opponent;
+    const r = o.rules;
+    if (!cache) cache = buildMapCache(o.walls, r);
+
+    const dx = e.x - s.x;
+    const dy = e.y - s.y;
+    const dist = Math.hypot(dx, dy) || 1;
+    const visible = lineClear(s.x, s.y, e.x, e.y, o.walls, 4);
+
+    // Track enemy velocity stability for smarter lead scaling
+    const eSpd = Math.hypot(e.vx, e.vy);
+    const pSpd = Math.hypot(prevEnemyVx, prevEnemyVy);
+    if (eSpd > 25 && pSpd > 25) {
+      const cosA = (e.vx * prevEnemyVx + e.vy * prevEnemyVy) / (eSpd * pSpd);
+      enemyStability = clamp(enemyStability * 0.65 + clamp((cosA + 0.2) / 1.2, 0.2, 1.0) * 0.35, 0.25, 0.98);
+    } else if (eSpd < 15) {
+      enemyStability = clamp(enemyStability * 0.7 + 0.3, 0.3, 0.95);
+    }
+    prevEnemyVx = e.vx;
+    prevEnemyVy = e.vy;
+
+    // Reactive juke: flip orbit when opponent fires or is about to fire (breaks linear lead!)
+    const enemyJustFired = e.cooldown > prevEnemyCooldown + 0.2;
+    const enemyAboutToFire = visible && e.cooldown <= 0.12 && prevEnemyCooldown > 0.12;
+    if ((enemyJustFired || enemyAboutToFire) && o.time - lastFlipTime > 0.45) {
+      orbit = -orbit;
+      lastFlipTime = o.time;
+    } else if (o.time - lastFlipTime > 2.4 + (id === 0 ? 0.3 : 0.0)) {
+      orbit = -orbit;
+      lastFlipTime = o.time;
+    }
+    prevEnemyCooldown = e.cooldown;
+
+    // 1. Forecast all bullet trajectories up to 1.5s
+    const { dangers, ownThreat } = forecastAllBullets(o, 1.5, cache.expandedBullet);
+
+    // Add soft threat for enemy's imminent direct shot when they are ready and aimed near us
+    if (visible && e.cooldown <= 0.16 && dist < 550) {
+      const angleToUs = Math.atan2(s.y - e.y, s.x - e.x);
+      if (Math.abs(wrap(angleToUs - e.angle)) < 0.35) {
+        const emx = e.x + Math.cos(e.angle) * (r.tankRadius + 8);
+        const emy = e.y + Math.sin(e.angle) * (r.tankRadius + 8);
+        const delay = Math.max(0, e.cooldown);
+        dangers.push({
+          x: emx,
+          y: emy,
+          vx: Math.cos(e.angle) * r.bulletSpeed,
+          vy: Math.sin(e.angle) * r.bulletSpeed,
+          start: delay,
+          end: delay + Math.min(1.0, (dist + 80) / r.bulletSpeed),
+          bounces: 0,
+          owner: e.id,
+          soft: true,
+        });
+      }
+    }
+
+    // Filter relevant bullet segments near our reachable radius for speed
+    const maxReach = r.tankSpeed * 1.4 + 90;
+    const nearbyDangers = [];
+    for (let i = 0; i < dangers.length; i++) {
+      const seg = dangers[i];
+      const dt = seg.end - seg.start;
+      const ex = seg.x + seg.vx * dt;
+      const ey = seg.y + seg.vy * dt;
+      const minX = Math.min(seg.x, ex) - maxReach;
+      const maxX = Math.max(seg.x, ex) + maxReach;
+      const minY = Math.min(seg.y, ey) - maxReach;
+      const maxY = Math.max(seg.y, ey) + maxReach;
+      if (s.x >= minX && s.x <= maxX && s.y >= minY && s.y <= maxY) {
+        nearbyDangers.push(seg);
+      }
+    }
+
+    // 2. Tactical movement desire (HP-aware & tempo-aware)
+    const hpDiff = s.hp - e.hp;
+    const urgent = hpDiff < 0 && o.timeRemaining < 22;
+    const cooldownAdvantage = s.cooldown <= 0.1 && e.cooldown > 0.25;
+    const cooldownDisadvantage = s.cooldown > 0.22 && e.cooldown <= 0.12;
+
+    let desiredRange = 185;
+    if (hpDiff > 0) desiredRange = 275;
+    else if (hpDiff < 0) desiredRange = urgent ? 130 : 160;
+    if (cooldownAdvantage && hpDiff <= 0) desiredRange -= 25;
+    if (cooldownDisadvantage && hpDiff >= 0) desiredRange += 35;
+
+    let goalX = 0;
+    let goalY = 0;
+    if (visible) {
+      const ux = dx / dist;
+      const uy = dy / dist;
+      const radial = clamp((dist - desiredRange) / 95, -1, 1);
+      const strafeW = hpDiff > 0 ? 0.9 : 0.85;
+      goalX = ux * radial - uy * orbit * strafeW;
+      goalY = uy * radial + ux * orbit * strafeW;
+    } else {
+      const wp = findNextWaypoint(s.x, s.y, e.x, e.y, o.walls, r, cache);
+      goalX = wp.x - s.x;
+      goalY = wp.y - s.y;
+    }
+    const gLen = Math.hypot(goalX, goalY) || 1;
+    goalX /= gLen;
+    goalY /= gLen;
+
+    // 3. Evaluate 17 candidate moves with 2-stage survival lookahead!
+    const hasHardDanger = nearbyDangers.length > 0;
+    const tickDt = 6 * DT; // 0.1s
+    let bestMove = { score: -Infinity, mx: 0, my: 0, nextX: s.x, nextY: s.y };
+
+    for (let i = 0; i < MOVE_CANDIDATES.length; i++) {
+      const c = MOVE_CANDIDATES[i];
+      // Simulate exact phase 1 (0 -> 0.1s)
+      const p1 = simTankMulti(s.x, s.y, c.mx, c.my, tickDt, 2, o.walls, r.tankRadius, r.tankSpeed);
+      const vx1 = (p1.x - s.x) / tickDt;
+      const vy1 = (p1.y - s.y) / tickDt;
+
+      // Phase 1 bullet danger check
+      let pen1 = 0;
+      for (let j = 0; j < nearbyDangers.length; j++) {
+        const seg = nearbyDangers[j];
+        if (seg.start > tickDt) continue;
+        const res = segMinDist(seg, s.x, s.y, vx1, vy1, 0, tickDt);
+        if (res) {
+          pen1 += penaltyForDist(res.dist, res.t, seg.soft);
+        }
+      }
+
+      // Phase 2 lookahead (0.1s -> 1.15s) across 9 escape continuations
+      let bestContPen = 0;
+      let safeCount = CONT_DIRS.length;
+      if (hasHardDanger) {
+        bestContPen = Infinity;
+        safeCount = 0;
+        for (let k = 0; k < CONT_DIRS.length; k++) {
+          const cd = CONT_DIRS[k];
+          const res2 = evalPathDanger(
+            p1.x,
+            p1.y,
+            cd.mx,
+            cd.my,
+            tickDt,
+            1.15,
+            nearbyDangers,
+            o.walls,
+            r.tankRadius,
+            r.tankSpeed
+          );
+          if (!res2.hit && res2.pen < 250) safeCount++;
+          if (res2.pen < bestContPen) bestContPen = res2.pen;
+        }
+      }
+
+      let score = -pen1 - bestContPen;
+
+      // Escape-room bonus: strongly prefer positions with multiple safe future exits
+      if (hasHardDanger) {
+        score += safeCount * 16;
+      }
+
+      // Tactical alignment along actual displaced vector (accounts for wall sliding!)
+      const actualSpeed = Math.hypot(vx1, vy1);
+      if (actualSpeed > 1) {
+        score += ((vx1 * goalX + vy1 * goalY) / r.tankSpeed) * 65;
+      } else if (c.mx !== 0 || c.my !== 0) {
+        // Tried to walk straight into a wall and barely moved
+        score -= 22;
+      }
+
+      // Anti-wall hugging / clearance bonus
+      const clr = localClearance(p1.x, p1.y, o.walls, r.tankRadius);
+      if (clr < 28) score -= (28 - clr) * 1.6;
+
+      // Slight map-center control bonus (helps herd opponent toward edges)
+      const centerD = Math.hypot(p1.x - WIDTH * 0.5, p1.y - HEIGHT * 0.5);
+      score -= centerD * 0.025;
+
+      // Maintain safe minimum distance from enemy (avoid point-blank collisions)
+      const nextEnemyDist = Math.hypot(p1.x - e.x, p1.y - e.y);
+      const minSep = urgent ? 85 : hpDiff > 0 ? 150 : 115;
+      if (nextEnemyDist < minSep) {
+        score -= (minSep - nextEnemyDist) * 4.5;
+      }
+
+      // Small momentum continuity to prevent jitter when no threats
+      if (!hasHardDanger) {
+        score += (c.mx * lastMoveX + c.my * lastMoveY) * 6;
+      }
+
+      if (score > bestMove.score) {
+        bestMove = { score, mx: c.mx, my: c.my, nextX: p1.x, nextY: p1.y, vx: vx1, vy: vy1 };
+      }
+    }
+
+    lastMoveX = bestMove.mx;
+    lastMoveY = bestMove.my;
+
+    // 4. Offensive Targeting: Direct + Escape-Biased + 1-Bounce Bank Shots
+    // Predict exact firing frame within this 0.1s window
+    const canFireWindow = s.cooldown <= 6 * DT + 1e-8 && o.bullets.filter((b) => b.owner === s.id).length < r.maxBullets;
+    const fireFrames = canFireWindow ? Math.max(1, Math.ceil((s.cooldown - 1e-8) / DT)) : 1;
+    const firePos =
+      fireFrames > 1
+        ? simTankMulti(s.x, s.y, bestMove.mx, bestMove.my, fireFrames * DT, fireFrames, o.walls, r.tankRadius, r.tankSpeed)
+        : simTankStep(s.x, s.y, bestMove.mx, bestMove.my, DT, o.walls, r.tankRadius, r.tankSpeed);
+    const maxTurnBeforeFire = fireFrames * r.turretSpeed * DT;
+
+    // Base lead scale adapts to distance and enemy velocity stability
+    const baseLead = clamp(0.42 + 0.52 * enemyStability, 0.4, 0.92);
+
+    // Check if one of our active bullets is already heading toward enemy to enable pincer aim
+    let pincerBiasX = 0;
+    let pincerBiasY = 0;
+    for (let i = 0; i < ownThreat.length; i++) {
+      const seg = ownThreat[i];
+      if (seg.start > 0.9) continue;
+      const res = segMinDist(seg, e.x, e.y, e.vx * 0.6, e.vy * 0.6, seg.start, Math.min(seg.end, 0.95));
+      if (res && res.dist < 52 && res.t > 0.08) {
+        // Bullet perpendicular direction; check which side has more wall clearance for enemy
+        const bLen = Math.hypot(seg.vx, seg.vy) || 1;
+        const perpX = -seg.vy / bLen;
+        const perpY = seg.vx / bLen;
+        const cPlus = localClearance(e.x + perpX * 48, e.y + perpY * 48, o.walls, r.tankRadius);
+        const cMinus = localClearance(e.x - perpX * 48, e.y - perpY * 48, o.walls, r.tankRadius);
+        const side = cPlus >= cMinus ? 1 : -1;
+        pincerBiasX = perpX * side * 32;
+        pincerBiasY = perpY * side * 32;
+        break;
+      }
+    }
+
+    let bestShot = null;
+    const considerShot = (shot, bonus) => {
+      if (!shot) return;
+      const turnErr = Math.abs(wrap(shot.angle - s.angle));
+      const score = bonus - shot.t * 48 - shot.err * 3.5 - shot.bounces * 22 - turnErr * 10;
+      if (!bestShot || score > bestShot.score) {
+        bestShot = { ...shot, score };
+      }
+    };
+
+    // 4a. Direct shot candidates (0 bounces)
+    const directLeads = [baseLead, baseLead * 0.65, 0.0];
+    for (let i = 0; i < directLeads.length; i++) {
+      const ld = directLeads[i];
+      // Iterative intercept time
+      let tEst = Math.max(0.05, (dist - 25) / r.bulletSpeed);
+      let pred = e;
+      for (let it = 0; it < 2; it++) {
+        pred = predictEnemyPos(e, tEst, o.walls, r.tankRadius, ld);
+        tEst = Math.max(0.04, (Math.hypot(pred.x - firePos.x, pred.y - firePos.y) - 25) / r.bulletSpeed);
+      }
+      const aimAngle = Math.atan2(pred.y - firePos.y, pred.x - firePos.x);
+      const shot = evaluateShot(
+        firePos.x,
+        firePos.y,
+        bestMove.vx || 0,
+        bestMove.vy || 0,
+        aimAngle,
+        e,
+        o.walls,
+        r,
+        cache.expandedBullet,
+        ld,
+        0,
+        1.65
+      );
+      considerShot(shot, i === 0 ? 115 : i === 1 ? 105 : 92);
+    }
+
+    // 4b. Pincer / escape-lane direct shot when an active bullet is already pressuring enemy
+    if (pincerBiasX !== 0 || pincerBiasY !== 0) {
+      const tEst = Math.max(0.05, (dist - 25) / r.bulletSpeed);
+      const pred = predictEnemyPos(e, tEst, o.walls, r.tankRadius, baseLead * 0.7);
+      const tx = clamp(pred.x + pincerBiasX, r.tankRadius + 10, WIDTH - r.tankRadius - 10);
+      const ty = clamp(pred.y + pincerBiasY, r.tankRadius + 10, HEIGHT - r.tankRadius - 10);
+      const aimAngle = Math.atan2(ty - firePos.y, tx - firePos.x);
+      if (lineClear(firePos.x, firePos.y, tx, ty, o.walls, 5)) {
+        const muz = muzzleValid(firePos.x, firePos.y, aimAngle, o.walls, r.tankRadius);
+        if (muz) {
+          // Verify no self-hit
+          const segs = traceRaySegments(
+            muz.x,
+            muz.y,
+            Math.cos(aimAngle) * r.bulletSpeed,
+            Math.sin(aimAngle) * r.bulletSpeed,
+            0,
+            2.2,
+            r.maxBounces,
+            r,
+            cache.expandedBullet
+          );
+          let safe = true;
+          for (let j = 0; j < segs.length; j++) {
+            const sg = segs[j];
+            if (sg.bounces >= 1 && sg.start < 2.0) {
+              const rs = segMinDist(sg, firePos.x, firePos.y, 0, 0, 0, 2.0);
+              if (rs && rs.dist < 32 && rs.t < 1.3) {
+                safe = false;
+                break;
+              }
+            }
+          }
+          if (safe && tEst < 1.35) {
+            considerShot({ angle: aimAngle, t: tEst, bounces: 0, err: 5 }, 118);
+          }
+        }
+      }
+    }
+
+    // 4c. 1-Bounce Bank Shots (works even when enemy is completely behind cover!)
+    const bankLead = clamp(baseLead * 0.75, 0.3, 0.75);
+    const maxBankTime = visible ? 1.45 : 1.95;
+    for (let i = 0; i < cache.surfaces.length; i++) {
+      const sf = cache.surfaces[i];
+      // Shooter must be on the outward side of the surface
+      if (sf.type === 'v') {
+        if ((firePos.x - sf.pos) * sf.nx <= 5) continue;
+        if ((e.x - sf.pos) * sf.nx <= 5) continue;
+      } else {
+        if ((firePos.y - sf.pos) * sf.ny <= 5) continue;
+        if ((e.y - sf.pos) * sf.ny <= 5) continue;
+      }
+
+      // Compute mirror point of enemy, iteratively refined for travel time
+      let target = { x: e.x, y: e.y };
+      let rx = 0;
+      let ry = 0;
+      let validBouncePoint = false;
+      for (let it = 0; it < 2; it++) {
+        if (sf.type === 'v') {
+          rx = 2 * sf.pos - target.x;
+          ry = target.y;
+          const denom = rx - firePos.x;
+          if (Math.abs(denom) < 1e-3) {
+            validBouncePoint = false;
+            break;
+          }
+          const frac = (sf.pos - firePos.x) / denom;
+          const hitY = firePos.y + (ry - firePos.y) * frac;
+          validBouncePoint = frac > 0.02 && frac < 0.98 && hitY >= sf.min && hitY <= sf.max;
+        } else {
+          rx = target.x;
+          ry = 2 * sf.pos - target.y;
+          const denom = ry - firePos.y;
+          if (Math.abs(denom) < 1e-3) {
+            validBouncePoint = false;
+            break;
+          }
+          const frac = (sf.pos - firePos.y) / denom;
+          const hitX = firePos.x + (rx - firePos.x) * frac;
+          validBouncePoint = frac > 0.02 && frac < 0.98 && hitX >= sf.min && hitX <= sf.max;
+        }
+        if (!validBouncePoint) break;
+        const travelT = Math.max(0.05, (Math.hypot(rx - firePos.x, ry - firePos.y) - 25) / r.bulletSpeed);
+        if (travelT > maxBankTime) {
+          validBouncePoint = false;
+          break;
+        }
+        target = predictEnemyPos(e, travelT, o.walls, r.tankRadius, bankLead);
+      }
+
+      if (!validBouncePoint) continue;
+      const aimAngle = Math.atan2(ry - firePos.y, rx - firePos.x);
+      const shot = evaluateShot(
+        firePos.x,
+        firePos.y,
+        bestMove.vx || 0,
+        bestMove.vy || 0,
+        aimAngle,
+        e,
+        o.walls,
+        r,
+        cache.expandedBullet,
+        bankLead,
+        1,
+        maxBankTime
+      );
+      considerShot(shot, visible ? 95 : 108);
+    }
+
+    // Determine final aimAngle and fire decision
+    let aimAngle;
+    let shouldFire = false;
+
+    if (bestShot) {
+      aimAngle = bestShot.angle;
+      if (canFireWindow) {
+        const diff = Math.abs(wrap(aimAngle - s.angle));
+        // Only fire when turret will reach dead-on alignment at the firing frame
+        if (diff <= maxTurnBeforeFire + 0.025) {
+          // Verify actual angle at firing frame
+          const actualFireAngle = wrap(s.angle + clamp(wrap(aimAngle - s.angle), -maxTurnBeforeFire, maxTurnBeforeFire));
+          if (Math.abs(wrap(actualFireAngle - aimAngle)) <= 0.03) {
+            shouldFire = true;
+          }
+        }
+      }
+    } else {
+      // Pre-aim toward enemy (or predicted intercept) so turret is ready when sightline opens
+      const tPre = Math.min(1.2, dist / r.bulletSpeed);
+      const pre = predictEnemyPos(e, tPre, o.walls, r.tankRadius, 0.5);
+      aimAngle = Math.atan2(pre.y - s.y, pre.x - s.x);
+    }
+
+    return {
+      moveX: Number.isFinite(bestMove.mx) ? bestMove.mx : 0,
+      moveY: Number.isFinite(bestMove.my) ? bestMove.my : 0,
+      aimAngle: Number.isFinite(aimAngle) ? wrap(aimAngle) : s.angle,
+      fire: shouldFire === true,
+    };
+  };
+}

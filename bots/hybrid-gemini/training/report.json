@@ -1,0 +1,338 @@
+{
+  "controllerId": "hybrid-gemini",
+  "model": "gemini-4-neon",
+  "stage": "Frozen candidate evaluated on untouched seeds against both parent bots (gemini-4-neon, opus-5-5)",
+  "sha256": "971be102d1d4af8d1597c1d5efed02c101e8564bf80bc97550f230529e128b91",
+  "derivedFrom": [
+    "opus-5-5",
+    "gemini-4-neon"
+  ],
+  "iterations": [
+    {
+      "version": "v0-starter",
+      "sha256": "6f673fb16c42307479549c7b16939591543185c8a2bf02f44d207c654e0b816f",
+      "changes": "Unmodified Prototype v2 starter scaffold created by bot:new. Not evaluated."
+    },
+    {
+      "version": "v1",
+      "sha256": "971be102d1d4af8d1597c1d5efed02c101e8564bf80bc97550f230529e128b91",
+      "changes": "Rewrote the controller as a hybrid: Opus 5.5's virtual-threat anticipation, 16-direction bullet-blocked escape modelling, multi-bounce angle sweep and tactical goal grid, combined with Gemini 4 Neon's continuous analytic dodging, reload-tempo hit-and-fade, wall-herding, crossfire bank combos and extended self-ricochet safety.",
+      "resultFile": "training/v1-prototype.json",
+      "guardResultFile": "training/v1-guard.json",
+      "parentResultFiles": [
+        "training/v1-gemini.json",
+        "training/v1-opus-1-6.json",
+        "training/v1-opus-7-12.json"
+      ],
+      "summary": {
+        "matches": 144,
+        "wins": 140,
+        "losses": 0,
+        "draws": 4,
+        "winRate": 0.9722222222222222,
+        "scoreRate": 0.9861111111111112,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 3040,
+        "hits": 248,
+        "accuracy": 0.08157894736842106,
+        "meanSeconds": 54.6011574074074
+      },
+      "vsGemini": {
+        "matches": 144,
+        "wins": 36,
+        "losses": 26,
+        "draws": 82,
+        "winRate": 0.25,
+        "scoreRate": 0.5347222222222222,
+        "errors": 0,
+        "selfHits": 1,
+        "shots": 6030,
+        "hits": 56,
+        "accuracy": 0.009286898839137645,
+        "meanSeconds": 59.97233796296296
+      },
+      "vsOpus": {
+        "matches": 144,
+        "wins": 54,
+        "losses": 12,
+        "draws": 78,
+        "errors": 0,
+        "selfHits": 0,
+        "scoreRate": 0.6458333333333334
+      }
+    }
+  ],
+  "summary": {
+    "matches": 144,
+    "wins": 36,
+    "losses": 26,
+    "draws": 82,
+    "winRate": 0.25,
+    "scoreRate": 0.5347222222222222,
+    "errors": 0,
+    "selfHits": 1,
+    "shots": 6030,
+    "hits": 56,
+    "accuracy": 0.009286898839137645,
+    "meanSeconds": 59.97233796296296
+  },
+  "summaryNote": "Development suite vs gemini-4-neon, seeds 1:12, 144 balanced matches.",
+  "holdout": {
+    "opponent": "gemini-4-neon",
+    "seeds": [
+      3848106320,
+      3848106329
+    ],
+    "source": "training/holdout-2026-12-14T01-46-12-979Z.json",
+    "freeze": "training/holdout-2026-12-14T01-46-12-979Z-freeze.json",
+    "summary": {
+      "matches": 120,
+      "wins": 33,
+      "losses": 30,
+      "draws": 57,
+      "winRate": 0.275,
+      "scoreRate": 0.5125,
+      "errors": 0,
+      "selfHits": 0,
+      "shots": 5055,
+      "hits": 43,
+      "accuracy": 0.008506429277942632,
+      "meanSeconds": 59.95694444444445
+    }
+  },
+  "secondaryHoldout": {
+    "opponent": "opus-5-5",
+    "seeds": [
+      861772245,
+      861772254
+    ],
+    "source": "training/holdout-2026-12-14T01-46-14-567Z.json",
+    "freeze": "training/holdout-2026-12-14T01-46-14-567Z-freeze.json",
+    "summary": {
+      "matches": 120,
+      "wins": 45,
+      "losses": 7,
+      "draws": 68,
+      "winRate": 0.375,
+      "scoreRate": 0.6583333333333333,
+      "errors": 0,
+      "selfHits": 0,
+      "shots": 3904,
+      "hits": 45,
+      "accuracy": 0.011526639344262296,
+      "meanSeconds": 60
+    }
+  },
+  "tertiaryHoldout": {
+    "opponent": "prototype",
+    "seeds": [
+      2172980910,
+      2172980919
+    ],
+    "source": "training/holdout-2026-12-14T01-46-15-273Z.json",
+    "freeze": "training/holdout-2026-12-14T01-46-15-273Z-freeze.json",
+    "summary": {
+      "matches": 120,
+      "wins": 116,
+      "losses": 0,
+      "draws": 4,
+      "winRate": 0.9666666666666667,
+      "scoreRate": 0.9833333333333333,
+      "errors": 0,
+      "selfHits": 0,
+      "shots": 2518,
+      "hits": 203,
+      "accuracy": 0.08061953931691819,
+      "meanSeconds": 55.40986111111111
+    }
+  },
+  "independentJudging": [
+    {
+      "source": "training/judge-fresh-1200001-1200020.json",
+      "seeds": [
+        1200001,
+        1200020
+      ],
+      "maps": [
+        "foundry",
+        "crossfire",
+        "pillars"
+      ],
+      "duration": 60,
+      "entrants": [
+        "hybrid-gemini",
+        "hybrid-opus",
+        "opus-5-5",
+        "gemini-4-neon"
+      ],
+      "pairs": [
+        {
+          "a": "hybrid-gemini",
+          "b": "hybrid-opus",
+          "matches": 240,
+          "winsA": 34,
+          "winsB": 26,
+          "draws": 180,
+          "scoreRateA": 0.5166666666666667,
+          "errors": 0
+        },
+        {
+          "a": "hybrid-gemini",
+          "b": "opus-5-5",
+          "matches": 240,
+          "winsA": 92,
+          "winsB": 27,
+          "draws": 121,
+          "scoreRateA": 0.6354166666666666,
+          "errors": 0
+        },
+        {
+          "a": "hybrid-gemini",
+          "b": "gemini-4-neon",
+          "matches": 240,
+          "winsA": 59,
+          "winsB": 45,
+          "draws": 136,
+          "scoreRateA": 0.5291666666666667,
+          "errors": 0
+        }
+      ],
+      "standings": [
+        {
+          "id": "hybrid-gemini",
+          "played": 720,
+          "wins": 185,
+          "losses": 98,
+          "draws": 437,
+          "points": 403.5,
+          "scoreRate": 0.5604
+        },
+        {
+          "id": "hybrid-opus",
+          "played": 720,
+          "wins": 105,
+          "losses": 80,
+          "draws": 535,
+          "points": 372.5,
+          "scoreRate": 0.5174
+        },
+        {
+          "id": "gemini-4-neon",
+          "played": 720,
+          "wins": 145,
+          "losses": 139,
+          "draws": 436,
+          "points": 363,
+          "scoreRate": 0.5042
+        },
+        {
+          "id": "opus-5-5",
+          "played": 720,
+          "wins": 62,
+          "losses": 180,
+          "draws": 478,
+          "points": 301,
+          "scoreRate": 0.4181
+        }
+      ]
+    },
+    {
+      "source": "training/judge-confirm-1300001-1300040.json",
+      "seeds": [
+        1300001,
+        1300040
+      ],
+      "maps": [
+        "foundry",
+        "crossfire",
+        "pillars"
+      ],
+      "duration": 60,
+      "entrants": [
+        "hybrid-gemini",
+        "gemini-4-neon",
+        "opus-5-5"
+      ],
+      "pairs": [
+        {
+          "a": "hybrid-gemini",
+          "b": "gemini-4-neon",
+          "matches": 480,
+          "winsA": 129,
+          "winsB": 83,
+          "draws": 268,
+          "scoreRateA": 0.5479166666666667,
+          "errors": 0
+        },
+        {
+          "a": "hybrid-gemini",
+          "b": "opus-5-5",
+          "matches": 480,
+          "winsA": 171,
+          "winsB": 46,
+          "draws": 263,
+          "scoreRateA": 0.6302083333333334,
+          "errors": 0
+        }
+      ],
+      "standings": [
+        {
+          "id": "hybrid-gemini",
+          "played": 960,
+          "wins": 300,
+          "losses": 129,
+          "draws": 531,
+          "points": 565.5,
+          "scoreRate": 0.5891
+        },
+        {
+          "id": "gemini-4-neon",
+          "played": 960,
+          "wins": 192,
+          "losses": 230,
+          "draws": 538,
+          "points": 461,
+          "scoreRate": 0.4802
+        },
+        {
+          "id": "opus-5-5",
+          "played": 960,
+          "wins": 147,
+          "losses": 280,
+          "draws": 533,
+          "points": 413.5,
+          "scoreRate": 0.4307
+        }
+      ]
+    }
+  ],
+  "pooledUntouched": {
+    "note": "Sum of both judging runs plus the frozen holdout for each parent. None of these seeds were used during development.",
+    "vsGemini": {
+      "wins": 221,
+      "losses": 158,
+      "draws": 461,
+      "matches": 840,
+      "scoreRate": 0.5375
+    },
+    "vsOpus": {
+      "wins": 308,
+      "losses": 80,
+      "draws": 452,
+      "matches": 840,
+      "scoreRate": 0.6357142857142857
+    }
+  },
+  "notes": [
+    "Non-blind hybrid: the human operator explicitly authorized reading and reusing the source and training notes of opus-5-5 and gemini-4-neon. Astra source was not read. \"Trained on\" means the controller logic was composed and tuned from both parent controllers; there is no machine-learning training or live model API call.",
+    "bot.js was written by a Gemini 4 Neon coding subagent (snapshot v1). That session ended before it published evidence; the orchestrating agent then ran the untouched-seed judging, frozen holdouts, this report and validation without changing bot.js (SHA matches history/v1.json).",
+    "Development vs gemini-4-neon (seeds 1:12): 36W / 26L / 82D (53.47% score rate, 0 errors, 1 self-hits). Development vs opus-5-5 (seeds 1:12): 54W / 12L / 78D (64.58%).",
+    "Frozen holdout vs gemini-4-neon (seeds 3848106320:3848106329): 33W / 30L / 57D (51.25% score rate, 0 errors, 0 self-hits).",
+    "Frozen holdout vs opus-5-5 (seeds 861772245:861772254): 45W / 7L / 68D (65.83% score rate, 0 errors, 0 self-hits).",
+    "Frozen holdout vs prototype (seeds 2172980910:2172980919): 116W / 0L / 4D (98.33% score rate, 0 errors, 0 self-hits).",
+    "Pooled untouched seeds vs gemini-4-neon: 221W / 158L / 461D over 840 matches (53.75%). vs opus-5-5: 308W / 80L / 452D over 840 matches (63.57%).",
+    "A second hybrid built by an Opus 5.5 subagent (hybrid-opus, best tuned variant) was judged on seeds 1200001:1200020 and lost the head-to-head 26-34-180 to this bot, so only this bot is shipped.",
+    "Limitations: (1) The margin over gemini-4-neon is modest (about 52-55% score rate) and comes mostly from the crossfire map; on foundry it is roughly even to slightly behind, and pillars is mostly draws. (2) Most matches against the parents go the full 60 s and end on HP, so many results are draws. (3) Per-tick simulation is CPU-heavy compared with simple bots, but stays real-time safe at 10 Hz. (4) Not tested against Astra or third-party controllers beyond the bots in this package."
+  ]
+}

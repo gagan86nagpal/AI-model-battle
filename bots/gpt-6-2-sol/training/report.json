@@ -1,0 +1,565 @@
+{
+  "controllerId": "gpt-6-2-sol",
+  "model": "gpt-6.2-sol",
+  "stage": "Frozen candidate evaluated",
+  "sha256": "967104923aa4b7154330d8c04959c05e513525a7f4f1c9b41abf2a86b244cae5",
+  "selectedRevision": "v7",
+  "protocol": {
+    "maps": [
+      "foundry",
+      "crossfire",
+      "pillars"
+    ],
+    "durationSeconds": 60,
+    "pairedSpawns": true,
+    "controllerSlots": [
+      0,
+      1
+    ],
+    "drawScore": 0.5
+  },
+  "iterations": [
+    {
+      "version": "v0",
+      "changes": "Unchanged shared Prototype v2 policy; the scaffold changed only its draft metadata.",
+      "snapshot": "history/v0.bot.js.txt",
+      "sha256": "8d490bb7f730bf4626b4fd2f4abe7139a43b3521cb6b3e6c0d202869692545be",
+      "resultFile": "training/v0-prototype.json",
+      "results": {
+        "prototype": {
+          "source": "training/v0-prototype.json",
+          "createdAt": "2026-12-13T16:29:29.625Z",
+          "seeds": [
+            1,
+            24
+          ],
+          "summary": {
+            "matches": 288,
+            "wins": 101,
+            "losses": 101,
+            "draws": 86,
+            "winRate": 0.3506944444444444,
+            "scoreRate": 0.5,
+            "errors": 0,
+            "selfHits": 34,
+            "shots": 16365,
+            "hits": 220,
+            "accuracy": 0.013443324167430493,
+            "meanSeconds": 57.47824074074075
+          }
+        },
+        "guard": {
+          "source": "training/v0-guard.json",
+          "createdAt": "2026-12-13T16:29:13.415Z",
+          "seeds": [
+            1,
+            24
+          ],
+          "summary": {
+            "matches": 288,
+            "wins": 286,
+            "losses": 2,
+            "draws": 0,
+            "winRate": 0.9930555555555556,
+            "scoreRate": 0.9930555555555556,
+            "errors": 0,
+            "selfHits": 11,
+            "shots": 7248,
+            "hits": 732,
+            "accuracy": 0.10099337748344371,
+            "meanSeconds": 26.657175925925927
+          }
+        }
+      }
+    },
+    {
+      "version": "v1",
+      "changes": "Aimed from the predicted launch position, with muzzle offset, turret slew, and target wall clipping. Kept the starter movement policy.",
+      "snapshot": "history/v1.bot.js.txt",
+      "sha256": "76a21b152cf1f9cfa55544f2ccbd1eadb8bf1747b61decb1e34e2bdd92be0f03",
+      "resultFile": "training/v1-prototype.json",
+      "results": {
+        "prototype": {
+          "source": "training/v1-prototype.json",
+          "createdAt": "2026-12-13T16:31:07.122Z",
+          "seeds": [
+            1,
+            24
+          ],
+          "summary": {
+            "matches": 288,
+            "wins": 87,
+            "losses": 105,
+            "draws": 96,
+            "winRate": 0.3020833333333333,
+            "scoreRate": 0.46875,
+            "errors": 0,
+            "selfHits": 27,
+            "shots": 17406,
+            "hits": 195,
+            "accuracy": 0.01120303343674595,
+            "meanSeconds": 57.63200231481481
+          }
+        },
+        "guard": {
+          "source": "training/v1-guard.json",
+          "createdAt": "2026-12-13T16:30:49.246Z",
+          "seeds": [
+            1,
+            24
+          ],
+          "summary": {
+            "matches": 288,
+            "wins": 287,
+            "losses": 0,
+            "draws": 1,
+            "winRate": 0.9965277777777778,
+            "scoreRate": 0.9982638888888888,
+            "errors": 0,
+            "selfHits": 11,
+            "shots": 7566,
+            "hits": 738,
+            "accuracy": 0.09754163362410785,
+            "meanSeconds": 25.622858796296306
+          }
+        }
+      }
+    },
+    {
+      "version": "v2",
+      "changes": "Tried close-range pressure, backing off slightly when the opposing turret could soon fire.",
+      "snapshot": "history/v2.bot.js.txt",
+      "sha256": "511cbbda85dab3a9f295461d01af95da7bab34e8fa7f97ac88921fd94ed1b1dd",
+      "resultFile": "training/v2-prototype.json",
+      "results": {
+        "prototype": {
+          "source": "training/v2-prototype.json",
+          "createdAt": "2026-12-13T16:31:52.002Z",
+          "seeds": [
+            1,
+            24
+          ],
+          "summary": {
+            "matches": 288,
+            "wins": 68,
+            "losses": 216,
+            "draws": 4,
+            "winRate": 0.2361111111111111,
+            "scoreRate": 0.24305555555555555,
+            "errors": 0,
+            "selfHits": 33,
+            "shots": 10094,
+            "hits": 366,
+            "accuracy": 0.03625916385971865,
+            "meanSeconds": 32.15908564814815
+          }
+        },
+        "guard": {
+          "source": "training/v2-guard.json",
+          "createdAt": "2026-12-13T16:31:42.335Z",
+          "seeds": [
+            1,
+            24
+          ],
+          "summary": {
+            "matches": 288,
+            "wins": 240,
+            "losses": 48,
+            "draws": 0,
+            "winRate": 0.8333333333333334,
+            "scoreRate": 0.8333333333333334,
+            "errors": 0,
+            "selfHits": 2,
+            "shots": 4428,
+            "hits": 724,
+            "accuracy": 0.16350496838301717,
+            "meanSeconds": 14.75335648148148
+          }
+        }
+      }
+    },
+    {
+      "version": "v3",
+      "changes": "Restored midrange spacing and scored imminent impacts along wall-clipped movement legs, including ricochets.",
+      "snapshot": "history/v3.bot.js.txt",
+      "sha256": "b9763053e4dac067c24a5fed50f75fbe4de402ca1e1b392aefed5a3c441984fa",
+      "resultFile": "training/v3-prototype.json",
+      "results": {
+        "prototype": {
+          "source": "training/v3-prototype.json",
+          "createdAt": "2026-12-13T16:33:20.096Z",
+          "seeds": [
+            1,
+            24
+          ],
+          "summary": {
+            "matches": 288,
+            "wins": 119,
+            "losses": 42,
+            "draws": 127,
+            "winRate": 0.4131944444444444,
+            "scoreRate": 0.6336805555555556,
+            "errors": 0,
+            "selfHits": 15,
+            "shots": 17892,
+            "hits": 187,
+            "accuracy": 0.010451598479767494,
+            "meanSeconds": 58.4457175925926
+          }
+        },
+        "guard": {
+          "source": "training/v3-guard.json",
+          "createdAt": "2026-12-13T16:33:01.813Z",
+          "seeds": [
+            1,
+            24
+          ],
+          "summary": {
+            "matches": 288,
+            "wins": 280,
+            "losses": 1,
+            "draws": 7,
+            "winRate": 0.9722222222222222,
+            "scoreRate": 0.984375,
+            "errors": 0,
+            "selfHits": 6,
+            "shots": 8153,
+            "hits": 718,
+            "accuracy": 0.08806574267140929,
+            "meanSeconds": 27.153472222222202
+          }
+        }
+      }
+    },
+    {
+      "version": "v4",
+      "changes": "Used health and remaining time to protect a lead behind cover or press when behind.",
+      "snapshot": "history/v4.bot.js.txt",
+      "sha256": "03260093aa776c86a4bb1fcaf5742133ea40ce5c2bd8ba7286c42672a91bdb49",
+      "resultFile": "training/v4-prototype.json",
+      "results": {
+        "prototype": {
+          "source": "training/v4-prototype.json",
+          "createdAt": "2026-12-13T16:34:26.793Z",
+          "seeds": [
+            1,
+            24
+          ],
+          "summary": {
+            "matches": 288,
+            "wins": 121,
+            "losses": 38,
+            "draws": 129,
+            "winRate": 0.4201388888888889,
+            "scoreRate": 0.6440972222222222,
+            "errors": 0,
+            "selfHits": 17,
+            "shots": 18006,
+            "hits": 166,
+            "accuracy": 0.009219149172498057,
+            "meanSeconds": 59.19502314814814
+          }
+        },
+        "guard": {
+          "source": "training/v4-guard.json",
+          "createdAt": "2026-12-13T16:34:05.900Z",
+          "seeds": [
+            1,
+            24
+          ],
+          "summary": {
+            "matches": 288,
+            "wins": 283,
+            "losses": 0,
+            "draws": 5,
+            "winRate": 0.9826388888888888,
+            "scoreRate": 0.9913194444444444,
+            "errors": 0,
+            "selfHits": 7,
+            "shots": 7634,
+            "hits": 730,
+            "accuracy": 0.09562483625884202,
+            "meanSeconds": 25.905671296296287
+          }
+        }
+      }
+    },
+    {
+      "version": "v5",
+      "changes": "Tried short single-bank shots against occluded targets and screened for immediate return paths.",
+      "snapshot": "history/v5.bot.js.txt",
+      "sha256": "9d01ebc28e30b055a16debd3562f3e07d810c3660dd74e07204013d0b61fc777",
+      "resultFile": "training/v5-prototype.json",
+      "results": {
+        "prototype": {
+          "source": "training/v5-prototype.json",
+          "createdAt": "2026-12-13T16:35:38.697Z",
+          "seeds": [
+            1,
+            24
+          ],
+          "summary": {
+            "matches": 288,
+            "wins": 101,
+            "losses": 38,
+            "draws": 149,
+            "winRate": 0.3506944444444444,
+            "scoreRate": 0.609375,
+            "errors": 0,
+            "selfHits": 16,
+            "shots": 18181,
+            "hits": 134,
+            "accuracy": 0.0073703316649249215,
+            "meanSeconds": 59.484953703703695
+          }
+        },
+        "guard": {
+          "source": "training/v5-guard.json",
+          "createdAt": "2026-12-13T16:35:18.370Z",
+          "seeds": [
+            1,
+            24
+          ],
+          "summary": {
+            "matches": 288,
+            "wins": 283,
+            "losses": 1,
+            "draws": 4,
+            "winRate": 0.9826388888888888,
+            "scoreRate": 0.9895833333333334,
+            "errors": 0,
+            "selfHits": 6,
+            "shots": 7832,
+            "hits": 718,
+            "accuracy": 0.09167517875383044,
+            "meanSeconds": 26.10127314814815
+          }
+        }
+      }
+    },
+    {
+      "version": "v6",
+      "changes": "Removed the bank-shot experiment, reduced distant velocity lead, and approached when the opposing gun was cooling.",
+      "snapshot": "history/v6.bot.js.txt",
+      "sha256": "6f073352ec8d5b89210b3dbbde1c81f9d12609949e28da043ecf5f096ad1d7fd",
+      "resultFile": "training/v6-prototype.json",
+      "results": {
+        "prototype": {
+          "source": "training/v6-prototype.json",
+          "createdAt": "2026-12-13T16:37:02.753Z",
+          "seeds": [
+            1,
+            24
+          ],
+          "summary": {
+            "matches": 288,
+            "wins": 144,
+            "losses": 31,
+            "draws": 113,
+            "winRate": 0.5,
+            "scoreRate": 0.6961805555555556,
+            "errors": 0,
+            "selfHits": 25,
+            "shots": 18106,
+            "hits": 198,
+            "accuracy": 0.010935601458080195,
+            "meanSeconds": 58.93362268518519
+          }
+        },
+        "guard": {
+          "source": "training/v6-guard.json",
+          "createdAt": "2026-12-13T16:36:41.362Z",
+          "seeds": [
+            1,
+            24
+          ],
+          "summary": {
+            "matches": 288,
+            "wins": 287,
+            "losses": 0,
+            "draws": 1,
+            "winRate": 0.9965277777777778,
+            "scoreRate": 0.9982638888888888,
+            "errors": 0,
+            "selfHits": 4,
+            "shots": 7256,
+            "hits": 728,
+            "accuracy": 0.10033076074972437,
+            "meanSeconds": 24.419155092592593
+          }
+        }
+      }
+    },
+    {
+      "version": "v7",
+      "changes": "Forecast ricochets farther out, increased safety clearance, and partially combined costs from multiple paths.",
+      "snapshot": "history/v7.bot.js.txt",
+      "sha256": "967104923aa4b7154330d8c04959c05e513525a7f4f1c9b41abf2a86b244cae5",
+      "resultFile": "training/v7-prototype.json",
+      "results": {
+        "prototype": {
+          "source": "training/v7-prototype.json",
+          "createdAt": "2026-12-13T16:38:32.059Z",
+          "seeds": [
+            1,
+            24
+          ],
+          "summary": {
+            "matches": 288,
+            "wins": 152,
+            "losses": 26,
+            "draws": 110,
+            "winRate": 0.5277777777777778,
+            "scoreRate": 0.71875,
+            "errors": 0,
+            "selfHits": 11,
+            "shots": 17874,
+            "hits": 191,
+            "accuracy": 0.01068591249860132,
+            "meanSeconds": 59.06637731481482
+          }
+        },
+        "guard": {
+          "source": "training/v7-guard.json",
+          "createdAt": "2026-12-13T16:38:10.657Z",
+          "seeds": [
+            1,
+            24
+          ],
+          "summary": {
+            "matches": 288,
+            "wins": 287,
+            "losses": 0,
+            "draws": 1,
+            "winRate": 0.9965277777777778,
+            "scoreRate": 0.9982638888888888,
+            "errors": 0,
+            "selfHits": 2,
+            "shots": 7272,
+            "hits": 748,
+            "accuracy": 0.10286028602860287,
+            "meanSeconds": 24.66140046296296
+          }
+        }
+      }
+    }
+  ],
+  "validation": {
+    "prototype": {
+      "source": "training/validation-v7-prototype.json",
+      "createdAt": "2026-12-13T16:39:09.458Z",
+      "seeds": [
+        101,
+        112
+      ],
+      "summary": {
+        "matches": 144,
+        "wins": 74,
+        "losses": 18,
+        "draws": 52,
+        "winRate": 0.5138888888888888,
+        "scoreRate": 0.6944444444444444,
+        "errors": 0,
+        "selfHits": 7,
+        "shots": 8924,
+        "hits": 107,
+        "accuracy": 0.011990138951142985,
+        "meanSeconds": 58.68310185185185
+      }
+    },
+    "guard": {
+      "source": "training/validation-v7-guard.json",
+      "createdAt": "2026-12-13T16:38:59.450Z",
+      "seeds": [
+        101,
+        112
+      ],
+      "summary": {
+        "matches": 144,
+        "wins": 144,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "scoreRate": 1,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 3929,
+        "hits": 365,
+        "accuracy": 0.09289895647747519,
+        "meanSeconds": 26.26388888888889
+      }
+    }
+  },
+  "summary": {
+    "matches": 240,
+    "wins": 126,
+    "losses": 34,
+    "draws": 80,
+    "winRate": 0.525,
+    "scoreRate": 0.6916666666666667,
+    "errors": 0,
+    "selfHits": 8,
+    "shots": 14961,
+    "hits": 162,
+    "accuracy": 0.010828153198315621,
+    "meanSeconds": 59.05208333333333
+  },
+  "holdout": {
+    "opponent": "prototype",
+    "source": "training/holdout-2026-12-13T16-39-24-332Z.json",
+    "createdAt": "2026-12-13T16:39:50.537Z",
+    "seeds": [
+      1310892002,
+      1310892021
+    ],
+    "summary": {
+      "matches": 240,
+      "wins": 126,
+      "losses": 34,
+      "draws": 80,
+      "winRate": 0.525,
+      "scoreRate": 0.6916666666666667,
+      "errors": 0,
+      "selfHits": 8,
+      "shots": 14961,
+      "hits": 162,
+      "accuracy": 0.010828153198315621,
+      "meanSeconds": 59.05208333333333
+    },
+    "freeze": "training/holdout-2026-12-13T16-39-24-332Z-freeze.json",
+    "opponentSha256": "d2cb0300900961fbddc48a28138dbe3814f90626a5d9cfc22c372339571a1cc1"
+  },
+  "additionalHoldouts": [
+    {
+      "opponent": "guard",
+      "source": "training/holdout-2026-12-13T16-39-50-980Z.json",
+      "createdAt": "2026-12-13T16:39:58.553Z",
+      "seeds": [
+        3653237394,
+        3653237413
+      ],
+      "summary": {
+        "matches": 240,
+        "wins": 240,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "scoreRate": 1,
+        "errors": 0,
+        "selfHits": 2,
+        "shots": 6109,
+        "hits": 631,
+        "accuracy": 0.10329022753314782,
+        "meanSeconds": 25.19437500000001
+      },
+      "freeze": "training/holdout-2026-12-13T16-39-50-980Z-freeze.json",
+      "opponentSha256": "254c16ef1c8109772be63fbbf69c901d3759c47ac693b06e575a245b20ed8b78"
+    }
+  ],
+  "notes": [
+    "Only the three bundled maps and the two reference opponents were evaluated. No Astra strategy source was inspected and no named-model duel was run.",
+    "Repeated development seeds informed design and selection. Validation is not a holdout; the fresh disjoint held-out ranges were generated by the freeze workflow.",
+    "Some rounds finish on time or draw, and the controller can still take direct or ricochet hits. Results do not establish strength against humans or other controllers.",
+    "This is deterministic local JavaScript, not model weight training or live model inference. The authoring model label is declared provenance."
+  ]
+}

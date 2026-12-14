@@ -1,0 +1,85 @@
+{
+  "checkedAt": "2026-12-13T18:11:36.720Z",
+  "readyModelBots": [
+    "astra",
+    "composer-2-5",
+    "cursor-grok-4-6",
+    "gemini-4-neon",
+    "gpt-6-2-sol",
+    "grok-4-7",
+    "opus-5-5"
+  ],
+  "readyReferenceCount": 3,
+  "disabledPlaceholder": "sol",
+  "checks": [
+    {
+      "id": "astra",
+      "watchDuelPassed": true,
+      "humanOpponentPassed": true,
+      "controllerErrors": 0
+    },
+    {
+      "id": "composer-2-5",
+      "watchDuelPassed": true,
+      "humanOpponentPassed": true,
+      "controllerErrors": 0
+    },
+    {
+      "id": "cursor-grok-4-6",
+      "watchDuelPassed": true,
+      "humanOpponentPassed": true,
+      "controllerErrors": 0
+    },
+    {
+      "id": "gemini-4-neon",
+      "watchDuelPassed": true,
+      "humanOpponentPassed": true,
+      "controllerErrors": 0
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "watchDuelPassed": true,
+      "humanOpponentPassed": true,
+      "controllerErrors": 0
+    },
+    {
+      "id": "grok-4-7",
+      "watchDuelPassed": true,
+      "humanOpponentPassed": true,
+      "controllerErrors": 0
+    },
+    {
+      "id": "opus-5-5",
+      "watchDuelPassed": true,
+      "humanOpponentPassed": true,
+      "controllerErrors": 0
+    }
+  ],
+  "tournament": {
+    "participants": 7,
+    "bracketSize": 8,
+    "completed": 1,
+    "failed": 0,
+    "sequentialOrderIndependent": true,
+    "browserWorkers": 4,
+    "nodeWorkers": 2,
+    "fullBrowserAndNodeStatesIdentical": true,
+    "champion": "gemini-4-neon",
+    "grandFinalReset": true
+  },
+  "browserRuntimeErrors": 0,
+  "desktopAndMobileOverflow": false,
+  "notes": [
+    "Model labels come from the supplied manifests; external authoring sessions were not independently authenticated here.",
+    "Uploaded training/publishing scripts and root application instructions were not executed.",
+    "No bot controller source or tank physics was changed for this import.",
+    "One seeded integration tournament is not a general ranking of models."
+  ],
+  "startup": {
+    "participants": 7,
+    "selected": 7,
+    "tournamentVisible": true,
+    "startEnabled": true,
+    "status": "Preview ready. Every played set is first to 3; byes do not count as wins or losses."
+  }
+}

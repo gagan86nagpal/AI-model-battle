@@ -1,0 +1,36 @@
+{
+  "id": "opus-5-5",
+  "model": "claude-opus-5.5",
+  "frozenAt": "2026-12-13T17:42:43.304Z",
+  "sha256": "98e56625dc304a856b02aca723331c4c0c6a99d67acda14debcd7208b7609319",
+  "codeFiles": [
+    {
+      "path": "bot.js",
+      "sha256": "98e56625dc304a856b02aca723331c4c0c6a99d67acda14debcd7208b7609319"
+    }
+  ],
+  "engine": {
+    "version": 1,
+    "purpose": "Detect accidental shared-rule changes during bot-only training. This is an integrity check, not an adversarial security boundary.",
+    "files": {
+      "src/engine.js": "e7a2020c23b557b1d0146cd919f2002317cd97211582141128d54e235f310ce7",
+      "src/runner.js": "43e6928c29e08be2907a0d6fe02cda229cb9d8b793163ca506af7924c2e2b2ec",
+      "src/bot-contract.js": "8a73a7cc527f4a29a7210f6a94ee2e5380f57a94e6c5032ca4b19defa18133fc"
+    }
+  },
+  "opponent": "guard",
+  "opponentSha256": "254c16ef1c8109772be63fbbf69c901d3759c47ac693b06e575a245b20ed8b78",
+  "opponentCodeFiles": [
+    {
+      "path": "bot.js",
+      "sha256": "254c16ef1c8109772be63fbbf69c901d3759c47ac693b06e575a245b20ed8b78"
+    }
+  ],
+  "seeds": [
+    3348620983,
+    3348620992
+  ],
+  "pairedStarts": true,
+  "balancedControllerSlots": true,
+  "rule": "Do not revise this candidate using the held-out results. A new revision requires fresh untouched seeds."
+}

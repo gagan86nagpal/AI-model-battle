@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-12-13T16:57:35.904Z",
+  "browser": "Google Chrome headless",
+  "checks": [
+    "Desktop loads genuine Astra candidate versus prototype without overflow",
+    "Fixed-step battle advances, fires, renders and updates telemetry",
+    "Focused arena fits viewport",
+    "Training lab runs 12 paired matches in a Web Worker and displays real held-out results",
+    "Real keyboard events move and fire the human-controlled tank against Astra",
+    "Real-time start and pause work",
+    "Actual file-input replay loading reproduces exact frame count and winner",
+    "Malformed replay rejected",
+    "390px mobile layout has no horizontal overflow (desktop controls only)",
+    "No browser runtime exceptions"
+  ],
+  "benchmark": {
+    "matches": 12,
+    "wins": 8,
+    "losses": 3,
+    "draws": 1,
+    "winRate": 0.6666666666666666,
+    "scoreRate": 0.7083333333333334,
+    "errors": 0,
+    "selfHits": 0,
+    "shots": 588,
+    "hits": 30,
+    "accuracy": 0.05102040816326531,
+    "meanSeconds": 43.81805555555555
+  },
+  "runtimeErrors": 0,
+  "notes": [
+    "Model-authored controllers execute locally; no live model API is used by the game.",
+    "Sol launch rejected; no Astra-versus-Sol duel has occurred."
+  ]
+}
