@@ -48,3 +48,15 @@ test('static builder refuses to erase paths outside the build directory', async 
   await assert.rejects(buildSite(ROOT), /inside this project/);
   await assert.rejects(buildSite(resolve(ROOT, 'bots')), /inside this project/);
 });
+
+test('public navigation links to the repository without the removed footer slogans', async () => {
+  const html = await readFile(resolve(ROOT, 'index.html'), 'utf8');
+  assert.doesNotMatch(html, /LOCAL-FIRST · NO API KEYS IN THE BROWSER|MODEL-WRITTEN BOTS ≠ LIVE MODEL CONTROL/);
+  const footer = html.match(/<footer class="page-footer">([\s\S]*?)<\/footer>/)?.[1];
+  assert.ok(footer);
+  assert.match(footer, /href="https:\/\/github.com\/gagan86nagpal\/AI-model-battle"/);
+  assert.match(footer, /href="\.\/media\/"/);
+  assert.match(html.match(/<header[\s\S]*?<\/header>/)?.[0] || '', /GitHub ↗/);
+  const media = await readFile(resolve(ROOT, 'media/index.html'), 'utf8');
+  assert.match(media, /href="https:\/\/github.com\/gagan86nagpal\/AI-model-battle" target="_blank" rel="noopener noreferrer"/);
+});

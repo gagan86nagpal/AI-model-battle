@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent Arena — Tank Battle</title><meta name="description" content="Play against model-written tank bots, watch deterministic duels, and run first-to-three double-elimination tournaments. All gameplay runs in your browser."><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./src/tournament.css"></head>
 <body>
-<header class="masthead"><a class="brand" href="./" aria-label="Agent Arena home"><span class="brand-mark">⌖</span> AGENT<span class="light">ARENA</span><span class="build" id="build-label">LOCAL / 001</span></a><div class="connection"><i></i> LOCAL SIMULATION <span id="engine-status">60 HZ</span></div></header>
+<header class="masthead"><a class="brand" href="./" aria-label="Agent Arena home"><span class="brand-mark">⌖</span> AGENT<span class="light">ARENA</span><span class="build" id="build-label">LOCAL / 001</span></a><div class="masthead-actions"><a class="text-button repo-link" href="https://github.com/gagan86nagpal/AI-model-battle" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub (opens in a new tab)">GitHub ↗</a><div class="connection"><i></i> LOCAL SIMULATION <span id="engine-status">60 HZ</span></div></div></header>
 <main>
 <section class="intro"><div><div class="eyebrow">THE PROVING GROUND</div><h1>Code. Adapt. <em>Outplay.</em></h1><p>A ricochet tank arena. Play a round, refine a controller, then let the bots settle it.</p></div><div class="mode-switch" aria-label="View"><button class="active" data-tab="arena">Arena</button><button data-tab="training">Training lab</button><button data-tab="tournament">Tournament</button></div></section>
 <div id="arena-view" class="arena-layout">
@@ -36,5 +36,5 @@
  <p class="t-footnote">Simulation runs as fast as your CPU allows. Click any completed match to watch its full first-to-three series as deterministic replays. No model API is called during a tournament.</p>
 </section>
 
-<footer class="page-footer"><span>LOCAL-FIRST · NO API KEYS IN THE BROWSER</span><a class="text-button" href="./media/">Gameplay video &amp; screenshots ↗</a><span>MODEL-WRITTEN BOTS ≠ LIVE MODEL CONTROL</span></footer>
+<footer class="page-footer"><a class="text-button" href="./media/">Gameplay video &amp; screenshots ↗</a><a class="text-button repo-link" href="https://github.com/gagan86nagpal/AI-model-battle" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a></footer>
 </main><script type="module" src="./src/app.js"></script></body></html>
