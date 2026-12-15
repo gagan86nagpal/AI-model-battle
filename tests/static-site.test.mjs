@@ -28,6 +28,12 @@ test('static build contains every ready runtime bot without a server dependency'
     assert.equal(build.readyBots, bots.filter(b => b.ready).length);
     const registry = JSON.parse(await readFile(resolve(out, 'data/bots.json')));
     assert.equal(registry.bots.length, bots.length);
+    assert.equal(registry.bots.find(b=>b.id==='gpt-6-3-astra-v2')?.name,'Astra 6.3');
+    for (const id of ['astra','gpt-6-3-astra']) {
+      assert.ok(!registry.bots.some(b=>b.id===id));
+      await assert.rejects(access(resolve(out,'bots',id,'bot.js')), {code:'ENOENT'});
+      await assert.rejects(access(resolve(out,'data/reports',id+'.json')), {code:'ENOENT'});
+    }
     assert.match(await readFile(resolve(out, 'src/site-config.js'), 'utf8'), /STATIC_BUILD = true/);
     for (const bot of bots.filter(b => b.ready)) {
       assert.deepEqual(await readFile(resolve(out, 'bots', bot.id, 'bot.js')), await readFile(resolve(ROOT, 'bots', bot.id, 'bot.js')));

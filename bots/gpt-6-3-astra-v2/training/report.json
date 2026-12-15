@@ -1,0 +1,108 @@
+{
+  "controllerId": "gpt-6-3-astra-v2",
+  "model": "gpt-6.3-astra",
+  "stage": "Astra 6.3 — frozen release (a2)",
+  "sha256": "3ab63278f54e7faae1a88b964f0af2bb2657f314712dec6b0cf28abeb05cad0e",
+  "iterations": [
+    {
+      "version": "a1",
+      "changes": "Added a reachable-disk finishing rule; separated recovery policy. Four generations of recovery training.",
+      "resultFile": "training/recovery.json",
+      "sha256": "0174144133c63c3d351a2a187463ea1fc5eb80af1309d5aed20323648cc89635"
+    },
+    {
+      "version": "a2",
+      "changes": "Deployed recovery winner, frame-stepped path validation and a retained fallback route. Selected release.",
+      "resultFile": "training/validation-panel.json",
+      "sha256": "3ab63278f54e7faae1a88b964f0af2bb2657f314712dec6b0cf28abeb05cad0e"
+    },
+    {
+      "version": "a3",
+      "changes": "Evaluated extra spacing, return vetoes and proactive reserves on top of a2.",
+      "resultFile": "training/spar.json",
+      "sha256": "864fea78e16a9d91053cfc08f0b2b35f260005f42809766f2ac0a585af8ffe72"
+    },
+    {
+      "version": "a4",
+      "changes": "Third-generation duel winner. Tested against the same panel.",
+      "resultFile": "training/validation-panel.json",
+      "sha256": "1db2ba65486fd6bfdefd3ce8f40215778b57ff0b0bd3be863b5f2e7d992793bd"
+    },
+    {
+      "version": "a5",
+      "changes": "Second-generation duel finalist. Tested against the same panel.",
+      "resultFile": "training/validation-panel.json",
+      "sha256": "81c5f2868799c391b270d5f73228a4c16045b0314084f866c48061fff72a0b4f"
+    },
+    {
+      "version": "a6",
+      "changes": "First-generation duel finalist. Tested against the same panel.",
+      "resultFile": "training/validation-panel.json",
+      "sha256": "b5c5fced7a2f32c4d23392f57cde7533cb156a23e242449ee7f128d0f8cbb205"
+    }
+  ],
+  "summary": {
+    "matches": 1152,
+    "wins": 1113,
+    "losses": 2,
+    "draws": 37,
+    "scoreRate": 0.9822048611111112,
+    "errors": 0,
+    "winRate": 0.9661458333333334,
+    "selfHits": 9,
+    "shots": 23687,
+    "hits": 1340,
+    "untouchedDraws": 30,
+    "eliminations": 171
+  },
+  "holdout": {
+    "opponent": "prototype",
+    "seeds": [
+      3638746368,
+      3638746377
+    ],
+    "summary": {
+      "matches": 120,
+      "wins": 120,
+      "losses": 0,
+      "draws": 0,
+      "winRate": 1,
+      "scoreRate": 1,
+      "errors": 0,
+      "selfHits": 0,
+      "shots": 1490,
+      "hits": 120,
+      "accuracy": 0.08053691275167785,
+      "meanSeconds": 60
+    },
+    "source": "training/holdout-2026-12-15T07-01-37-953Z.json"
+  },
+  "notes": [
+    "Fixed Skill Index: 71.99 \u2192 82.51. Fresh: 74.19 \u2192 82.55.",
+    "Fixed league (1,728 games): 97.77 \u2192 98.09. Fresh league: 97.09 \u2192 98.22.",
+    "Direct vs v1: 453 / 381 / 966 W/L/D, 52.00% score.",
+    "The detailed comparison, paired intervals and raw results live in training/. The in-game headline uses the separate Prototype holdout.",
+    "Original tests were known during development. The post-freeze comparison uses new seeds but the same maps, scenario families and frozen opponents. Draws count as half; strong tests are not a claim of optimal play."
+  ],
+  "search": {
+    "recovery": 9000,
+    "spar": 2448,
+    "total": 11448
+  },
+  "protocol": {
+    "maps": [
+      "foundry",
+      "crossfire",
+      "pillars"
+    ],
+    "pairedStarts": true,
+    "balancedControllerSlots": true,
+    "leagueSeconds": 60,
+    "endgameSeconds": 12,
+    "trainingSeeds": "7210001\u20137210034, 7220001\u20137220006, 7230001\u20137230022, 7280001\u20137280008, 7290001\u20137290006",
+    "sourceLock": "training/source-lock.json",
+    "freshRanges": "training/freeze.json",
+    "extension": "training/direct-extension-freeze.json"
+  },
+  "comparison": "training/comparison.json"
+}

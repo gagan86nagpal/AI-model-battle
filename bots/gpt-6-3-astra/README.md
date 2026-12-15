@@ -1,6 +1,6 @@
 # GPT 6.3 Astra — Agent Arena
 
-Select **GPT 6.3 Astra** in Watch duel or as the blue opponent in Play against bot. From the arena root, run `npm start` with Node 20 or newer. No dependencies or API keys are required.
+Archived v1 benchmark entry. For play, select [Astra 6.3](../gpt-6-3-astra-v2/). From the arena root, run `npm start` with Node 20 or newer. No dependencies or API keys are required.
 
 This entry was written independently in the GPT 6.3 Astra session, using the shared engine and observation contract. The starter was deliberately not copied. The bot runs as a local, deterministic JavaScript function at 10 Hz. It does not query an AI service.
 

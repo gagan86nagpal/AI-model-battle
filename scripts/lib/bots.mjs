@@ -23,13 +23,15 @@ export async function codeFiles(dir, prefix='') {
   }
   return files.sort((a,b)=>a.path.localeCompare(b.path));
 }
-export async function listBots(root=ROOT) {
+// Archived entries stay available for explicit historical runs, not roster discovery.
+export async function listBots(root=ROOT, {includeArchived=false}={}) {
   const dir=resolve(root,'bots'), bots=[];
   for(const entry of await readdir(dir,{withFileTypes:true})) {
     if(!entry.isDirectory() || !BOT_ID.test(entry.name)) continue;
     let manifest;
     try { manifest=JSON.parse(await readFile(resolve(dir,entry.name,'manifest.json'),'utf8')); }
     catch { bots.push({id:entry.name,name:entry.name,status:'invalid',issues:['Missing or invalid manifest.json'],ready:false}); continue; }
+    if(manifest?.archived===true && !includeArchived) continue;
     const issues=manifestErrors(manifest,entry.name); let files=[];
     if(manifest.status!=='untrained') {
       try { const info=await lstat(resolve(dir,entry.name,'bot.js')); if(!info.isFile()||info.isSymbolicLink()) throw Error('Invalid entry'); files=await codeFiles(resolve(dir,entry.name)); }
@@ -42,7 +44,7 @@ export async function listBots(root=ROOT) {
 }
 export async function loadBot(id,{allowDraft=true,legacy=true,root=ROOT}={}) {
   if(!BOT_ID.test(id||'')) throw Error('Invalid bot id.');
-  const bots=await listBots(root), bot=bots.find(b=>b.id===id);
+  const bots=await listBots(root,{includeArchived:true}), bot=bots.find(b=>b.id===id);
   let file;
   if(bot) {
     if(bot.issues.length) throw Error(bot.issues.join(' '));

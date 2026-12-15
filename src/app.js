@@ -51,7 +51,7 @@ async function refreshReport(){
   $('provenance').textContent='Discovered from bots/*/manifest.json. Controllers run locally. Model names are declared authorship, not a live API connection.';
   if(!ready.length){$('play').disabled=true;$('report-content').textContent='No ready bots. Add a bot folder and validate it.';return;}
   if(!autoSelected&&state.frame===0&&$('mode').value==='bots'){
-   const first=controllers.astra?'astra':(ready.find(b=>b.model&&!b.reference)?.id||ready[0].id);const second=ready.find(b=>b.id!==first&&b.model&&!b.reference)?.id||(controllers.prototype?'prototype':ready.find(b=>b.id!==first)?.id||first);
+   const first=controllers['gpt-6-3-astra-v2']?'gpt-6-3-astra-v2':(ready.find(b=>b.model&&!b.reference)?.id||ready[0].id);const second=ready.find(b=>b.id!==first&&b.model&&!b.reference)?.id||(controllers.prototype?'prototype':ready.find(b=>b.id!==first)?.id||first);
    $('red-bot').value=first;$('blue-bot').value=second;$('eval-candidate').value=first;$('eval-opponent').value=controllers.prototype?'prototype':second;autoSelected=true;reset();
   }
   await showSelectedReport();

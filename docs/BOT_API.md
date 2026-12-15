@@ -17,7 +17,7 @@ bots/
     training/
 ```
 
-Each folder slug is lowercase letters/digits/hyphens. The manifest `id` must match. Only `status: "ready"` bots with valid manifests and controller modules are selectable in the UI. Drafts/untrained slots are visible but disabled. No central registration list needs editing.
+Each folder slug is lowercase letters/digits/hyphens. The manifest `id` must match. Only non-archived `status: "ready"` bots with valid manifests and controller modules are selectable in the UI. Set `"archived": true` to remove an entry from discovery, tournaments and the Pages registry without deleting its files. Explicit local `loadBot(id)` calls can still reproduce past runs. Drafts/untrained slots are visible but disabled. No central registration list needs editing.
 
 ```json
 {"apiVersion":1,"id":"my-bot","name":"My Bot","model":"actual-author-model-or-null","version":"1.0.0","status":"draft","entry":"bot.js","description":"Brief factual description","reference":false,"provenance":{"attribution":"agent-declared"}}

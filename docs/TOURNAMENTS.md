@@ -56,7 +56,7 @@ npm run tournament -- --count 10 --workers 4 --seed 4821 --out training/model-se
 Explicit participants:
 
 ```sh
-npm run tournament -- --bots astra,opus-5-5,sol --count 100 --workers 4 --seed 42 --out training/season-100.json
+npm run tournament -- --bots gpt-6-3-astra-v2,opus-5-5,gpt-6-2-sol --count 100 --workers 4 --seed 42 --out training/season-100.json
 ```
 
 That command requires those real bot IDs to exist and be ready. It does not create or impersonate models.
@@ -96,6 +96,6 @@ The imported archive supplied seven ready model-labelled controllers total: Astr
 
 The December 14 archive also contained `hybrid-gemini` and `hybrid-v2`. Their addition brought the default tournament roster to nine model-labelled controllers.
 
-## GPT 6.3 Astra — December 15, 2026
+## Astra 6.3 — December 15, 2026
 
-[GPT 6.3 Astra](../bots/gpt-6-3-astra/) is a separate entrant from Astra / Pursuit. A fresh page load selects ten model-labelled controllers and previews a 16-slot bracket with six first-round byes. If you have an older selection, reload the page and choose **Models only**, then **Preview bracket**.
+[Astra 6.3](../bots/gpt-6-3-astra-v2/) is the frozen v2 controller and the only active Astra. The two older entries remain available for historical comparisons, not tournaments. A fresh page load selects nine model-labelled controllers and previews a 16-slot bracket with seven first-round byes. If you have an older selection, reload the page and choose **Models only**, then **Preview bracket**.

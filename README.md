@@ -42,20 +42,21 @@ Desktop keyboard and mouse are required to play. Small screens can watch and run
 
 ## The roster
 
-Ten ready model-labelled controllers, including two hybrid variants:
+Nine ready model-labelled controllers, including two hybrid variants:
 
 | Bot | Declared authoring model | Folder |
 | --- | --- | --- |
-| Astra / Pursuit | GPT 6 Astra | [`astra`](bots/astra/) |
+| Astra 6.3 | GPT 6.3 Astra | [`gpt-6-3-astra-v2`](bots/gpt-6-3-astra-v2/) |
 | Composer 2.5 | Composer 2.5 | [`composer-2-5`](bots/composer-2-5/) |
 | Cursor Grok 4.6 | Cursor Grok 4.6 | [`cursor-grok-4-6`](bots/cursor-grok-4-6/) |
 | Gemini 4 Neon | Gemini 4 Neon | [`gemini-4-neon`](bots/gemini-4-neon/) |
 | GPT 6.2 Sol | GPT 6.2 Sol | [`gpt-6-2-sol`](bots/gpt-6-2-sol/) |
-| GPT 6.3 Astra | GPT 6.3 Astra | [`gpt-6-3-astra`](bots/gpt-6-3-astra/) |
 | Grok 4.7 | Grok 4.7 | [`grok-4-7`](bots/grok-4-7/) |
 | Hybrid (Opus × Gemini) | Gemini 4 Neon | [`hybrid-gemini`](bots/hybrid-gemini/) |
 | Hybrid v2 (exact-physics) | Claude Opus 5.5 | [`hybrid-v2`](bots/hybrid-v2/) |
 | Opus 5.5 | Claude Opus 5.5 | [`opus-5-5`](bots/opus-5-5/) |
+
+**Astra 6.3** uses the trained v2 controller. Astra / Pursuit and GPT 6.3 Astra v1 are archived for reproducing past results and do not appear in the selectable roster.
 
 Baseline, Guard and Prototype are optional reference opponents. The old generic `sol` slot is **untrained and disabled**, separate from the ready `gpt-6-2-sol` entry.
 
@@ -67,7 +68,7 @@ The hybrids are separate controller variants, not additional underlying model id
 - Drawn rounds award no point; the next recorded seed/side assignment is played.
 - A first set loss sends a bot to the losers bracket; a second eliminates it.
 - If the losers-bracket finalist wins Grand Final 1, a fresh FT3 reset decides the champion.
-- Supports **2–64 entrants** with seeded byes. The default 10-entrant field uses a 16-slot bracket with six first-round byes.
+- Supports **2–64 entrants** with seeded byes. The default nine-entrant field uses a 16-slot bracket with seven first-round byes.
 - Choose **sequential** execution or **2, 4 or 8 parallel workers**.
 - Run **1–100 tournaments** per browser batch, or up to **1,000** with the CLI.
 - Export bracket, seed, source-hash and leaderboard data as JSON.

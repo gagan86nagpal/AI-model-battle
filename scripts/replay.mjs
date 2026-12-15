@@ -1,4 +1,4 @@
 import {writeFile,mkdir} from 'node:fs/promises';import {resolve,dirname} from 'node:path';import {loadBot,cliArgs} from './lib/bots.mjs';import {playMatch} from '../src/runner.js';
-const args=cliArgs(),candidate=args.candidate||'astra',opponent=args.opponent||'prototype',a=await loadBot(candidate),b=await loadBot(opponent);
+const args=cliArgs(),candidate=args.candidate||'gpt-6-3-astra-v2',opponent=args.opponent||'prototype',a=await loadBot(candidate),b=await loadBot(opponent);
 const m=playMatch({createA:a.create,createB:b.create,seed:Number(args.seed)||1,map:args.map||'foundry',duration:Number(args.duration)||60,swap:args.swap==='true',record:true});
 const output=args.out||`replays/${candidate}-vs-${opponent}-${m.seed}.json`;await mkdir(dirname(resolve(output)),{recursive:true});await writeFile(output,JSON.stringify({...m.replay,engineVersion:'0.2.0',controllers:[candidate,opponent],final:{winner:m.winner,frame:m.frames,reason:m.reason}}));console.log(JSON.stringify({output,winner:m.winner,seconds:m.seconds,tanks:m.tanks},null,2));

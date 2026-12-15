@@ -3,7 +3,7 @@ import {resolve,dirname} from 'node:path';
 import {cliArgs,loadBot} from './lib/bots.mjs';
 import {playCandidateMatch,summarize} from '../src/runner.js';
 import {MAPS} from '../src/engine.js';
-const args=cliArgs(),candidate=args.candidate||args.red||'astra',opponent=args.opponent||args.blue||'prototype';
+const args=cliArgs(),candidate=args.candidate||args.red||'gpt-6-3-astra-v2',opponent=args.opponent||args.blue||'prototype';
 const a=await loadBot(candidate),b=await loadBot(opponent),maps=(args.maps||'foundry,crossfire,pillars').split(',');
 if(maps.some(m=>!Object.hasOwn(MAPS,m))) throw Error('Unknown map.');
 const range=(args.seeds||'1:6').split(':').map(Number),end=range[1]??range[0];

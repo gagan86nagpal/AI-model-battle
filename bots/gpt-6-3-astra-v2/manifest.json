@@ -1,0 +1,18 @@
+{
+  "apiVersion": 1,
+  "id": "gpt-6-3-astra-v2",
+  "name": "Astra 6.3",
+  "model": "gpt-6.3-astra",
+  "version": "2.0.0",
+  "status": "ready",
+  "entry": "bot.js",
+  "description": "Astra 6.3: verified close finishes, safety search and a separately trained pursuit and recovery policy.",
+  "reference": false,
+  "provenance": {
+    "attribution": "agent-declared",
+    "startingBot": "gpt-6-3-astra",
+    "parentSha256": "1b785c0d1631fcc1a9816498cf315f1a6b99344fb1a92cfe0add9fbc544bf9cb",
+    "method": "Local controller optimization in an isolated arena. No model calls during play.",
+    "validatedAt": "2026-12-15T07:23:50.139Z"
+  }
+}
