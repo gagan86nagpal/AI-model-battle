@@ -1,0 +1,4211 @@
+{
+  "candidate": "gpt-6-3-astra",
+  "opponent": "guard",
+  "suite": "validation",
+  "createdAt": "2026-12-15T03:33:19.473Z",
+  "maps": [
+    "foundry",
+    "crossfire",
+    "pillars"
+  ],
+  "seeds": [
+    101,
+    112
+  ],
+  "pairedStarts": true,
+  "balancedControllerSlots": true,
+  "resultsNormalizedToCandidate": true,
+  "summary": {
+    "matches": 144,
+    "wins": 144,
+    "losses": 0,
+    "draws": 0,
+    "winRate": 1,
+    "scoreRate": 1,
+    "errors": 0,
+    "selfHits": 1,
+    "shots": 1064,
+    "hits": 209,
+    "accuracy": 0.19642857142857142,
+    "meanSeconds": 44.66087962962962
+  },
+  "elapsedMs": 1976,
+  "matches": [
+    {
+      "seed": 101,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 5.333333333333333,
+      "frames": 320,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 6,
+          "hits": 3,
+          "selfHits": 0,
+          "distance": 757,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 4,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 709,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 101,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 4,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8506,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 41,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8422,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 101,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 43.85,
+      "frames": 2631,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 6224,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 37,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 6132,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 101,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 41,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8439,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 102,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 6,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8517,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 37,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8422,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 102,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 50.93333333333333,
+      "frames": 3056,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 7230,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 30,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 7147,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 102,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 15.85,
+      "frames": 951,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 5,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 2251,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 14,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 2234,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 102,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8519,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 38,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8453,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 103,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 28.95,
+      "frames": 1737,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 4111,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 16,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 4054,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 103,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 10,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8500,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 45,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8463,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 103,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8516,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 48,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8399,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 103,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8516,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 49,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8458,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 104,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 12.983333333333333,
+      "frames": 779,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 6,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 1836,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 13,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 1823,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 104,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 5,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8518,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 29,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8466,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 104,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8504,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 36,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8456,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 104,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8508,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 38,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8452,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 105,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 18,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8474,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 105,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 8.883333333333333,
+      "frames": 533,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 6,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 1257,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 6,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 1258,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 105,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 6,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8508,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 50,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8498,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 105,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8502,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 53,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8512,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 106,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 8508,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 17,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8465,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 106,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 9.783333333333333,
+      "frames": 587,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 3,
+          "selfHits": 0,
+          "distance": 1366,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 10,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 1389,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 106,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 6,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 22,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8472,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 106,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 19.466666666666665,
+      "frames": 1168,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 9,
+          "hits": 3,
+          "selfHits": 0,
+          "distance": 2750,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 19,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 2763,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 107,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 9,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8517,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 21,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8486,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 107,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8513,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 44,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8501,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 107,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 10,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8516,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 53,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8480,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 107,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 51,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8517,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 108,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 6,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8488,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 19,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8462,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 108,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 8.066666666666666,
+      "frames": 484,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 5,
+          "hits": 3,
+          "selfHits": 0,
+          "distance": 1135,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 4,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 1144,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 108,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 10,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 45,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8470,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 108,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8509,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 32,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8450,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 109,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 48.266666666666666,
+      "frames": 2896,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 6854,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 39,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 6816,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 109,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8510,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 47,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8454,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 109,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8518,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 30,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8452,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 109,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 10,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 8519,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 47,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8457,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 110,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8517,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 53,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8489,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 110,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 8506,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 39,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8470,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 110,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 10,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 59,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8466,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 110,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 18.333333333333332,
+      "frames": 1100,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 2603,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 17,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 2597,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 111,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 44.4,
+      "frames": 2664,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 12,
+          "hits": 3,
+          "selfHits": 0,
+          "distance": 6295,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 35,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 6239,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 111,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8519,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 39,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8434,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 111,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 8.233333333333333,
+      "frames": 494,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 6,
+          "hits": 3,
+          "selfHits": 0,
+          "distance": 1169,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 8,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 1145,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 111,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 26.733333333333334,
+      "frames": 1604,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 6,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 3782,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 16,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 3786,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 112,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 53.15,
+      "frames": 3189,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 5,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 7543,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 48,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 7487,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 112,
+      "map": "foundry",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 43.766666666666666,
+      "frames": 2626,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 6200,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 40,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 6193,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 112,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 40,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8449,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 112,
+      "map": "foundry",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8501,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 46,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8468,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 101,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 12.95,
+      "frames": 777,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 3,
+          "selfHits": 0,
+          "distance": 1839,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 12,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 1839,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 101,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 59,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8450,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 101,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 43.45,
+      "frames": 2607,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 1,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 6163,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 40,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 6106,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 101,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 59.56666666666666,
+      "frames": 3574,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 10,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 8458,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 56,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8380,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 102,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 5.466666666666667,
+      "frames": 328,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 3,
+          "hits": 3,
+          "selfHits": 0,
+          "distance": 776,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 3,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 776,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 102,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 56.55,
+      "frames": 3393,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 9,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8030,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 46,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 7826,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 102,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 5.733333333333333,
+      "frames": 344,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 2,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 814,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 3,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 805,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 102,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 6,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8502,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 58,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8499,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 103,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 25.7,
+      "frames": 1542,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 6,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 3630,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 22,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 3645,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 103,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 54.85,
+      "frames": 3291,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 11,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 7789,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 46,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 7728,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 103,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 43.95,
+      "frames": 2637,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 1,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 6235,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 40,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 6221,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 103,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 6,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 55,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8503,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 104,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 9.933333333333334,
+      "frames": 596,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 2,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 1411,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 8,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 1381,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 104,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 11,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8509,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 53,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8444,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 104,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 34.63333333333333,
+      "frames": 2078,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 4918,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 37,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 4893,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 104,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 47.25,
+      "frames": 2835,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 6710,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 45,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 6658,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 105,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 4,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8515,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 49,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8416,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 105,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 23.5,
+      "frames": 1410,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 9,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 3337,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 28,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 3313,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 105,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 36.6,
+      "frames": 2196,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 1,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 5196,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 29,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 5197,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 105,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 28.966666666666665,
+      "frames": 1738,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 13,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 4113,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 26,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 4086,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 106,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 12.95,
+      "frames": 777,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 3,
+          "selfHits": 0,
+          "distance": 1839,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 12,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 1839,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 106,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 58.3,
+      "frames": 3498,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 6,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8279,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 53,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 8260,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 106,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 5,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8511,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 58,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8505,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 106,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 38.416666666666664,
+      "frames": 2305,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 5455,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 29,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 5448,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 107,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 49.333333333333336,
+      "frames": 2960,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 3,
+          "selfHits": 0,
+          "distance": 7004,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 51,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 6993,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 107,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8503,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 63,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8505,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 107,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 4,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8515,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 60,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8486,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 107,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 57.06666666666666,
+      "frames": 3424,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 10,
+          "hits": 3,
+          "selfHits": 0,
+          "distance": 8088,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 56,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 7951,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 108,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 2,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 46,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8470,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 108,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 13.383333333333333,
+      "frames": 803,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 1900,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 14,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 1890,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 108,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 4,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8500,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 60,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8496,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 108,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 20.583333333333332,
+      "frames": 1235,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 4,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 2922,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 13,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 2905,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 109,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 45.8,
+      "frames": 2748,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 4,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 6504,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 42,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 6492,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 109,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 4,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8515,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 51,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8420,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 109,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 52.1,
+      "frames": 3126,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 7398,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 49,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 7375,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 109,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8519,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 58,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8516,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 110,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 43.71666666666667,
+      "frames": 2623,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 2,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 6195,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 42,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 6192,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 110,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 19.183333333333334,
+      "frames": 1151,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 2724,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 21,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 2699,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 110,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 1,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8496,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 57,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8479,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 110,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8507,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 61,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8517,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 111,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 3,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 58,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8484,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 111,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 51.18333333333333,
+      "frames": 3071,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 5,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 7268,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 50,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 7195,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 111,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 13.333333333333334,
+      "frames": 800,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 1,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 1892,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 9,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 1876,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 111,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 24.9,
+      "frames": 1494,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 4,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 3536,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 26,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 3520,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 112,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 49.65,
+      "frames": 2979,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 5,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 7049,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 44,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 7003,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 112,
+      "map": "crossfire",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 3,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 54,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8479,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 112,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 28.349999999999998,
+      "frames": 1701,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 2,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 4026,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 26,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 4026,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 112,
+      "map": "crossfire",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 9,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 49,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8479,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 101,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 59,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8430,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 101,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 46.63333333333333,
+      "frames": 2798,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 9,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 6608,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 47,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 6539,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 101,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 14,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8515,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 59,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8476,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 101,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 6,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 55,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8407,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 102,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 9,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8498,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 61,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8464,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 102,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 18.516666666666666,
+      "frames": 1111,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 2629,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 19,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 2626,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 102,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 11.6,
+      "frames": 696,
+      "tanks": [
+        {
+          "hp": 2,
+          "shots": 11,
+          "hits": 3,
+          "selfHits": 1,
+          "distance": 1647,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 14,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 1647,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 102,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 10,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8509,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 67,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8436,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 103,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 11,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8505,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 57,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8462,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 103,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 51.88333333333333,
+      "frames": 3113,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 7354,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 53,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 7342,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 103,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 15,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8481,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 66,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8451,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 103,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 59,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8406,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 104,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8493,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 58,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8429,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 104,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 24.816666666666666,
+      "frames": 1489,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 6,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 3524,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 26,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 3492,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 104,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 7.5,
+      "frames": 450,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 1065,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 8,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 1065,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 104,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 9,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 56,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8463,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 105,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 15.816666666666666,
+      "frames": 949,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 10,
+          "hits": 3,
+          "selfHits": 0,
+          "distance": 2246,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 19,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 2246,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 105,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 55.8,
+      "frames": 3348,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 7924,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 50,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 7905,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 105,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 2,
+          "shots": 10,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 8515,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 55,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8443,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 105,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 31.066666666666666,
+      "frames": 1864,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 9,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 4411,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 30,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 4357,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 106,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 12.666666666666666,
+      "frames": 760,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 13,
+          "hits": 3,
+          "selfHits": 0,
+          "distance": 1799,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 14,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 1799,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 106,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 54.016666666666666,
+      "frames": 3241,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 7656,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 46,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 7574,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 106,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 59,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8456,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 106,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 29.716666666666665,
+      "frames": 1783,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 17,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 4206,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 34,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 4211,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 107,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 15.25,
+      "frames": 915,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 9,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 2166,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 18,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 2130,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 107,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 6,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8509,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 58,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8455,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 107,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 57,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8396,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 107,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 23.166666666666668,
+      "frames": 1390,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 5,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 3290,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 22,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 3258,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 108,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 11,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8507,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 61,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8461,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 108,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 40.6,
+      "frames": 2436,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 11,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 5761,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 40,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 5672,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 108,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 13.299999999999999,
+      "frames": 798,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 10,
+          "hits": 3,
+          "selfHits": 0,
+          "distance": 1889,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 15,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 1889,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 108,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 56.766666666666666,
+      "frames": 3406,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8050,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 55,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 8001,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 109,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 40.56666666666666,
+      "frames": 2434,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 10,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 5746,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 43,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 5720,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 109,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 24.766666666666666,
+      "frames": 1486,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 3517,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 28,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 3490,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 109,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 8518,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 57,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8383,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 109,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 6,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 60,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8447,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 110,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 24.316666666666666,
+      "frames": 1459,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 11,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 3453,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 26,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 3424,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 110,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 9,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8515,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 55,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8425,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 110,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 28.466666666666665,
+      "frames": 1708,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 12,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 4034,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 32,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 4011,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 110,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 15,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 2,
+          "shots": 57,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8353,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 111,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8515,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 56,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8411,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 111,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 17.2,
+      "frames": 1032,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 2442,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 15,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 2442,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 111,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 7.716666666666667,
+      "frames": 463,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 8,
+          "hits": 3,
+          "selfHits": 0,
+          "distance": 1096,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 9,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 1089,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 111,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 7,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 55,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 8463,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 112,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "time",
+      "seconds": 60,
+      "frames": 3600,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 13,
+          "hits": 0,
+          "selfHits": 0,
+          "distance": 8520,
+          "errors": 0
+        },
+        {
+          "hp": 1,
+          "shots": 66,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 8444,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 112,
+      "map": "pillars",
+      "swap": false,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 21.35,
+      "frames": 1281,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 3,
+          "hits": 1,
+          "selfHits": 0,
+          "distance": 3032,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 24,
+          "hits": 0,
+          "selfHits": 2,
+          "distance": 3023,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    },
+    {
+      "seed": 112,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 19.166666666666668,
+      "frames": 1150,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 9,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 2722,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 19,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 2722,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 0,
+      "rawWinner": 0
+    },
+    {
+      "seed": 112,
+      "map": "pillars",
+      "swap": true,
+      "winner": 0,
+      "reason": "elimination",
+      "seconds": 24.166666666666668,
+      "frames": 1450,
+      "tanks": [
+        {
+          "hp": 3,
+          "shots": 10,
+          "hits": 2,
+          "selfHits": 0,
+          "distance": 3432,
+          "errors": 0
+        },
+        {
+          "hp": 0,
+          "shots": 28,
+          "hits": 0,
+          "selfHits": 1,
+          "distance": 3432,
+          "errors": 0
+        }
+      ],
+      "candidateSlot": 1,
+      "rawWinner": 1
+    }
+  ]
+}

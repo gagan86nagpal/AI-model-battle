@@ -86,7 +86,7 @@ JSON includes the roster and source hashes, master and derived seeds, bracket de
 
 These are game-bot results for the specified versions, roster and scenarios—not a general model intelligence ranking. Reference/practice rosters are explicitly labelled.
 
-## Adding the forthcoming model ZIP
+## Importing additional bots
 
 Import only its new `bots/<id>/` folders and their evidence into this newer project. Do not replace the tournament engine, shared rules or existing bot folders with an older project copy. Resolve duplicate IDs explicitly, validate each imported controller, then reload the bot registry. Controller API v1 is unchanged; no tournament UI edits are needed when additional ready models are added.
 
@@ -94,4 +94,8 @@ The imported archive supplied seven ready model-labelled controllers total: Astr
 
 ## Updated hybrid roster — December 14, 2026
 
-The latest imported archive also contains `hybrid-gemini` and `hybrid-v2`. Both are enabled after local validation, bringing the default tournament roster to nine model-labelled controllers. A fresh page load selects all nine and previews a 16-slot bracket with seven first-round byes. Existing controllers and tournament rules are unchanged. Use **Models only**, then **Preview bracket** if reloading the roster in an already-open page with an older selection.
+The December 14 archive also contained `hybrid-gemini` and `hybrid-v2`. Their addition brought the default tournament roster to nine model-labelled controllers.
+
+## GPT 6.3 Astra — December 15, 2026
+
+[GPT 6.3 Astra](../bots/gpt-6-3-astra/) is a separate entrant from Astra / Pursuit. A fresh page load selects ten model-labelled controllers and previews a 16-slot bracket with six first-round byes. If you have an older selection, reload the page and choose **Models only**, then **Preview bracket**.

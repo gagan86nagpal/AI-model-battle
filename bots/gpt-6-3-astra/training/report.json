@@ -1,0 +1,1843 @@
+{
+  "controllerId": "gpt-6-3-astra",
+  "model": "gpt-6.3-astra",
+  "stage": "Frozen v7 • 3 reference holdouts",
+  "sha256": "1b785c0d1631fcc1a9816498cf315f1a6b99344fb1a92cfe0add9fbc544bf9cb",
+  "selectedSnapshot": "v7",
+  "protocol": {
+    "maps": [
+      "foundry",
+      "crossfire",
+      "pillars"
+    ],
+    "durationSeconds": 60,
+    "pairedStarts": true,
+    "balancedControllerSlots": true,
+    "drawPoints": 0.5,
+    "resultsNormalizedToCandidate": true
+  },
+  "summary": {
+    "matches": 1800,
+    "wins": 1800,
+    "losses": 0,
+    "draws": 0,
+    "winRate": 1,
+    "scoreRate": 1,
+    "errors": 0,
+    "selfHits": 0,
+    "shots": 14543,
+    "hits": 2599,
+    "accuracy": 0.17871140755002407,
+    "meanSeconds": 40.78391666666665,
+    "eliminations": 885,
+    "timeWins": 915,
+    "fullHealthFinishes": 1788
+  },
+  "holdout": {
+    "opponent": "prototype",
+    "summary": {
+      "matches": 600,
+      "wins": 600,
+      "losses": 0,
+      "draws": 0,
+      "winRate": 1,
+      "scoreRate": 1,
+      "errors": 0,
+      "selfHits": 0,
+      "shots": 7423,
+      "hits": 619,
+      "accuracy": 0.08338946517580494,
+      "meanSeconds": 59.91472222222222,
+      "eliminations": 2,
+      "timeWins": 598,
+      "fullHealthFinishes": 595
+    },
+    "byMap": {
+      "foundry": {
+        "matches": 200,
+        "wins": 200,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "scoreRate": 1,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 2493,
+        "hits": 203,
+        "accuracy": 0.08142799839550742,
+        "meanSeconds": 59.88708333333333,
+        "eliminations": 1,
+        "timeWins": 199,
+        "fullHealthFinishes": 198
+      },
+      "crossfire": {
+        "matches": 200,
+        "wins": 200,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "scoreRate": 1,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 2181,
+        "hits": 210,
+        "accuracy": 0.09628610729023383,
+        "meanSeconds": 60,
+        "eliminations": 0,
+        "timeWins": 200,
+        "fullHealthFinishes": 199
+      },
+      "pillars": {
+        "matches": 200,
+        "wins": 200,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "scoreRate": 1,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 2749,
+        "hits": 206,
+        "accuracy": 0.07493634048744999,
+        "meanSeconds": 59.85708333333333,
+        "eliminations": 1,
+        "timeWins": 199,
+        "fullHealthFinishes": 198
+      }
+    },
+    "seeds": [
+      3583705753,
+      3583705802
+    ],
+    "source": "training/holdout-2026-12-15T03-33-34-096Z.json",
+    "freeze": "training/holdout-2026-12-15T03-33-34-096Z-freeze.json"
+  },
+  "holdouts": [
+    {
+      "opponent": "prototype",
+      "summary": {
+        "matches": 600,
+        "wins": 600,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "scoreRate": 1,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 7423,
+        "hits": 619,
+        "accuracy": 0.08338946517580494,
+        "meanSeconds": 59.91472222222222,
+        "eliminations": 2,
+        "timeWins": 598,
+        "fullHealthFinishes": 595
+      },
+      "byMap": {
+        "foundry": {
+          "matches": 200,
+          "wins": 200,
+          "losses": 0,
+          "draws": 0,
+          "winRate": 1,
+          "scoreRate": 1,
+          "errors": 0,
+          "selfHits": 0,
+          "shots": 2493,
+          "hits": 203,
+          "accuracy": 0.08142799839550742,
+          "meanSeconds": 59.88708333333333,
+          "eliminations": 1,
+          "timeWins": 199,
+          "fullHealthFinishes": 198
+        },
+        "crossfire": {
+          "matches": 200,
+          "wins": 200,
+          "losses": 0,
+          "draws": 0,
+          "winRate": 1,
+          "scoreRate": 1,
+          "errors": 0,
+          "selfHits": 0,
+          "shots": 2181,
+          "hits": 210,
+          "accuracy": 0.09628610729023383,
+          "meanSeconds": 60,
+          "eliminations": 0,
+          "timeWins": 200,
+          "fullHealthFinishes": 199
+        },
+        "pillars": {
+          "matches": 200,
+          "wins": 200,
+          "losses": 0,
+          "draws": 0,
+          "winRate": 1,
+          "scoreRate": 1,
+          "errors": 0,
+          "selfHits": 0,
+          "shots": 2749,
+          "hits": 206,
+          "accuracy": 0.07493634048744999,
+          "meanSeconds": 59.85708333333333,
+          "eliminations": 1,
+          "timeWins": 199,
+          "fullHealthFinishes": 198
+        }
+      },
+      "seeds": [
+        3583705753,
+        3583705802
+      ],
+      "source": "training/holdout-2026-12-15T03-33-34-096Z.json",
+      "freeze": "training/holdout-2026-12-15T03-33-34-096Z-freeze.json"
+    },
+    {
+      "opponent": "guard",
+      "summary": {
+        "matches": 600,
+        "wins": 600,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "scoreRate": 1,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 4330,
+        "hits": 889,
+        "accuracy": 0.20531177829099306,
+        "meanSeconds": 45.366527777777804,
+        "eliminations": 296,
+        "timeWins": 304,
+        "fullHealthFinishes": 594
+      },
+      "byMap": {
+        "foundry": {
+          "matches": 200,
+          "wins": 200,
+          "losses": 0,
+          "draws": 0,
+          "winRate": 1,
+          "scoreRate": 1,
+          "errors": 0,
+          "selfHits": 0,
+          "shots": 1530,
+          "hits": 261,
+          "accuracy": 0.17058823529411765,
+          "meanSeconds": 51.42175,
+          "eliminations": 62,
+          "timeWins": 138,
+          "fullHealthFinishes": 198
+        },
+        "crossfire": {
+          "matches": 200,
+          "wins": 200,
+          "losses": 0,
+          "draws": 0,
+          "winRate": 1,
+          "scoreRate": 1,
+          "errors": 0,
+          "selfHits": 0,
+          "shots": 1145,
+          "hits": 329,
+          "accuracy": 0.2873362445414847,
+          "meanSeconds": 39.95275000000001,
+          "eliminations": 129,
+          "timeWins": 71,
+          "fullHealthFinishes": 196
+        },
+        "pillars": {
+          "matches": 200,
+          "wins": 200,
+          "losses": 0,
+          "draws": 0,
+          "winRate": 1,
+          "scoreRate": 1,
+          "errors": 0,
+          "selfHits": 0,
+          "shots": 1655,
+          "hits": 299,
+          "accuracy": 0.18066465256797584,
+          "meanSeconds": 44.72508333333332,
+          "eliminations": 105,
+          "timeWins": 95,
+          "fullHealthFinishes": 200
+        }
+      },
+      "seeds": [
+        714537327,
+        714537376
+      ],
+      "source": "training/holdout-2026-12-15T03-33-34-332Z.json",
+      "freeze": "training/holdout-2026-12-15T03-33-34-332Z-freeze.json"
+    },
+    {
+      "opponent": "baseline",
+      "summary": {
+        "matches": 600,
+        "wins": 600,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "scoreRate": 1,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 2790,
+        "hits": 1091,
+        "accuracy": 0.3910394265232975,
+        "meanSeconds": 17.07049999999998,
+        "eliminations": 587,
+        "timeWins": 13,
+        "fullHealthFinishes": 599
+      },
+      "byMap": {
+        "foundry": {
+          "matches": 200,
+          "wins": 200,
+          "losses": 0,
+          "draws": 0,
+          "winRate": 1,
+          "scoreRate": 1,
+          "errors": 0,
+          "selfHits": 0,
+          "shots": 934,
+          "hits": 342,
+          "accuracy": 0.36616702355460384,
+          "meanSeconds": 20.572000000000003,
+          "eliminations": 191,
+          "timeWins": 9,
+          "fullHealthFinishes": 200
+        },
+        "crossfire": {
+          "matches": 200,
+          "wins": 200,
+          "losses": 0,
+          "draws": 0,
+          "winRate": 1,
+          "scoreRate": 1,
+          "errors": 0,
+          "selfHits": 0,
+          "shots": 594,
+          "hits": 350,
+          "accuracy": 0.5892255892255892,
+          "meanSeconds": 17.949333333333335,
+          "eliminations": 196,
+          "timeWins": 4,
+          "fullHealthFinishes": 200
+        },
+        "pillars": {
+          "matches": 200,
+          "wins": 200,
+          "losses": 0,
+          "draws": 0,
+          "winRate": 1,
+          "scoreRate": 1,
+          "errors": 0,
+          "selfHits": 0,
+          "shots": 1262,
+          "hits": 399,
+          "accuracy": 0.3161648177496038,
+          "meanSeconds": 12.690166666666668,
+          "eliminations": 200,
+          "timeWins": 0,
+          "fullHealthFinishes": 199
+        }
+      },
+      "seeds": [
+        697775662,
+        697775711
+      ],
+      "source": "training/holdout-2026-12-15T03-33-34-593Z.json",
+      "freeze": "training/holdout-2026-12-15T03-33-34-593Z-freeze.json"
+    }
+  ],
+  "validation": [
+    {
+      "opponent": "prototype",
+      "source": "training/validation-prototype.json",
+      "seeds": [
+        101,
+        112
+      ],
+      "summary": {
+        "matches": 144,
+        "wins": 144,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "scoreRate": 1,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 1855,
+        "hits": 148,
+        "accuracy": 0.07978436657681941,
+        "meanSeconds": 59.77256944444444
+      }
+    },
+    {
+      "opponent": "guard",
+      "source": "training/validation-guard.json",
+      "seeds": [
+        101,
+        112
+      ],
+      "summary": {
+        "matches": 144,
+        "wins": 144,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "scoreRate": 1,
+        "errors": 0,
+        "selfHits": 1,
+        "shots": 1064,
+        "hits": 209,
+        "accuracy": 0.19642857142857142,
+        "meanSeconds": 44.66087962962962
+      }
+    },
+    {
+      "opponent": "baseline",
+      "source": "training/validation-baseline.json",
+      "seeds": [
+        101,
+        112
+      ],
+      "summary": {
+        "matches": 144,
+        "wins": 144,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "scoreRate": 1,
+        "errors": 0,
+        "selfHits": 0,
+        "shots": 664,
+        "hits": 253,
+        "accuracy": 0.3810240963855422,
+        "meanSeconds": 18.184374999999992
+      }
+    }
+  ],
+  "iterations": [
+    {
+      "version": "v1",
+      "changes": "Independent implementation: a visibility graph, reflected-path prediction and two-leg evasion with cooldown-based spacing.",
+      "resultFile": "training/v1-prototype.json",
+      "sha256": "9880f645d122b1f001e57214a8d60316b18f8ae0008a6bb60c42365f7d9951e8",
+      "developmentSeeds": [
+        1,
+        5
+      ],
+      "referenceEvaluation": [
+        {
+          "file": "training/v1-prototype.json",
+          "opponent": "prototype",
+          "summary": {
+            "matches": 60,
+            "wins": 57,
+            "losses": 2,
+            "draws": 1,
+            "winRate": 0.95,
+            "scoreRate": 0.9583333333333334,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 2737,
+            "hits": 74,
+            "accuracy": 0.02703690171720862,
+            "meanSeconds": 57.87805555555556
+          }
+        },
+        {
+          "file": "training/v1-guard.json",
+          "opponent": "guard",
+          "summary": {
+            "matches": 60,
+            "wins": 60,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 1,
+            "shots": 982,
+            "hits": 156,
+            "accuracy": 0.15885947046843177,
+            "meanSeconds": 22.545277777777773
+          }
+        },
+        {
+          "file": "training/v1-baseline.json",
+          "opponent": "baseline",
+          "summary": {
+            "matches": 60,
+            "wins": 60,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 407,
+            "hits": 160,
+            "accuracy": 0.3931203931203931,
+            "meanSeconds": 9.058333333333335
+          }
+        }
+      ]
+    },
+    {
+      "version": "v2",
+      "changes": "Applied search1 winner; added online movement prediction, near-wall displacement tests and proactive spacing. Regression in self-hits motivated v3.",
+      "resultFile": "training/v2-prototype.json",
+      "sha256": "82c6a7e28e32d1730cc1e028d9a759900a27c31593c0def3299b8b91f1789049",
+      "developmentSeeds": [
+        1,
+        10
+      ],
+      "referenceEvaluation": [
+        {
+          "file": "training/v2-prototype.json",
+          "opponent": "prototype",
+          "summary": {
+            "matches": 120,
+            "wins": 107,
+            "losses": 4,
+            "draws": 9,
+            "winRate": 0.8916666666666667,
+            "scoreRate": 0.9291666666666667,
+            "errors": 0,
+            "selfHits": 10,
+            "shots": 4820,
+            "hits": 162,
+            "accuracy": 0.033609958506224065,
+            "meanSeconds": 58.60583333333333
+          }
+        },
+        {
+          "file": "training/v2-guard.json",
+          "opponent": "guard",
+          "summary": {
+            "matches": 120,
+            "wins": 119,
+            "losses": 1,
+            "draws": 0,
+            "winRate": 0.9916666666666667,
+            "scoreRate": 0.9916666666666667,
+            "errors": 0,
+            "selfHits": 2,
+            "shots": 1931,
+            "hits": 270,
+            "accuracy": 0.13982392542723976,
+            "meanSeconds": 27.847361111111105
+          }
+        },
+        {
+          "file": "training/v2-baseline.json",
+          "opponent": "baseline",
+          "summary": {
+            "matches": 120,
+            "wins": 120,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 2,
+            "shots": 860,
+            "hits": 323,
+            "accuracy": 0.3755813953488372,
+            "meanSeconds": 9.466527777777774
+          }
+        }
+      ]
+    },
+    {
+      "version": "v3",
+      "changes": "Applied corrected search2b winner; added wall-aware multi-step rollouts, multi-route emergency search, clearance costs and pursuit prediction.",
+      "resultFile": "training/v3-prototype.json",
+      "sha256": "314889dfedee522a3204a46d5922eedfafdd25e27b141be03d7856a91d0fec62",
+      "developmentSeeds": [
+        1,
+        10
+      ],
+      "referenceEvaluation": [
+        {
+          "file": "training/v3-prototype.json",
+          "opponent": "prototype",
+          "summary": {
+            "matches": 120,
+            "wins": 113,
+            "losses": 3,
+            "draws": 4,
+            "winRate": 0.9416666666666667,
+            "scoreRate": 0.9583333333333334,
+            "errors": 0,
+            "selfHits": 3,
+            "shots": 1278,
+            "hits": 120,
+            "accuracy": 0.09389671361502347,
+            "meanSeconds": 59.67722222222222
+          }
+        },
+        {
+          "file": "training/v3-guard.json",
+          "opponent": "guard",
+          "summary": {
+            "matches": 120,
+            "wins": 120,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 861,
+            "hits": 180,
+            "accuracy": 0.20905923344947736,
+            "meanSeconds": 44.54541666666667
+          }
+        },
+        {
+          "file": "training/v3-baseline.json",
+          "opponent": "baseline",
+          "summary": {
+            "matches": 120,
+            "wins": 120,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 589,
+            "hits": 223,
+            "accuracy": 0.37860780984719866,
+            "meanSeconds": 15.633055555555556
+          }
+        }
+      ]
+    },
+    {
+      "version": "v4",
+      "changes": "Applied search3 winner, then added two-sided escape budgets against new and overlapping threats and anticipation of reload timing.",
+      "resultFile": "training/v4-prototype.json",
+      "sha256": "07af7d06ab52a88e90540b1db2378a726c5b96e3dfd0c8eb077649387ecca4cb",
+      "developmentSeeds": [
+        1,
+        10
+      ],
+      "referenceEvaluation": [
+        {
+          "file": "training/v4-prototype.json",
+          "opponent": "prototype",
+          "summary": {
+            "matches": 120,
+            "wins": 118,
+            "losses": 0,
+            "draws": 2,
+            "winRate": 0.9833333333333333,
+            "scoreRate": 0.9916666666666667,
+            "errors": 0,
+            "selfHits": 1,
+            "shots": 2113,
+            "hits": 125,
+            "accuracy": 0.059157595835305256,
+            "meanSeconds": 59.637638888888894
+          }
+        },
+        {
+          "file": "training/v4-guard.json",
+          "opponent": "guard",
+          "summary": {
+            "matches": 120,
+            "wins": 120,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 893,
+            "hits": 165,
+            "accuracy": 0.18477043673012317,
+            "meanSeconds": 44.960555555555565
+          }
+        },
+        {
+          "file": "training/v4-baseline.json",
+          "opponent": "baseline",
+          "summary": {
+            "matches": 120,
+            "wins": 120,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 579,
+            "hits": 213,
+            "accuracy": 0.36787564766839376,
+            "meanSeconds": 16.15472222222221
+          }
+        }
+      ]
+    },
+    {
+      "version": "v5",
+      "changes": "Applied search4 winner to v4 and kept that implementation as the parent of the final search.",
+      "resultFile": "training/v5-prototype.json",
+      "sha256": "6bc8edc2f287e2e9351b4de2658585ec3a1db0f55475e75a46b249eb23c93da9",
+      "developmentSeeds": [
+        1,
+        10
+      ],
+      "referenceEvaluation": [
+        {
+          "file": "training/v5-prototype.json",
+          "opponent": "prototype",
+          "summary": {
+            "matches": 120,
+            "wins": 120,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 1515,
+            "hits": 126,
+            "accuracy": 0.08316831683168317,
+            "meanSeconds": 60
+          }
+        },
+        {
+          "file": "training/v5-guard.json",
+          "opponent": "guard",
+          "summary": {
+            "matches": 120,
+            "wins": 120,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 851,
+            "hits": 172,
+            "accuracy": 0.20211515863689777,
+            "meanSeconds": 44.25694444444446
+          }
+        },
+        {
+          "file": "training/v5-baseline.json",
+          "opponent": "baseline",
+          "summary": {
+            "matches": 120,
+            "wins": 120,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 590,
+            "hits": 216,
+            "accuracy": 0.36610169491525424,
+            "meanSeconds": 17.057916666666667
+          }
+        }
+      ]
+    },
+    {
+      "version": "v6",
+      "changes": "Experimental alternative based on predicted opponent escape windows. Strong on references but lost more often to earlier snapshots. Not deployed.",
+      "resultFile": "training/v6-prototype.json",
+      "sha256": "0004053a1f107da5b5ab2653a67e7772305090dd5841926e338aa2fe6974fabe",
+      "developmentSeeds": [
+        1,
+        10
+      ],
+      "referenceEvaluation": [
+        {
+          "file": "training/v6-prototype.json",
+          "opponent": "prototype",
+          "summary": {
+            "matches": 120,
+            "wins": 120,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 1778,
+            "hits": 132,
+            "accuracy": 0.07424071991001124,
+            "meanSeconds": 59.182916666666664
+          }
+        },
+        {
+          "file": "training/v6-guard.json",
+          "opponent": "guard",
+          "summary": {
+            "matches": 120,
+            "wins": 120,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 895,
+            "hits": 186,
+            "accuracy": 0.20782122905027933,
+            "meanSeconds": 42.878611111111105
+          }
+        },
+        {
+          "file": "training/v6-baseline.json",
+          "opponent": "baseline",
+          "summary": {
+            "matches": 120,
+            "wins": 120,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 590,
+            "hits": 216,
+            "accuracy": 0.36610169491525424,
+            "meanSeconds": 18.02805555555556
+          }
+        }
+      ]
+    },
+    {
+      "version": "v7",
+      "changes": "First two rounds’ champion in final-search, using the v5 implementation. Selected for the lowest loss count and highest score on the common five-opponent snapshot panel.",
+      "resultFile": "training/v7-prototype.json",
+      "sha256": "1b785c0d1631fcc1a9816498cf315f1a6b99344fb1a92cfe0add9fbc544bf9cb",
+      "developmentSeeds": [
+        1,
+        10
+      ],
+      "referenceEvaluation": [
+        {
+          "file": "training/v7-prototype.json",
+          "opponent": "prototype",
+          "summary": {
+            "matches": 120,
+            "wins": 120,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 1542,
+            "hits": 128,
+            "accuracy": 0.08300907911802853,
+            "meanSeconds": 59.892500000000005
+          }
+        },
+        {
+          "file": "training/v7-guard.json",
+          "opponent": "guard",
+          "summary": {
+            "matches": 120,
+            "wins": 120,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 855,
+            "hits": 175,
+            "accuracy": 0.2046783625730994,
+            "meanSeconds": 47.32583333333333
+          }
+        },
+        {
+          "file": "training/v7-baseline.json",
+          "opponent": "baseline",
+          "summary": {
+            "matches": 120,
+            "wins": 120,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 582,
+            "hits": 213,
+            "accuracy": 0.36597938144329895,
+            "meanSeconds": 18.578194444444446
+          }
+        }
+      ]
+    },
+    {
+      "version": "v8",
+      "changes": "Final-search last round winner. Matched v7’s reference record but lost more on the common panel.",
+      "resultFile": "training/v8-prototype.json",
+      "sha256": "30b5c5b34364f73ab021b67e4e297057c99f2dda255c9ff26e40d83fa3938add",
+      "developmentSeeds": [
+        1,
+        10
+      ],
+      "referenceEvaluation": [
+        {
+          "file": "training/v8-prototype.json",
+          "opponent": "prototype",
+          "summary": {
+            "matches": 120,
+            "wins": 120,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 2134,
+            "hits": 126,
+            "accuracy": 0.059044048734770385,
+            "meanSeconds": 59.77166666666667
+          }
+        },
+        {
+          "file": "training/v8-guard.json",
+          "opponent": "guard",
+          "summary": {
+            "matches": 120,
+            "wins": 120,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 1019,
+            "hits": 186,
+            "accuracy": 0.18253189401373895,
+            "meanSeconds": 43.853750000000005
+          }
+        },
+        {
+          "file": "training/v8-baseline.json",
+          "opponent": "baseline",
+          "summary": {
+            "matches": 120,
+            "wins": 120,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 687,
+            "hits": 231,
+            "accuracy": 0.33624454148471616,
+            "meanSeconds": 15.94847222222222
+          }
+        }
+      ]
+    },
+    {
+      "version": "v9",
+      "changes": "Final-search last round runner-up. Matched v7’s reference record but lost more on the common panel.",
+      "resultFile": "training/v9-prototype.json",
+      "sha256": "841d698fa32595a600c62f4d9d0b20d79bd35769d28d3f5b0716782bbaaa4e3b",
+      "developmentSeeds": [
+        1,
+        10
+      ],
+      "referenceEvaluation": [
+        {
+          "file": "training/v9-prototype.json",
+          "opponent": "prototype",
+          "summary": {
+            "matches": 120,
+            "wins": 120,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 1977,
+            "hits": 129,
+            "accuracy": 0.06525037936267071,
+            "meanSeconds": 60
+          }
+        },
+        {
+          "file": "training/v9-guard.json",
+          "opponent": "guard",
+          "summary": {
+            "matches": 120,
+            "wins": 120,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 1014,
+            "hits": 190,
+            "accuracy": 0.1873767258382643,
+            "meanSeconds": 40.22458333333332
+          }
+        },
+        {
+          "file": "training/v9-baseline.json",
+          "opponent": "baseline",
+          "summary": {
+            "matches": 120,
+            "wins": 120,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 1,
+            "scoreRate": 1,
+            "errors": 0,
+            "selfHits": 0,
+            "shots": 644,
+            "hits": 227,
+            "accuracy": 0.35248447204968947,
+            "meanSeconds": 15.955833333333334
+          }
+        }
+      ]
+    }
+  ],
+  "selection": [
+    {
+      "snapshot": "v7",
+      "sources": [
+        "training/duel-v7-v2-151.json",
+        "training/duel-v7-v3-151.json",
+        "training/duel-v7-v4-151.json",
+        "training/duel-v7-v5-151.json",
+        "training/duel-v7-v6-151.json"
+      ],
+      "summary": {
+        "matches": 360,
+        "wins": 209,
+        "losses": 22,
+        "draws": 129,
+        "winRate": 0.5805555555555556,
+        "scoreRate": 0.7597222222222222,
+        "errors": 0,
+        "selfHits": 3,
+        "shots": 18449,
+        "hits": 243,
+        "accuracy": 0.013171445606807957,
+        "meanSeconds": 59.9412962962963,
+        "eliminations": 1,
+        "timeWins": 208,
+        "fullHealthFinishes": 318
+      }
+    },
+    {
+      "snapshot": "v8",
+      "sources": [
+        "training/duel-v8-v2-151.json",
+        "training/duel-v8-v3-151.json",
+        "training/duel-v8-v4-151.json",
+        "training/duel-v8-v5-151.json",
+        "training/duel-v8-v6-151.json"
+      ],
+      "summary": {
+        "matches": 360,
+        "wins": 209,
+        "losses": 33,
+        "draws": 118,
+        "winRate": 0.5805555555555556,
+        "scoreRate": 0.7444444444444445,
+        "errors": 0,
+        "selfHits": 6,
+        "shots": 15404,
+        "hits": 230,
+        "accuracy": 0.014931186704752013,
+        "meanSeconds": 59.99398148148149,
+        "eliminations": 2,
+        "timeWins": 207,
+        "fullHealthFinishes": 317
+      }
+    },
+    {
+      "snapshot": "v9",
+      "sources": [
+        "training/duel-v9-v2-151.json",
+        "training/duel-v9-v3-151.json",
+        "training/duel-v9-v4-151.json",
+        "training/duel-v9-v5-151.json",
+        "training/duel-v9-v6-151.json"
+      ],
+      "summary": {
+        "matches": 360,
+        "wins": 201,
+        "losses": 37,
+        "draws": 122,
+        "winRate": 0.5583333333333333,
+        "scoreRate": 0.7277777777777777,
+        "errors": 0,
+        "selfHits": 12,
+        "shots": 18530,
+        "hits": 241,
+        "accuracy": 0.013005936319481921,
+        "meanSeconds": 59.83643518518519,
+        "eliminations": 6,
+        "timeWins": 195,
+        "fullHealthFinishes": 309
+      }
+    }
+  ],
+  "search": {
+    "acceptedMatches": 26976,
+    "runs": [
+      {
+        "command": "node league.mjs v1 search1 24 3 21 v1",
+        "source": "training/search1.json",
+        "matches": 3168,
+        "rounds": [
+          {
+            "round": 0,
+            "winningParameters": {
+              "range": 142.697,
+              "punish": 82.524,
+              "commit": 132.035,
+              "lead": 1.022,
+              "weave": 0.265,
+              "far": 167.161,
+              "turn": 0.17,
+              "retreat": 1,
+              "greed": 0.6
+            },
+            "scoreRate": 0.6666666666666666,
+            "opponents": [
+              "v1-0",
+              "v1-1",
+              "v1-2"
+            ],
+            "seeds": [
+              21,
+              22,
+              23
+            ],
+            "timeLimits": [
+              24,
+              24,
+              24
+            ]
+          },
+          {
+            "round": 1,
+            "winningParameters": {
+              "range": 125.75,
+              "punish": 80.491,
+              "commit": 153.929,
+              "lead": 0.28,
+              "weave": 0.265,
+              "far": 194.676,
+              "turn": 0.17,
+              "retreat": 1,
+              "greed": 0.6
+            },
+            "scoreRate": 0.7222222222222222,
+            "opponents": [
+              "v1-3",
+              "previous-elite",
+              "v1-1"
+            ],
+            "seeds": [
+              27,
+              28,
+              29
+            ],
+            "timeLimits": [
+              24,
+              30,
+              24
+            ]
+          },
+          {
+            "round": 2,
+            "winningParameters": {
+              "range": 141.473,
+              "punish": 100.214,
+              "commit": 164.469,
+              "lead": 1.074,
+              "weave": 1.405,
+              "far": 184.686,
+              "turn": 0.17,
+              "retreat": 1,
+              "greed": 0.6
+            },
+            "scoreRate": 0.675,
+            "opponents": [
+              "v1-2",
+              "previous-elite",
+              "v1-0",
+              "v1-1",
+              "v1-2"
+            ],
+            "seeds": [
+              33,
+              34,
+              35,
+              36,
+              37
+            ],
+            "timeLimits": [
+              42,
+              30,
+              42,
+              42,
+              42
+            ]
+          }
+        ]
+      },
+      {
+        "command": "node league.mjs v2 search2b 32 4 42 v2,v1",
+        "source": "training/search2b.json",
+        "matches": 5376,
+        "rounds": [
+          {
+            "round": 0,
+            "winningParameters": {
+              "range": 125.756,
+              "punish": 91.238,
+              "commit": 137.26,
+              "lead": 1.441,
+              "weave": 0.178,
+              "far": 196.671,
+              "caution": 1.112,
+              "pace": 1.433,
+              "bias": 0.354,
+              "pressure": 0.787,
+              "gap": 0.554
+            },
+            "scoreRate": 0.6944444444444444,
+            "opponents": [
+              "v2-0",
+              "v2-1",
+              "v1-2"
+            ],
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "timeLimits": [
+              24,
+              24,
+              24
+            ]
+          },
+          {
+            "round": 1,
+            "winningParameters": {
+              "range": 115.335,
+              "punish": 107.791,
+              "commit": 190.632,
+              "lead": 0,
+              "weave": 0.48,
+              "far": 258.528,
+              "caution": 0.558,
+              "pace": 1.462,
+              "bias": 0.164,
+              "pressure": 0.313,
+              "gap": 0.172
+            },
+            "scoreRate": 0.5972222222222222,
+            "opponents": [
+              "v2-3",
+              "previous-elite",
+              "v2-1"
+            ],
+            "seeds": [
+              48,
+              49,
+              50
+            ],
+            "timeLimits": [
+              24,
+              30,
+              24
+            ]
+          },
+          {
+            "round": 2,
+            "winningParameters": {
+              "range": 111.044,
+              "punish": 105.473,
+              "commit": 115.125,
+              "lead": 0,
+              "weave": 0.48,
+              "far": 327.871,
+              "caution": 0.597,
+              "pace": 1.418,
+              "bias": 0.485,
+              "pressure": 0.839,
+              "gap": 0.172
+            },
+            "scoreRate": 0.7222222222222222,
+            "opponents": [
+              "v1-2",
+              "previous-elite",
+              "v1-0"
+            ],
+            "seeds": [
+              54,
+              55,
+              56
+            ],
+            "timeLimits": [
+              24,
+              30,
+              24
+            ]
+          },
+          {
+            "round": 3,
+            "winningParameters": {
+              "range": 114.241,
+              "punish": 98.115,
+              "commit": 122.172,
+              "lead": 0,
+              "weave": 0.48,
+              "far": 258.528,
+              "caution": 0.648,
+              "pace": 1.425,
+              "bias": 0.101,
+              "pressure": 0.984,
+              "gap": 0.166
+            },
+            "scoreRate": 0.7083333333333334,
+            "opponents": [
+              "v2-1",
+              "previous-elite",
+              "v1-3",
+              "v2-0",
+              "v1-1"
+            ],
+            "seeds": [
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "timeLimits": [
+              42,
+              30,
+              42,
+              42,
+              42
+            ]
+          }
+        ]
+      },
+      {
+        "command": "node league.mjs v3 search3 32 4 68 v3,v2,v1",
+        "source": "training/search3.json",
+        "matches": 5376,
+        "rounds": [
+          {
+            "round": 0,
+            "winningParameters": {
+              "range": 114.241,
+              "punish": 98.115,
+              "commit": 122.172,
+              "lead": 0,
+              "weave": 0.48,
+              "far": 258.528,
+              "caution": 0.648,
+              "pace": 1.425,
+              "bias": 0.101,
+              "pressure": 0.984,
+              "gap": 0.166,
+              "guard": 1
+            },
+            "scoreRate": 0.625,
+            "opponents": [
+              "v3-0",
+              "v3-1",
+              "v2-2"
+            ],
+            "seeds": [
+              68,
+              69,
+              70
+            ],
+            "timeLimits": [
+              24,
+              24,
+              24
+            ]
+          },
+          {
+            "round": 1,
+            "winningParameters": {
+              "range": 114.241,
+              "punish": 98.115,
+              "commit": 122.172,
+              "lead": 0,
+              "weave": 0.48,
+              "far": 258.528,
+              "caution": 0.648,
+              "pace": 1.425,
+              "bias": 0.101,
+              "pressure": 0.984,
+              "gap": 0.166,
+              "guard": 1
+            },
+            "scoreRate": 0.6944444444444444,
+            "opponents": [
+              "v3-3",
+              "previous-elite",
+              "v1-1"
+            ],
+            "seeds": [
+              74,
+              75,
+              76
+            ],
+            "timeLimits": [
+              24,
+              30,
+              24
+            ]
+          },
+          {
+            "round": 2,
+            "winningParameters": {
+              "range": 109.013,
+              "punish": 94.436,
+              "commit": 117.599,
+              "lead": 0.173,
+              "weave": 0.356,
+              "far": 291.279,
+              "caution": 0.92,
+              "pace": 0.29,
+              "bias": 0,
+              "pressure": 1,
+              "gap": 0.38,
+              "guard": 1.012
+            },
+            "scoreRate": 0.7222222222222222,
+            "opponents": [
+              "v2-2",
+              "previous-elite",
+              "v3-0"
+            ],
+            "seeds": [
+              80,
+              81,
+              82
+            ],
+            "timeLimits": [
+              24,
+              30,
+              24
+            ]
+          },
+          {
+            "round": 3,
+            "winningParameters": {
+              "range": 115.991,
+              "punish": 101.648,
+              "commit": 116.287,
+              "lead": 0.045,
+              "weave": 0.425,
+              "far": 255.648,
+              "caution": 0.682,
+              "pace": 1.538,
+              "bias": 0.104,
+              "pressure": 1,
+              "gap": 0.185,
+              "guard": 0.916
+            },
+            "scoreRate": 0.8416666666666667,
+            "opponents": [
+              "v1-1",
+              "previous-elite",
+              "v3-3",
+              "v2-0",
+              "v1-1"
+            ],
+            "seeds": [
+              86,
+              87,
+              88,
+              89,
+              90
+            ],
+            "timeLimits": [
+              42,
+              30,
+              42,
+              42,
+              42
+            ]
+          }
+        ]
+      },
+      {
+        "command": "node league.mjs v4 search4 32 4 121 v4,v3",
+        "source": "training/search4.json",
+        "matches": 5376,
+        "rounds": [
+          {
+            "round": 0,
+            "winningParameters": {
+              "range": 105.428,
+              "punish": 107.367,
+              "commit": 130.541,
+              "lead": 0.099,
+              "weave": 1.144,
+              "far": 329.309,
+              "caution": 1.511,
+              "pace": 1.046,
+              "bias": 0.045,
+              "pressure": 0.088,
+              "gap": 0.258,
+              "guard": 1.431,
+              "reset": 0.798,
+              "probe": 0.593,
+              "halt": 0.712,
+              "sidestep": 0.337
+            },
+            "scoreRate": 0.6527777777777778,
+            "opponents": [
+              "v4-0",
+              "v4-1",
+              "v3-2"
+            ],
+            "seeds": [
+              121,
+              122,
+              123
+            ],
+            "timeLimits": [
+              24,
+              24,
+              24
+            ]
+          },
+          {
+            "round": 1,
+            "winningParameters": {
+              "range": 119.467,
+              "punish": 115.047,
+              "commit": 192.69,
+              "lead": 0.779,
+              "weave": 0.443,
+              "far": 288.032,
+              "caution": 1.857,
+              "pace": 0.706,
+              "bias": 0.043,
+              "pressure": 0.39,
+              "gap": 0.345,
+              "guard": 0.914,
+              "reset": 0.578,
+              "probe": 0.659,
+              "halt": 0.279,
+              "sidestep": 0.178
+            },
+            "scoreRate": 0.6111111111111112,
+            "opponents": [
+              "v4-3",
+              "previous-elite",
+              "v4-1"
+            ],
+            "seeds": [
+              127,
+              128,
+              129
+            ],
+            "timeLimits": [
+              24,
+              30,
+              24
+            ]
+          },
+          {
+            "round": 2,
+            "winningParameters": {
+              "range": 113.818,
+              "punish": 76.643,
+              "commit": 134.193,
+              "lead": 1.007,
+              "weave": 0.57,
+              "far": 234.49,
+              "caution": 2,
+              "pace": 1.303,
+              "bias": 0.253,
+              "pressure": 0.613,
+              "gap": 0.145,
+              "guard": 0.942,
+              "reset": 1.217,
+              "probe": 1,
+              "halt": 0.26,
+              "sidestep": 0.664
+            },
+            "scoreRate": 0.6666666666666666,
+            "opponents": [
+              "v3-2",
+              "previous-elite",
+              "v3-0"
+            ],
+            "seeds": [
+              133,
+              134,
+              135
+            ],
+            "timeLimits": [
+              24,
+              30,
+              24
+            ]
+          },
+          {
+            "round": 3,
+            "winningParameters": {
+              "range": 113.818,
+              "punish": 76.643,
+              "commit": 134.193,
+              "lead": 1.007,
+              "weave": 0.57,
+              "far": 234.49,
+              "caution": 2,
+              "pace": 1.303,
+              "bias": 0.253,
+              "pressure": 0.613,
+              "gap": 0.145,
+              "guard": 0.942,
+              "reset": 1.217,
+              "probe": 1,
+              "halt": 0.26,
+              "sidestep": 0.664
+            },
+            "scoreRate": 0.6666666666666666,
+            "opponents": [
+              "v4-1",
+              "previous-elite",
+              "v3-3",
+              "v4-0",
+              "v3-1"
+            ],
+            "seeds": [
+              139,
+              140,
+              141,
+              142,
+              143
+            ],
+            "timeLimits": [
+              42,
+              30,
+              42,
+              42,
+              42
+            ]
+          }
+        ]
+      },
+      {
+        "command": "node league.mjs v5 final-search 32 4 201 v5,v4,v3,v6",
+        "source": "training/final-search.json",
+        "matches": 7680,
+        "rounds": [
+          {
+            "round": 0,
+            "winningParameters": {
+              "range": 113.818,
+              "punish": 70.117,
+              "commit": 129.521,
+              "lead": 0.837,
+              "weave": 0.669,
+              "far": 235.189,
+              "caution": 2,
+              "pace": 1.371,
+              "bias": 0.05,
+              "pressure": 0.71,
+              "gap": 0.095,
+              "guard": 0.935,
+              "reset": 1.118,
+              "probe": 0.934,
+              "halt": 0.281,
+              "sidestep": 0.812
+            },
+            "scoreRate": 0.7395833333333334,
+            "opponents": [
+              "v5",
+              "v4",
+              "v3",
+              "v6"
+            ],
+            "seeds": [
+              201,
+              202,
+              203,
+              204
+            ],
+            "timeLimits": [
+              60,
+              60,
+              60,
+              60
+            ]
+          },
+          {
+            "round": 1,
+            "winningParameters": {
+              "range": 113.818,
+              "punish": 70.117,
+              "commit": 129.521,
+              "lead": 0.837,
+              "weave": 0.669,
+              "far": 235.189,
+              "caution": 2,
+              "pace": 1.371,
+              "bias": 0.05,
+              "pressure": 0.71,
+              "gap": 0.095,
+              "guard": 0.935,
+              "reset": 1.118,
+              "probe": 0.934,
+              "halt": 0.281,
+              "sidestep": 0.812
+            },
+            "scoreRate": 0.7333333333333333,
+            "opponents": [
+              "v5",
+              "v4",
+              "v3",
+              "v6",
+              "previous-elite"
+            ],
+            "seeds": [
+              211,
+              212,
+              213,
+              214,
+              215
+            ],
+            "timeLimits": [
+              60,
+              60,
+              60,
+              60,
+              60
+            ]
+          },
+          {
+            "round": 2,
+            "winningParameters": {
+              "range": 102.699,
+              "punish": 88.467,
+              "commit": 116.872,
+              "lead": 1.399,
+              "weave": 0.599,
+              "far": 237.577,
+              "caution": 2.515,
+              "pace": 1.502,
+              "bias": 0.264,
+              "pressure": 0.804,
+              "gap": 0.095,
+              "guard": 0.775,
+              "reset": 1.422,
+              "probe": 1.194,
+              "halt": 0.15,
+              "sidestep": 0.613
+            },
+            "scoreRate": 0.75,
+            "opponents": [
+              "v5",
+              "v4",
+              "v3",
+              "v6",
+              "previous-elite"
+            ],
+            "seeds": [
+              221,
+              222,
+              223,
+              224,
+              225
+            ],
+            "timeLimits": [
+              60,
+              60,
+              60,
+              60,
+              60
+            ]
+          },
+          {
+            "round": 3,
+            "winningParameters": {
+              "range": 123.276,
+              "punish": 89.28,
+              "commit": 114.57,
+              "lead": 1.25,
+              "weave": 0.378,
+              "far": 185.934,
+              "caution": 2.115,
+              "pace": 1.051,
+              "bias": 0.05,
+              "pressure": 0.546,
+              "gap": 0.095,
+              "guard": 0.739,
+              "reset": 0.824,
+              "probe": 0.84,
+              "halt": 0.15,
+              "sidestep": 0.742
+            },
+            "scoreRate": 0.7430555555555556,
+            "opponents": [
+              "v5",
+              "v4",
+              "v3",
+              "v6",
+              "previous-elite",
+              "v5"
+            ],
+            "seeds": [
+              231,
+              232,
+              233,
+              234,
+              235,
+              236
+            ],
+            "timeLimits": [
+              60,
+              60,
+              60,
+              60,
+              60,
+              60
+            ]
+          }
+        ]
+      }
+    ],
+    "excluded": "training/search2-excluded.json used a v1 candidate instead of v2 due to the original worker defaults. Not counted or used for v2 selection; fixed and rerun as search2b with a balanced mirror check."
+  },
+  "notes": [
+    "All three reference holdouts: 1800 wins, 0 losses, 0 draws; 0 controller errors.",
+    "885 wins by elimination and 915 by health at the time limit.",
+    "26976 self-play search matches; deterministic JavaScript controller, not a live model or neural-network fine-tune.",
+    "Built without inspecting rival bot sources. No named competitor was used for training or benchmarking.",
+    "Only the three included maps and reference opponents were tested in holdout. Repeated slots and spawns are paired, not independent observations."
+  ]
+}

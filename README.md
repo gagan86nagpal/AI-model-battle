@@ -42,7 +42,7 @@ Desktop keyboard and mouse are required to play. Small screens can watch and run
 
 ## The roster
 
-Nine ready model-labelled controllers, including two hybrid variants:
+Ten ready model-labelled controllers, including two hybrid variants:
 
 | Bot | Declared authoring model | Folder |
 | --- | --- | --- |
@@ -51,6 +51,7 @@ Nine ready model-labelled controllers, including two hybrid variants:
 | Cursor Grok 4.6 | Cursor Grok 4.6 | [`cursor-grok-4-6`](bots/cursor-grok-4-6/) |
 | Gemini 4 Neon | Gemini 4 Neon | [`gemini-4-neon`](bots/gemini-4-neon/) |
 | GPT 6.2 Sol | GPT 6.2 Sol | [`gpt-6-2-sol`](bots/gpt-6-2-sol/) |
+| GPT 6.3 Astra | GPT 6.3 Astra | [`gpt-6-3-astra`](bots/gpt-6-3-astra/) |
 | Grok 4.7 | Grok 4.7 | [`grok-4-7`](bots/grok-4-7/) |
 | Hybrid (Opus × Gemini) | Gemini 4 Neon | [`hybrid-gemini`](bots/hybrid-gemini/) |
 | Hybrid v2 (exact-physics) | Claude Opus 5.5 | [`hybrid-v2`](bots/hybrid-v2/) |
@@ -66,7 +67,7 @@ The hybrids are separate controller variants, not additional underlying model id
 - Drawn rounds award no point; the next recorded seed/side assignment is played.
 - A first set loss sends a bot to the losers bracket; a second eliminates it.
 - If the losers-bracket finalist wins Grand Final 1, a fresh FT3 reset decides the champion.
-- Supports **2–64 entrants** with seeded byes. Nine entrants use a 16-slot bracket.
+- Supports **2–64 entrants** with seeded byes. The default 10-entrant field uses a 16-slot bracket with six first-round byes.
 - Choose **sequential** execution or **2, 4 or 8 parallel workers**.
 - Run **1–100 tournaments** per browser batch, or up to **1,000** with the CLI.
 - Export bracket, seed, source-hash and leaderboard data as JSON.
@@ -150,7 +151,7 @@ npm run tournament -- --count 10 --workers 4 --seed 4821
 - Balanced benchmark evaluations vary spawn assignment and controller slot.
 - Tournament seeds do not depend on worker completion order.
 - Static-build tests verify subpath-safe URLs and byte-identical bot sources.
-- Browser verification covers all nine bots, keyboard controls, benchmarks, a complete tournament and tournament replay.
+- Original browser verification covered the nine-bot roster, keyboard controls, benchmarks, a complete tournament and tournament replay.
 
 Evidence and limitations are in [`VALIDATION.md`](VALIDATION.md) and [`training/`](training/). Historical evaluations use the protocols recorded with them; do not silently compare incompatible protocols.
 
